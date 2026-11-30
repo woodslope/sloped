@@ -1,5 +1,7 @@
 # sloped — 组件库项目
 
+**在线预览**：[组件库设计规范.html](https://woodslope.github.io/sloped/%E7%BB%84%E4%BB%B6%E5%BA%93%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.html) · 68 个面板，本地双击文件或点此直达（GitHub Pages 托管，推送 main 后约 30 秒重建）
+
 面向 AI 生成页面的组件库工作区。核心工作流：**design.md（规范源）→ 组件库页面（实现/验收）→ 快照生成业务页**。
 
 ## 目录职责
