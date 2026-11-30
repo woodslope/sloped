@@ -234,6 +234,8 @@ textarea:focus-visible, a:focus-visible,
 /* ---- 单选 / 复选 ---- */
 .radio, .checkbox { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); color: var(--text-1); cursor: pointer; margin-right: var(--sp-4); }
 .radio input, .checkbox input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+.radio:has(input:disabled), .checkbox:has(input:disabled) { color: var(--text-3); cursor: not-allowed; }
+.radio input:disabled, .checkbox input:disabled { cursor: not-allowed; }
 
 /* ---- 表单 ---- */
 .form-item { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-4); }
@@ -263,6 +265,7 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .number .input { border: none; border-radius: 0; width: 64px; text-align: center; box-shadow: none !important; }
 .number-btn { width: 30px; border: none; background: var(--fill-1); color: var(--text-2); cursor: pointer; font-size: var(--fs-title); line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0; }
 .number-btn:hover { color: var(--primary); background: var(--primary-light); }
+.number-btn:disabled, .number-btn:disabled:hover { color: var(--text-3); background: var(--fill-1); cursor: not-allowed; }
 
 /* ---- 日期选择 ---- */
 .date-input { height: 32px; border: 1px solid var(--border-1); border-radius: var(--radius-md); padding: 0 11px; font-size: var(--fs-body); font-family: inherit; color: var(--text-1); outline: none; background: var(--bg-card); transition: border-color .15s, box-shadow .15s; }
@@ -339,6 +342,7 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 
 /* ---- 卡片 ---- */
 .card { border: 1px solid var(--border-2); border-radius: var(--radius-lg); padding: var(--sp-5); background: var(--bg-card); }
+.card.elevated { box-shadow: var(--shadow-2); }
 .card-title { font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-1); margin-bottom: var(--sp-2); }
 .card-body { font-size: var(--fs-caption); color: var(--text-3); }
 
@@ -353,6 +357,8 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 
 /* ---- 空状态 ---- */
 .empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-8); color: var(--text-3); font-size: var(--fs-caption); }
+.empty-state-icon { font-size: 40px; }
+.empty-state-title { font-size: var(--fs-title); color: var(--text-2); }
 
 /* ---- 描述列表 ---- */
 .descriptions { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4) var(--sp-6); }
@@ -533,12 +539,13 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .progress.danger .progress-inner { background: var(--danger); }
 .progress.warning .progress-inner { background: var(--warning); }
 .progress-percent { font-size: var(--fs-caption); color: var(--text-2); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
-.progress-circle { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.progress-circle { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; }
 .progress-circle svg { transform: rotate(-90deg); display: block; }
 .progress-circle .circle-trail { stroke: var(--fill-0); }
 .progress-circle .circle-bar { stroke: var(--primary); transition: stroke-dashoffset .3s ease; }
 .progress-circle.success .circle-bar { stroke: var(--success); }
 .progress-circle.danger .circle-bar { stroke: var(--danger); }
+.progress-circle.warning .circle-bar { stroke: var(--warning); }
 .progress-circle .progress-percent { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; min-width: 0; color: var(--text-1); }
 
 /* ---- 加载 ---- */
@@ -621,8 +628,8 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .bulk-bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); background: var(--primary-light); border-radius: var(--radius-md); font-size: var(--fs-body); color: var(--primary); margin-bottom: var(--sp-3); }
 .bulk-bar.hidden { display: none; }
 .bulk-bar .bulk-count { font-variant-numeric: tabular-nums; }
-.table th[data-sort] { cursor: pointer; user-select: none; position: relative; padding-right: var(--sp-4); }
-.table th[data-sort]::after { content: '↕'; position: absolute; right: var(--sp-2); opacity: .35; }
+.table th[data-sort] { cursor: pointer; user-select: none; }
+.table th[data-sort]::after { content: '↕'; margin-left: var(--sp-1); opacity: .35; }
 .table th[data-sort][aria-sort="ascending"]::after { content: '↑'; opacity: 1; color: var(--primary); }
 .table th[data-sort][aria-sort="descending"]::after { content: '↓'; opacity: 1; color: var(--primary); }
 .biz-chart-bars { display: flex; align-items: flex-end; gap: var(--sp-2); height: 160px; padding: var(--sp-3) 0; }
@@ -1175,7 +1182,7 @@ body.nav-open { overflow: hidden; }
     </button>
     <span class="gallery-group" id="gallery-group">总览</span>
     <span class="gallery-title" id="gallery-title">总览 Overview</span>
-    <span class="gallery-ver">v1.6.7</span>
+    <span class="gallery-ver">v1.6.8</span>
   </div>
   <div class="gallery-mask" id="gallery-mask"></div>
 
@@ -1183,7 +1190,7 @@ body.nav-open { overflow: hidden; }
   <nav class="sidebar" id="gallery-sidebar" aria-label="组件库导航">
 <div class="sidebar-brand">
         <div class="logo">sloped <b>UI</b></div>
-        <div class="sub">组件库设计规范 v1.6.7</div>
+        <div class="sub">组件库设计规范 v1.6.8</div>
       </div>
       <div class="nav-search"><input type="search" id="nav-search-input" class="nav-search-input" placeholder="搜索面板" aria-label="搜索面板"></div>
       <div class="nav-search-empty" id="nav-search-empty" hidden>无匹配组件</div>
@@ -1340,7 +1347,7 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <div class="block-title">版本与维护 <span class="en">Version</span></div>
         <div class="descriptions">
-          <div class="descriptions-item"><div class="descriptions-label">当前版本</div><div class="descriptions-value">v1.6.7 · 2026-11-27</div></div>
+          <div class="descriptions-item"><div class="descriptions-label">当前版本</div><div class="descriptions-value">v1.6.8 · 2026-11-30</div></div>
           <div class="descriptions-item"><div class="descriptions-label">规范源</div><div class="descriptions-value">design.md（冷启动先读 §0）</div></div>
           <div class="descriptions-item"><div class="descriptions-label">维护约定</div><div class="descriptions-value">标记区实现为准，与文档冲突按 BUG 修</div></div>
         </div>
@@ -1519,7 +1526,7 @@ body.nav-open { overflow: hidden; }
           </div>
           <div class="row u-items-start u-gap-4">
             <div class="u-w-200">
-              <div class="card u-border"><div class="text-body">卡片描边 --border-2</div></div>
+              <div class="card"><div class="text-body">卡片描边 --border-2</div></div>
             </div>
             <span class="hint">卡片描边/表头底线用 --border-2（.05）</span>
           </div>
@@ -1540,7 +1547,7 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.divider-vertical</code></td><td>行内竖线</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;input class="input" placeholder="常规边框 --border-1"&gt;
-&lt;div class="card" style="border:1px solid var(--border-2)"&gt;...&lt;/div&gt;
+&lt;div class="card"&gt;...&lt;/div&gt;
 &lt;hr class="divider"&gt;</code></pre></div>
       </details>
     </section>
@@ -2093,28 +2100,43 @@ body.nav-open { overflow: hidden; }
         <div class="block-title">形态 <span class="en">Variants</span></div>
         <div class="row u-gap-5">
           <div class="number" data-step="1" data-min="0" data-max="99">
-            <button class="number-btn" data-op="dec" type="button">−</button>
-            <input class="input" value="1">
-            <button class="number-btn" data-op="inc" type="button">+</button>
+            <button class="number-btn" data-op="dec" type="button" aria-label="减少">−</button>
+            <input class="input" value="1" aria-label="数量">
+            <button class="number-btn" data-op="inc" type="button" aria-label="增加">+</button>
           </div>
           <div class="number" data-step="5" data-min="0" data-max="100">
-            <button class="number-btn" data-op="dec" type="button">−</button>
-            <input class="input" value="20">
-            <button class="number-btn" data-op="inc" type="button">+</button>
+            <button class="number-btn" data-op="dec" type="button" aria-label="减少">−</button>
+            <input class="input" value="20" aria-label="数量">
+            <button class="number-btn" data-op="inc" type="button" aria-label="增加">+</button>
           </div>
           <span class="hint">可点击 +/− 试试</span>
+        </div>
+        <div class="block-label">到达边界</div>
+        <div class="row u-gap-5">
+          <div class="number" data-step="1" data-min="0" data-max="99">
+            <button class="number-btn" data-op="dec" type="button" aria-label="减少">−</button>
+            <input class="input" value="0" aria-label="数量">
+            <button class="number-btn" data-op="inc" type="button" aria-label="增加">+</button>
+          </div>
+          <div class="number" data-step="1" data-min="0" data-max="99">
+            <button class="number-btn" data-op="dec" type="button" aria-label="减少">−</button>
+            <input class="input" value="99" aria-label="数量">
+            <button class="number-btn" data-op="inc" type="button" aria-label="增加">+</button>
+          </div>
+          <span class="hint">到下限 − 禁用、到上限 + 禁用</span>
         </div>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
-        <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
+        <div class="table-wrap"><table class="table"><thead><tr><th>类名/属性</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.number</code></td><td>容器，data-step/min/max</td></tr>
-          <tr><td><code>.number-btn[data-op]</code></td><td>步进按钮 dec/inc</td></tr>
+          <tr><td><code>.number-btn[data-op]</code></td><td>步进按钮 dec/inc，须 type=button + aria-label</td></tr>
+          <tr><td><code>.number-btn:disabled</code></td><td>到达 data-min / data-max 时对应钮自动禁用，JS 随输入与步进同步</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="number" data-step="1" data-min="0" data-max="99"&gt;
-  &lt;button class="number-btn" data-op="dec" type="button"&gt;−&lt;/button&gt;
-  &lt;input class="input" value="1"&gt;
-  &lt;button class="number-btn" data-op="inc" type="button"&gt;+&lt;/button&gt;
+  &lt;button class="number-btn" data-op="dec" type="button" aria-label="减少"&gt;−&lt;/button&gt;
+  &lt;input class="input" value="1" aria-label="数量"&gt;
+  &lt;button class="number-btn" data-op="inc" type="button" aria-label="增加"&gt;+&lt;/button&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
     </section>
@@ -2188,11 +2210,13 @@ body.nav-open { overflow: hidden; }
         <div class="row">
           <label class="radio"><input type="radio" name="r1" checked>选项一</label>
           <label class="radio"><input type="radio" name="r1">选项二</label>
+          <label class="radio"><input type="radio" name="r1" disabled>禁用项</label>
         </div>
         <div class="block-label">复选 Checkbox</div>
         <div class="row">
           <label class="checkbox"><input type="checkbox" checked>全选</label>
           <label class="checkbox"><input type="checkbox">选项 A</label>
+          <label class="checkbox"><input type="checkbox" disabled>禁用项</label>
         </div>
       </div>
       <details class="block api-block">
@@ -2741,16 +2765,16 @@ body.nav-open { overflow: hidden; }
         <div class="row u-items-stretch u-gap-4">
           <div class="card u-w-280">
             <div class="card-title">项目 Alpha</div>
-            <div class="card-body">负责部门：数据平台组 · 更新于 2026-11-18</div>
+            <div class="card-body">数据平台组 · 2026-11-18</div>
             <div class="row u-mt-3"><span class="tag green">运行中</span><span class="tag gray">数据表</span></div>
           </div>
-          <div class="card u-w-280 u-sh-2">
+          <div class="card elevated u-w-280">
             <div class="card-title">项目 Beta</div>
-            <div class="card-body">负责部门：应用研发组 · 更新于 2026-11-17</div>
+            <div class="card-body">应用研发组 · 2026-11-17</div>
             <div class="row u-mt-3"><span class="tag orange">维护中</span><span class="tag gray">接口</span></div>
           </div>
         </div>
-        <div class="block-label">默认描边（左）；强调态叠加 --shadow-2（右），仅浮层/强调用</div>
+        <p class="hint u-mt-3">默认描边（左）；需要浮起时叠 .elevated（右），仅浮层或强强调使用</p>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
@@ -2758,13 +2782,14 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.card</code></td><td>卡片容器：白底、12px 圆角、--border-2 描边、内边距 20px</td></tr>
           <tr><td><code>.card-title</code></td><td>卡片标题（14px/600）</td></tr>
           <tr><td><code>.card-body</code></td><td>卡片正文（12px 辅助色）</td></tr>
+          <tr><td><code>.card.elevated</code></td><td>浮起层级：--shadow-2；用于需要与页面背景分离的卡片</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="card"&gt;
   &lt;div class="card-title"&gt;项目 Alpha&lt;/div&gt;
   &lt;div class="card-body"&gt;负责部门：数据平台组&lt;/div&gt;
 &lt;/div&gt;
 &lt;!-- 强调层级时 --&gt;
-&lt;div class="card" style="box-shadow:var(--shadow-2)"&gt;…同构…&lt;/div&gt;</code></pre></div>
+&lt;div class="card elevated"&gt;…同构…&lt;/div&gt;</code></pre></div>
       </details>
     </section>
 
@@ -2775,7 +2800,7 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <div class="block-title">形态 <span class="en">Variants</span></div>
         <div class="table-wrap"><table class="table">
-          <thead><tr><th>名称</th><th>类型</th><th>状态</th><th>更新时间</th><th class="u-w-20p">操作</th></tr></thead>
+          <thead><tr><th>名称</th><th>类型</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead>
           <tbody>
             <tr><td>项目 Alpha</td><td><span class="tag gray">数据表</span></td><td><span class="tag green">运行中</span></td><td>2026-11-18</td><td><button class="btn sm link">编辑</button><button class="btn sm link" data-fg="danger">删除</button></td></tr>
             <tr><td>项目 Beta</td><td><span class="tag gray">接口</span></td><td><span class="tag orange">维护中</span></td><td>2026-11-17</td><td><button class="btn sm link">编辑</button></td></tr>
@@ -2792,7 +2817,7 @@ body.nav-open { overflow: hidden; }
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="table-wrap"&gt;
   &lt;table class="table"&gt;
-    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;名称&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;th style="width:20%"&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;名称&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
     &lt;tbody&gt;
       &lt;tr&gt;&lt;td&gt;项目 Alpha&lt;/td&gt;&lt;td&gt;&lt;span class="tag green"&gt;运行中&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;button class="btn sm link"&gt;编辑&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
     &lt;/tbody&gt;
@@ -2804,24 +2829,45 @@ body.nav-open { overflow: hidden; }
     <!-- ===== 空状态 ===== -->
     <section class="content-panel" id="panel-empty">
       <h1 class="page-title">空状态 Empty</h1>
-      <p class="page-desc">无数据占位：图标 + 主文案 + 引导按钮。</p>
+      <p class="page-desc">无数据占位：图标 + 主文案，只有存在下一步动作时才带引导按钮。</p>
       <div class="block">
         <div class="block-title">形态 <span class="en">Variants</span></div>
-        <div class="empty-state">
-          <div class="u-fs-40">🗂️</div>
-          <div class="u-fs-title" data-fg="text-2">暂无数据</div>
-          <div>当前筛选条件下没有匹配项</div>
-          <button class="btn md primary u-mt-2">新建项目</button>
+        <div class="grid grid-cols-3">
+          <div>
+            <div class="hint">图标 + 文案 + 引导</div>
+            <div class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">🗂️</div>
+              <div class="empty-state-title">暂无数据</div>
+              <div>当前筛选条件下没有匹配项</div>
+              <button class="btn md primary u-mt-2">新建项目</button>
+            </div>
+          </div>
+          <div>
+            <div class="hint">图标 + 文案</div>
+            <div class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">🗂️</div>
+              <div class="empty-state-title">暂无数据</div>
+              <div>当前筛选条件下没有匹配项</div>
+            </div>
+          </div>
+          <div>
+            <div class="hint">纯文案</div>
+            <div class="empty-state">
+              <div>没有匹配的结果，换个关键词试试</div>
+            </div>
+          </div>
         </div>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.empty-state</code></td><td>垂直居中容器</td></tr>
+          <tr><td><code>.empty-state-icon</code></td><td>40px 图标；装饰性须 aria-hidden</td></tr>
+          <tr><td><code>.empty-state-title</code></td><td>16px 主文案，--text-2</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="empty-state"&gt;
-  &lt;div style="font-size:40px"&gt;🗂️&lt;/div&gt;
-  &lt;div style="font-size:var(--fs-title)"&gt;暂无数据&lt;/div&gt;
+  &lt;div class="empty-state-icon" aria-hidden="true"&gt;🗂️&lt;/div&gt;
+  &lt;div class="empty-state-title"&gt;暂无数据&lt;/div&gt;
   &lt;button class="btn md primary"&gt;新建项目&lt;/button&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
@@ -3269,21 +3315,26 @@ body.nav-open { overflow: hidden; }
         <div class="col u-gap-4">
           <div class="progress" data-percent="60"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
           <div class="progress success" data-percent="100"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
+          <div class="progress warning" data-percent="80"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
           <div class="progress danger" data-percent="35"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
         </div>
       </div>
       <div class="block">
         <div class="block-title">环形 <span class="en">Circle</span></div>
         <div class="row u-gap-8">
-          <div class="progress-circle u-w-72 u-h-72" data-percent="75">
+          <div class="progress-circle" data-percent="75">
             <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
             <span class="progress-percent"></span>
           </div>
-          <div class="progress-circle success u-w-72 u-h-72" data-percent="100">
+          <div class="progress-circle success" data-percent="100">
             <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
             <span class="progress-percent"></span>
           </div>
-          <div class="progress-circle danger u-w-72 u-h-72" data-percent="42">
+          <div class="progress-circle warning" data-percent="60">
+            <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+            <span class="progress-percent"></span>
+          </div>
+          <div class="progress-circle danger" data-percent="42">
             <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
             <span class="progress-percent"></span>
           </div>
@@ -3294,13 +3345,13 @@ body.nav-open { overflow: hidden; }
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.progress[data-percent]</code></td><td>线形容器；叠加 <code>.success/.warning/.danger</code> 换语义色</td></tr>
           <tr><td><code>.progress-track &gt; .progress-inner</code></td><td>轨道与进度段</td></tr>
-          <tr><td><code>.progress-circle[data-percent]</code></td><td>环形容器（72px）；SVG 双 circle + 居中百分比</td></tr>
+          <tr><td><code>.progress-circle[data-percent]</code></td><td>环形容器（72px）；SVG 双 circle + 居中百分比；语义色同线形</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="progress" data-percent="60"&gt;
   &lt;div class="progress-track"&gt;&lt;div class="progress-inner"&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;span class="progress-percent"&gt;&lt;/span&gt;
 &lt;/div&gt;
-&lt;div class="progress-circle" data-percent="75" style="width:72px;height:72px"&gt;
+&lt;div class="progress-circle" data-percent="75"&gt;
   &lt;svg viewBox="0 0 72 72" width="72" height="72"&gt;
     &lt;circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/&gt;
     &lt;circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/&gt;
@@ -3342,7 +3393,7 @@ body.nav-open { overflow: hidden; }
         <div class="col u-gap-5 u-maxw-420">
           <div class="skeleton-row">
             <span class="skeleton-avatar"></span>
-            <div class="skeleton u-flex-1">
+            <div class="skeleton flex-1">
               <div class="skeleton-line w-md"></div>
               <div class="skeleton-line w-sm"></div>
             </div>
@@ -3365,7 +3416,7 @@ body.nav-open { overflow: hidden; }
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="skeleton-row"&gt;
   &lt;span class="skeleton-avatar"&gt;&lt;/span&gt;
-  &lt;div class="skeleton" style="flex:1"&gt;
+  &lt;div class="skeleton flex-1"&gt;
     &lt;div class="skeleton-line w-md"&gt;&lt;/div&gt;
     &lt;div class="skeleton-line w-sm"&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -3627,11 +3678,20 @@ body.nav-open { overflow: hidden; }
           </tbody>
         </table></div>
         <p class="hint u-mt-3">点击「项目名称 / 进度」表头切换升降序；勾选行后出现批量操作条</p>
+        <div class="block-label">排序三态 <span class="en">Sort States</span></div>
+        <div class="table-wrap"><table class="table">
+          <thead><tr>
+            <th data-sort="text" aria-sort="none">未排序</th>
+            <th data-sort="number" aria-sort="ascending">升序</th>
+            <th data-sort="text" aria-sort="descending">降序</th>
+          </tr></thead>
+        </table></div>
+        <p class="hint u-mt-3">未排序为淡色 ⇅；升序 ↑ / 降序 ↓ 走主色，同表同时只有一列处于排序态</p>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名/属性</th><th>说明</th></tr></thead><tbody>
-          <tr><td><code>th[data-sort](aria-sort)</code></td><td>可排序列；排序交互内置（数值列 td 加 <code>data-value</code>）</td></tr>
+          <tr><td><code>th[data-sort](aria-sort)</code></td><td>可排序列；<code>aria-sort</code> 三态 none / ascending / descending，交互内置（数值列 td 加 <code>data-value</code>）</td></tr>
           <tr><td><code>[data-check-all]</code></td><td>表头全选；与行勾选、批量条联动均内置</td></tr>
           <tr><td><code>.bulk-bar(.hidden)</code></td><td>批量操作条；计数与显隐由 JS 驱动</td></tr>
           <tr><td><code>[data-bulk-remove]</code></td><td>批量删除按钮；移除选中行并提示</td></tr>
@@ -3798,7 +3858,7 @@ body.nav-open { overflow: hidden; }
           <tr><td>Tabs 分区（动态用 Timeline、配置用 Descriptions）</td><td>分区内容按信息类型选组件，勿自造布局</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;nav class="breadcrumb"&gt;…当前页为末项…&lt;/nav&gt;
-&lt;div class="row" style="justify-content:space-between"&gt;
+&lt;div class="row flex-between"&gt;
   &lt;div&gt;标题 + 标签行&lt;/div&gt;
   &lt;div class="row"&gt;&lt;button class="btn md default"&gt;返回&lt;/button&gt;&lt;button class="btn md primary"&gt;编辑&lt;/button&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -3947,6 +4007,34 @@ body.nav-open { overflow: hidden; }
     if (out) out.textContent = s.value;
   }
   function syncSliders(){ document.querySelectorAll('input.slider').forEach(syncSlider); }
+  /* 数字输入：按 data-min / data-max 同步步进钮禁用态；失焦时把超界值钳制回范围 */
+  function syncNumber(wrap){
+    if (!wrap) return;
+    var inp = wrap.querySelector('.input');
+    var dec = wrap.querySelector('.number-btn[data-op="dec"]');
+    var inc = wrap.querySelector('.number-btn[data-op="inc"]');
+    var raw = inp ? String(inp.value).trim() : '';
+    var v = raw === '' ? NaN : parseFloat(raw);
+    var mn = parseFloat(wrap.getAttribute('data-min'));
+    var mx = parseFloat(wrap.getAttribute('data-max'));
+    if (dec) dec.disabled = !isNaN(mn) && !isNaN(v) && v <= mn;
+    if (inc) inc.disabled = !isNaN(mx) && !isNaN(v) && v >= mx;
+  }
+  function syncNumbers(){ document.querySelectorAll('.number').forEach(syncNumber); }
+  function clampNumber(wrap){
+    if (!wrap) return;
+    var inp = wrap.querySelector('.input');
+    var raw = inp ? String(inp.value).trim() : '';
+    var v = raw === '' ? NaN : parseFloat(raw);
+    if (!isNaN(v)) {
+      var mn = parseFloat(wrap.getAttribute('data-min'));
+      var mx = parseFloat(wrap.getAttribute('data-max'));
+      if (!isNaN(mn) && v < mn) v = mn;
+      if (!isNaN(mx) && v > mx) v = mx;
+      inp.value = String(v);
+    }
+    syncNumber(wrap);
+  }
   function syncRate(rate){
     var v = parseFloat(rate.getAttribute('data-value') || '0');
     rate.querySelectorAll('.rate-star').forEach(function(st){
@@ -4442,6 +4530,7 @@ body.nav-open { overflow: hidden; }
         if (mn !== null) v = Math.max(parseFloat(mn), v);
         if (mx !== null) v = Math.min(parseFloat(mx), v);
         inp.value = v;
+        syncNumber(wrap);
       }
     }
     /* 文本展开收起 */
@@ -4548,6 +4637,7 @@ body.nav-open { overflow: hidden; }
   });
   syncEllipsisExpands();
   syncSliders();
+  syncNumbers();
   syncProgresses();
   document.querySelectorAll('.rate').forEach(syncRate);
   document.querySelectorAll('.transfer').forEach(syncTransfer);
@@ -4573,6 +4663,15 @@ body.nav-open { overflow: hidden; }
     /* 标签选中：点击切换 checked */
     var tag = e.target.closest('.tag.checkable');
     if (tag) { tag.classList.toggle('checked'); }
+  });
+  /* 数字输入：键入时同步步进钮边界态，失焦时钳制超界值 */
+  document.addEventListener('input', function(e){
+    var inp = e.target.closest ? e.target.closest('.number .input') : null;
+    if (inp) syncNumber(inp.closest('.number'));
+  });
+  document.addEventListener('focusout', function(e){
+    var inp = e.target.closest ? e.target.closest('.number .input') : null;
+    if (inp) clampNumber(inp.closest('.number'));
   });
 })();
 /* [COMPONENTS-JS-END] */
