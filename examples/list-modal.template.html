@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目管理 · sloped 示例</title>
+  <style>
+/* [DESIGN-TOKENS] */
+/* [COMPONENTS-CSS] */
+    .biz-page { max-width: 960px; min-height: 100vh; margin-inline: auto; }
+    .biz-name { overflow-wrap: anywhere; }
+    .biz-projects-table { table-layout: fixed; }
+    .biz-projects-table th:first-child { width: 50%; }
+    .biz-projects-table td { height: calc(2 * var(--sp-8)); }
+    .biz-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .biz-retry[aria-disabled="true"] { cursor: wait; }
+    .biz-retry .spin { color: inherit; }
+    .biz-error-title { font-size: var(--fs-title); line-height: var(--line-height-heading); margin-bottom: 0; }
+    .biz-edit-footer { flex-direction: column; }
+    .biz-edit-buttons { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+    .biz-member-summary { overflow-wrap: anywhere; }
+    .biz-member-trigger, .biz-member-panel .input { width: 100%; }
+    .biz-member-trigger { text-align: start; }
+    .biz-member-trigger[aria-expanded="true"] { border-color: var(--primary); background-color: var(--bg-card); }
+    .biz-member-panel { --floating-width: 288px; }
+    .biz-member-results { margin: var(--sp-2) 0 var(--sp-1); }
+    .biz-member-panel .checkbox { display: flex; min-height: var(--sp-8); margin: 0; padding-inline: var(--sp-2); border-radius: var(--radius-sm); }
+    .biz-member-panel .checkbox:is(:hover, :focus-within) { background: var(--fill-hover); }
+    .biz-member-chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; min-height: var(--sp-6); margin-top: var(--sp-2); }
+    .biz-member-chips .tag { height: var(--sp-6); gap: var(--sp-1); }
+    .biz-member-chips .input-tag-remove { width: var(--sp-6); height: var(--sp-6); }
+  </style>
+</head>
+<body>
+  <main class="main biz-page">
+    <h1 class="page-title">项目管理</h1>
+    <section class="block" aria-labelledby="projects-title">
+      <h2 class="block-title" id="projects-title" tabindex="-1">项目列表</h2>
+      <div id="projects-status" class="biz-status" role="status">正在加载项目列表</div>
+      <div id="projects-content" data-load-state="loading" aria-busy="true">
+        <div class="table-wrap" id="projects-table">
+          <table class="table biz-projects-table" id="projects" aria-labelledby="projects-title">
+            <thead><tr><th scope="col">项目名称</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
+            <tbody id="projects-skeleton" aria-hidden="true">
+              <tr><td><div class="skeleton-line w-md"></div></td><td><div class="skeleton-line w-md"></div></td><td><div class="skeleton-line w-sm"></div></td></tr>
+              <tr><td><div class="skeleton-line w-md"></div></td><td><div class="skeleton-line w-md"></div></td><td><div class="skeleton-line w-sm"></div></td></tr>
+            </tbody>
+            <tbody id="projects-rows" hidden>
+              <tr data-members="lin">
+                <td><div class="biz-name">北岸演示站</div><div class="hint biz-member-summary"></div></td><td><span class="tag green" data-status="active">进行中</span></td>
+                <td><button class="btn link" type="button" id="edit-north" data-modal-open="edit-project">编辑</button></td>
+              </tr>
+              <tr data-members="chen qiao">
+                <td><div class="biz-name">南桥组件集</div><div class="hint biz-member-summary"></div></td><td><span class="tag gray" data-status="paused">已暂停</span></td>
+                <td><button class="btn link" type="button" id="edit-south" data-modal-open="edit-project">编辑</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="projects-empty" hidden><div class="empty-state-title">暂无项目</div></div>
+        <div class="result danger" id="projects-error" hidden>
+          <div class="result-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v5m0 5h.01"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3 class="result-title biz-error-title">项目列表加载失败</h3>
+          <div class="result-desc">重试后可重新获取项目。</div>
+          <div class="result-actions">
+            <button type="button" class="btn md primary biz-retry" id="retry-projects">
+              <span class="spin sm" id="retry-spinner" aria-hidden="true" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+              </span>
+              <span id="retry-label">重试</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-mask" data-mask="edit-project"></div>
+      <div class="modal" id="edit-project" role="dialog" aria-modal="true" aria-labelledby="edit-project-title" data-visual-viewport>
+        <div class="modal-header">
+          <h2 class="modal-title" id="edit-project-title">编辑项目</h2>
+          <button class="modal-close" type="button" id="close-edit" data-modal-close aria-label="关闭对话框">×</button>
+        </div>
+        <div class="biz-status" id="project-save-status" role="status"></div>
+        <form class="modal-body" id="project-form">
+          <div class="form-item">
+            <label class="form-label required" for="project-name">项目名称</label>
+            <input class="input" id="project-name" name="name" maxlength="40" required>
+          </div>
+          <div class="form-item">
+            <label class="form-label" for="project-status">状态</label>
+            <select class="select" id="project-status" name="status">
+              <option value="active">进行中</option>
+              <option value="paused">已暂停</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <span class="form-label" id="member-label">协作成员</span>
+            <div class="popover">
+              <button class="select biz-member-trigger" id="pick-members" type="button" data-popover aria-labelledby="member-label member-count">
+                <span id="member-count">选择成员</span>
+              </button>
+              <div class="popover-card biz-member-panel" id="member-panel" aria-labelledby="member-label">
+                <input class="input" type="search" id="member-search" aria-label="搜索协作成员" placeholder="按姓名搜索" autocomplete="off">
+                <p class="hint biz-member-results" id="member-results" role="status"></p>
+                <div id="member-options" data-popover-scroll role="group" aria-label="匹配的协作成员">
+                  <label class="checkbox"><input type="checkbox" name="members" value="chen">陈一</label>
+                  <label class="checkbox"><input type="checkbox" name="members" value="lin">林晓</label>
+                  <label class="checkbox"><input type="checkbox" name="members" value="qiao">乔然</label>
+                  <label class="checkbox"><input type="checkbox" name="members" value="zhao">赵宁</label>
+                </div>
+              </div>
+              <div class="biz-member-chips" id="member-chips"></div>
+              <template id="member-chip-template">
+                <span class="tag gray"><span></span><button type="button" class="input-tag-remove">×</button></span>
+              </template>
+            </div>
+          </div>
+        </form>
+        <div class="modal-footer biz-edit-footer" id="edit-project-actions">
+          <div class="alert danger" id="project-save-error" hidden>
+            <div class="alert-body">
+              <div class="alert-title">保存失败</div>
+              <div class="alert-content">修改仍保留，可以重试保存。</div>
+            </div>
+          </div>
+          <div class="biz-edit-buttons">
+            <button class="btn md default" type="button" id="cancel-edit" data-modal-close>取消</button>
+            <button class="btn md primary" type="submit" form="project-form" id="save-project">保存</button>
+          </div>
+        </div>
+        <div class="modal-body" id="discard-project-copy" hidden>关闭后，尚未保存的修改将丢失。</div>
+        <div class="modal-footer" id="discard-project-actions" hidden>
+          <button class="btn md default" type="button" id="keep-editing" aria-describedby="discard-project-copy">继续编辑</button>
+          <button class="btn md danger" type="button" id="discard-project" data-modal-close>放弃修改</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+/* [COMPONENTS-JS] */
+  </script>
+  <script>
+    const list = document.getElementById('projects-content');
+    const table = document.getElementById('projects-table');
+    const skeleton = document.getElementById('projects-skeleton');
+    const rows = document.getElementById('projects-rows');
+    const empty = document.getElementById('projects-empty');
+    const error = document.getElementById('projects-error');
+    const status = document.getElementById('projects-status');
+    const retry = document.getElementById('retry-projects');
+    const spinner = document.getElementById('retry-spinner');
+    const retryLabel = document.getElementById('retry-label');
+    const simulatedDelay = 600;
+
+    function showListState(state) {
+      const loading = state === 'loading';
+      const retrying = state === 'retrying';
+      list.dataset.loadState = state;
+      list.setAttribute('aria-busy', String(loading || retrying));
+      table.hidden = !loading && state !== 'ready';
+      skeleton.hidden = !loading;
+      rows.hidden = state !== 'ready';
+      empty.hidden = state !== 'empty';
+      error.hidden = state !== 'error' && !retrying;
+      retry.setAttribute('aria-disabled', String(retrying));
+      spinner.hidden = !retrying;
+      retryLabel.textContent = retrying ? '重试中' : '重试';
+      status.textContent = {
+        loading: '正在加载项目列表',
+        ready: `已加载 ${rows.rows.length} 个项目`,
+        empty: '暂无项目',
+        error: '项目列表加载失败，可以重试',
+        retrying: '正在重试加载项目列表',
+      }[state];
+    }
+
+    // 本地模拟：默认首次失败；也可通过 URL 直接查看正常或空列表。
+    const params = new URLSearchParams(location.search);
+    const scenario = params.get('scenario');
+    const firstResult = scenario === 'success' ? 'ready' : scenario === 'empty' ? 'empty' : 'error';
+    setTimeout(() => showListState(firstResult), simulatedDelay);
+
+    retry.addEventListener('click', () => {
+      if (list.dataset.loadState !== 'error') return;
+      showListState('retrying');
+      setTimeout(() => {
+        const focusWasOnRetry = document.activeElement === retry;
+        showListState('ready');
+        if (focusWasOnRetry) document.getElementById('projects-title').focus({ preventScroll: true });
+      }, simulatedDelay);
+    });
+
+    const editor = document.getElementById('edit-project');
+    const editorTitle = document.getElementById('edit-project-title');
+    const form = document.getElementById('project-form');
+    const nameInput = form.elements.namedItem('name');
+    const statusInput = form.elements.namedItem('status');
+    const memberTrigger = document.getElementById('pick-members');
+    const memberPanel = document.getElementById('member-panel');
+    const memberList = document.getElementById('member-options');
+    const memberSearch = document.getElementById('member-search');
+    const memberResults = document.getElementById('member-results');
+    const memberCount = document.getElementById('member-count');
+    const memberChips = document.getElementById('member-chips');
+    const chipTemplate = document.getElementById('member-chip-template');
+    const memberOptions = Array.from(memberList.querySelectorAll('input[name="members"]'), (input) => {
+      const label = input.labels[0];
+      return { input, label, name: label.textContent.trim() };
+    });
+    const memberNames = new Map(memberOptions.map(({ input, name }) => [input.value, name]));
+    const closeEdit = document.getElementById('close-edit');
+    const cancelEdit = document.getElementById('cancel-edit');
+    const saveButton = document.getElementById('save-project');
+    const saveError = document.getElementById('project-save-error');
+    const saveStatus = document.getElementById('project-save-status');
+    const editActions = document.getElementById('edit-project-actions');
+    const discardCopy = document.getElementById('discard-project-copy');
+    const discardActions = document.getElementById('discard-project-actions');
+    const keepEditing = document.getElementById('keep-editing');
+    const discardChanges = document.getElementById('discard-project');
+    let editingRow, initialDraft, lastEditorFocus;
+    let saving = false, failNextSave = false;
+
+    function renderMemberSummary(row) {
+      const names = row.dataset.members.split(' ').filter(Boolean).map((id) => memberNames.get(id));
+      row.querySelector('.biz-member-summary').textContent = names.length ? `协作：${names.join('、')}` : '暂无协作成员';
+    }
+    Array.from(rows.rows).forEach(renderMemberSummary);
+
+    function renderMemberChips() {
+      const selected = memberOptions.filter(({ input }) => input.checked);
+      memberCount.textContent = selected.length ? `已选 ${selected.length} 人` : '选择成员';
+      memberChips.replaceChildren(...selected.map(({ input, name }) => {
+        const chip = chipTemplate.content.firstElementChild.cloneNode(true);
+        chip.firstElementChild.textContent = name;
+        const remove = chip.querySelector('button');
+        remove.setAttribute('aria-label', `移除 ${name}`);
+        remove.disabled = saving;
+        remove.addEventListener('click', () => {
+          input.checked = false;
+          renderMemberChips();
+          memberTrigger.focus({ preventScroll: true });
+        });
+        return chip;
+      }));
+    }
+
+    function filterMembers() {
+      const query = memberSearch.value.trim();
+      let matches = 0;
+      for (const { name, label } of memberOptions) {
+        label.hidden = !name.includes(query);
+        if (!label.hidden) matches++;
+      }
+      memberList.scrollTop = 0;
+      memberResults.textContent = matches ? `${query ? '找到' : '可选'} ${matches} 位成员` : '无匹配成员';
+    }
+
+    memberTrigger.addEventListener('click', () => {
+      if (memberTrigger.getAttribute('aria-expanded') === 'true') return;
+      memberSearch.value = '';
+      filterMembers();
+    });
+    memberSearch.addEventListener('input', filterMembers);
+    memberPanel.addEventListener('change', renderMemberChips);
+    memberPanel.addEventListener('keydown', (event) => {
+      if (event.isComposing) {
+        if (event.key === 'Escape') event.stopPropagation();
+        return;
+      }
+      if (!['Enter', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault(); // 查询和选项操作不触发表单保存。
+      const visibleOptions = memberOptions.filter(({ input, label }) => !input.disabled && !label.hidden).map(({ input }) => input);
+      if (event.key === 'Enter') {
+        if (event.target === memberSearch) visibleOptions[0]?.focus();
+        else if (!event.repeat && visibleOptions.includes(event.target)) event.target.click();
+        return;
+      }
+      const stops = [memberSearch, ...visibleOptions];
+      const current = stops.indexOf(event.target);
+      if (current < 0) return;
+      const next = current + (event.key === 'ArrowDown' ? 1 : -1);
+      stops[Math.max(0, Math.min(stops.length - 1, next))].focus();
+    });
+
+    function readDraft() {
+      const members = memberOptions.filter(({ input }) => input.checked).map(({ input }) => input.value).join(' ');
+      return { name: nameInput.value, status: statusInput.value, members };
+    }
+
+    function showDiscardConfirmation(show) {
+      // 在同一个弹窗里确认；隐藏表单不重置值，也不叠第二层遮罩。
+      editorTitle.textContent = show ? '放弃未保存的修改？' : '编辑项目';
+      form.hidden = editActions.hidden = closeEdit.hidden = show;
+      discardCopy.hidden = discardActions.hidden = !show;
+    }
+
+    function resumeEditing() {
+      showDiscardConfirmation(false);
+      const previous = memberPanel.contains(lastEditorFocus) ? memberTrigger : lastEditorFocus;
+      (previous?.getClientRects().length ? previous : nameInput).focus({ preventScroll: true });
+    }
+
+    editor.addEventListener('focusin', (event) => {
+      if (discardActions.hidden) lastEditorFocus = event.target;
+    });
+    keepEditing.addEventListener('click', resumeEditing);
+
+    editor.addEventListener('overlay-before-close', (event) => {
+      if (saving) {
+        event.preventDefault();
+        saveButton.focus({ preventScroll: true });
+      } else if (!discardActions.hidden) {
+        if (event.detail.trigger === discardChanges) return;
+        event.preventDefault();
+        resumeEditing();
+      } else if (initialDraft && Object.entries(readDraft()).some(([key, value]) => value !== initialDraft[key])) {
+        event.preventDefault();
+        showDiscardConfirmation(true);
+        keepEditing.focus({ preventScroll: true });
+      }
+    });
+
+    function setSaving(pending) {
+      saving = pending;
+      saveButton.classList.toggle('loading', pending);
+      saveButton.textContent = pending ? '保存中' : '保存';
+      if (pending) saveButton.focus({ preventScroll: true });
+      nameInput.disabled = statusInput.disabled = closeEdit.disabled = cancelEdit.disabled = pending;
+      memberTrigger.disabled = memberSearch.disabled = pending;
+      memberOptions.forEach(({ input }) => { input.disabled = pending; });
+      memberChips.querySelectorAll('button').forEach((button) => { button.disabled = pending; });
+      saveStatus.textContent = pending ? '正在保存项目' : '';
+    }
+
+    async function simulateSave() {
+      await new Promise((resolve) => setTimeout(resolve, simulatedDelay));
+      if (failNextSave) {
+        failNextSave = false;
+        throw new Error('模拟首次保存失败');
+      }
+    }
+
+    document.getElementById('projects').addEventListener('click', (event) => {
+      const edit = event.target.closest('[data-modal-open]');
+      if (!edit || editor.classList.contains('open')) return;
+      editingRow = edit.closest('tr');
+      nameInput.value = editingRow.querySelector('.biz-name').textContent;
+      statusInput.value = editingRow.querySelector('.tag').dataset.status;
+      const members = editingRow.dataset.members.split(' ');
+      memberOptions.forEach(({ input }) => { input.checked = members.includes(input.value); });
+      renderMemberChips();
+      initialDraft = readDraft();
+      lastEditorFocus = null;
+      failNextSave = params.get('save') !== 'success';
+      saveError.hidden = true;
+      saveStatus.textContent = '';
+      saveButton.textContent = '保存';
+      showDiscardConfirmation(false);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!editor.classList.contains('open') || !editingRow || saving || !discardActions.hidden) return;
+      const draft = readDraft();
+      saveError.hidden = true;
+      setSaving(true);
+      let failed = false;
+      try {
+        await simulateSave();
+      } catch {
+        failed = true;
+      } finally {
+        setSaving(false);
+      }
+      if (failed) {
+        saveError.hidden = false;
+        saveButton.textContent = '重试保存';
+        saveStatus.textContent = '保存失败，修改仍保留，可以重试保存。';
+        return;
+      }
+      editingRow.querySelector('.biz-name').textContent = draft.name;
+      const tag = editingRow.querySelector('.tag');
+      tag.dataset.status = draft.status;
+      tag.textContent = statusInput.selectedOptions[0].textContent;
+      tag.classList.toggle('green', draft.status === 'active');
+      tag.classList.toggle('gray', draft.status === 'paused');
+      editingRow.dataset.members = draft.members;
+      renderMemberSummary(editingRow);
+      initialDraft = draft; // 成功回写后已无未保存修改，沿用组件的正常关闭和焦点归还。
+      cancelEdit.click();
+      status.textContent = `已保存项目「${draft.name}」`;
+    });
+  </script>
+</body>
+</html>
