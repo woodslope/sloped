@@ -133,7 +133,7 @@ body { font-family: var(--font-family-base); font-size: var(--fs-body); color: v
 .btn.md { height: 32px; padding: 0 15px; }
 .btn.lg { height: 36px; padding: 0 19px; }
 /* 按类型定义状态色；真实交互和画廊静态对照读取同一组值。 */
-.btn.primary { --btn-bg: var(--primary); --btn-text: #fff; --btn-hover-bg: var(--primary-hover); --btn-active-bg: var(--primary-active); }
+.btn.primary { --btn-bg: var(--primary); --btn-text: #fff; --btn-hover-bg: color-mix(in srgb, var(--primary), var(--primary-hover) 20%); --btn-active-bg: var(--primary-active); }
 .btn.default { --btn-bg: var(--fill-1); --btn-text: var(--text-2); --btn-hover-bg: var(--fill-hover); --btn-hover-text: var(--text-1); --btn-active-bg: var(--border-1); }
 .btn.secondary { --btn-bg: var(--primary-light); --btn-text: var(--primary-active); --btn-hover-bg: var(--primary-light-hover); --btn-active-border: var(--primary); }
 .btn.danger:not(:where(.outline)) { --btn-bg: var(--danger-active); --btn-text: #fff; --btn-hover-bg: var(--danger-text); --btn-active-border: var(--danger-active); }
@@ -170,7 +170,7 @@ body { font-family: var(--font-family-base); font-size: var(--fs-body); color: v
 
 /* ---- 徽标 ---- */
 .badge-wrap { position: relative; display: inline-flex; }
-.badge-count { position: absolute; top: -8px; right: -10px; min-width: 18px; height: 18px; border-radius: var(--radius-pill); background: var(--danger); color: #fff; font-size: var(--fs-caption); font-weight: var(--fw-semibold); display: flex; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid var(--bg-card); }
+.badge-count { position: absolute; top: -8px; right: -10px; min-width: 18px; height: 18px; border-radius: var(--radius-pill); background: var(--danger-active); color: #fff; font-size: var(--fs-caption); font-weight: var(--fw-semibold); display: flex; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid var(--bg-card); }
 
 /* ---- 开关 ---- */
 .switch { position: relative; width: 44px; height: 22px; flex-shrink: 0; background: var(--border-1); border-radius: var(--radius-pill); border: none; cursor: pointer; transition: background .2s; padding: 0; }
@@ -330,11 +330,12 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .cascader-value.placeholder { color: var(--text-3); }
 .cascader-arrow { color: var(--text-3); transition: transform .15s; }
 .cascader.open .cascader-trigger .cascader-arrow { transform: rotate(180deg); }
-.cascader-panel { position: absolute; top: calc(100% + var(--sp-1)); left: 0; z-index: 10; display: none; background: var(--bg-card); border-radius: var(--radius-md); box-shadow: var(--shadow-3); }
+.cascader-panel { position: absolute; top: calc(100% + var(--sp-1)); left: var(--cascader-shift, 0px); width: max-content; max-width: var(--cascader-limit, calc(100vw - var(--sp-4))); z-index: 10; display: none; background: var(--bg-card); border-radius: var(--radius-md); box-shadow: var(--shadow-3); }
 .cascader.open .cascader-panel { display: flex; }
-.cascader-menu { min-width: 150px; max-height: 240px; overflow-y: auto; padding: var(--sp-1) 0; border-left: 1px solid var(--border-2); list-style: none; margin: 0; }
+.cascader-menu { flex: 0 1 150px; width: 150px; min-width: 0; max-height: 240px; overflow-y: auto; padding: var(--sp-1) 0; border-left: 1px solid var(--border-2); list-style: none; margin: 0; }
 .cascader-menu:first-child { border-left: 0; }
-.cascader-option { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 100%; height: 36px; padding: 0 var(--sp-3); border: 0; background: none; font-family: inherit; font-size: var(--fs-body); color: var(--text-1); text-align: left; cursor: pointer; }
+.cascader-option { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 100%; min-height: 36px; padding: var(--sp-1) var(--sp-3); border: 0; background: none; font-family: inherit; font-size: var(--fs-body); color: var(--text-1); text-align: left; cursor: pointer; }
+.cascader-label { min-width: 0; overflow-wrap: anywhere; text-align: start; }
 .cascader-option:hover { background: var(--fill-hover); }
 .cascader-option.active { color: var(--primary); font-weight: var(--fw-medium); }
 .cascader-option .cascader-child-arrow { color: var(--text-3); flex-shrink: 0; }
@@ -342,11 +343,11 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 
 /* ---- 穿梭框 ---- */
 .transfer { display: flex; align-items: center; gap: var(--sp-3); }
-.transfer-panel { width: 260px; background: var(--bg-card); border: 1px solid var(--border-1); border-radius: var(--radius-md); display: flex; flex-direction: column; }
+.transfer-panel { align-self: stretch; width: 260px; background: var(--bg-card); border: 1px solid var(--border-1); border-radius: var(--radius-md); display: flex; flex-direction: column; }
 .transfer-header { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: var(--sp-1) var(--sp-3); font-size: var(--fs-caption); color: var(--text-2); border-bottom: 1px solid var(--border-2); }
 .transfer-count { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .transfer-body { flex: 1; max-height: 244px; overflow-y: auto; padding: var(--sp-2); display: flex; flex-direction: column; gap: 2px; }
-.transfer-body:empty::after { content: '暂无数据'; display: block; padding: var(--sp-6) 0; text-align: center; font-size: var(--fs-caption); color: var(--text-3); }
+.transfer-body:empty::after { content: '暂无数据'; display: block; margin: auto 0; padding: var(--sp-6) 0; text-align: center; font-size: var(--fs-caption); color: var(--text-3); }
 .transfer-item { display: flex; align-items: center; gap: var(--sp-2); height: 36px; padding: 0 var(--sp-2); margin: 0; border-radius: var(--radius-sm); font-size: var(--fs-body); }
 .transfer-item:hover { background: var(--fill-hover); }
 .transfer-item input { flex-shrink: 0; }
@@ -365,7 +366,7 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .rate.disabled .rate-star { color: var(--fill-0); cursor: not-allowed; }
 
 /* ---- 卡片 ---- */
-.card { border: 1px solid var(--border-2); border-radius: var(--radius-lg); padding: var(--sp-5); background: var(--bg-card); }
+.card { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border-2); border-radius: var(--radius-lg); padding: var(--sp-5); background: var(--bg-card); }
 .card.elevated { box-shadow: var(--shadow-2); }
 .card-title { font-size: var(--fs-title); font-weight: var(--fw-semibold); line-height: var(--line-height-heading); color: var(--text-1); margin-bottom: var(--sp-2); }
 .card-body { font-size: var(--fs-body); color: var(--text-2); }
@@ -390,6 +391,7 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 /* ---- 空状态 ---- */
 .empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-8); color: var(--text-3); font-size: var(--fs-caption); }
 .empty-state-icon { font-size: 40px; }
+.empty-state-icon > .icon-svg { width: 1em; height: 1em; }
 .empty-state-title { font-size: var(--fs-title); color: var(--text-2); }
 
 /* ---- 描述列表 ---- */
@@ -410,7 +412,7 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .timeline-item.danger .timeline-dot { background: var(--danger); }
 .timeline-tail { width: 1px; flex: 1; margin-top: 2px; background: var(--border-1); }
 .timeline-item:last-child .timeline-tail { display: none; }
-.timeline-content { margin-left: var(--sp-3); }
+.timeline-content { min-width: 0; overflow-wrap: anywhere; margin-left: var(--sp-3); }
 .timeline-time { font-size: var(--fs-caption); color: var(--text-3); }
 .timeline-title { font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--text-1); margin-top: 2px; }
 .timeline-desc { font-size: var(--fs-caption); color: var(--text-2); margin-top: 2px; line-height: var(--line-height-body); }
@@ -420,9 +422,9 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .avatar.sm { width: 24px; height: 24px; font-size: var(--fs-caption); }
 .avatar.md { width: 32px; height: 32px; }
 .avatar.lg { width: 64px; height: 64px; font-size: var(--fs-title); }
-.avatar.success { background: var(--success-light); color: var(--success); }
-.avatar.warning { background: var(--warning-light); color: var(--warning); }
-.avatar.danger { background: var(--danger-light); color: var(--danger); }
+.avatar.success { background: var(--success-light); color: var(--success-text); }
+.avatar.warning { background: var(--warning-light); color: var(--warning-text); }
+.avatar.danger { background: var(--danger-light); color: var(--danger-text); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar-group { display: inline-flex; }
 .avatar-group .avatar { border: 2px solid var(--bg-card); }
@@ -490,9 +492,11 @@ input[type=number].input::-webkit-outer-spin-button, input[type=number].input::-
 .steps-item:last-child .steps-line { display: none; }
 .steps-item.done .steps-dot { border-color: var(--primary); color: var(--primary); }
 .steps-item.active .steps-dot { border-color: var(--primary); background: var(--primary); color: #fff; box-shadow: var(--halo); }
+.steps-item.danger .steps-dot { border-color: var(--danger); color: var(--danger-text); }
 .steps-item.done .steps-line, .steps-item.active .steps-line { background: var(--primary); }
 .steps-label { margin-left: var(--sp-3); padding-top: 4px; color: var(--text-3); font-size: var(--fs-body); }
 .steps-item.done .steps-label, .steps-item.active .steps-label { color: var(--text-1); }
+.steps-item.danger .steps-label { color: var(--danger-text); }
 
 /* ---- 菜单 ---- */
 .menu { display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -960,6 +964,7 @@ button:where(.tag.checkable) { border: 0; font-family: inherit; }
   .grid-cols-2, .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr; }
   .descriptions, .descriptions.cols-2 { grid-template-columns: 1fr; }
   .row { gap: var(--sp-2); }
+  .cascader-option { padding-inline: var(--sp-2); gap: var(--sp-1); }
 }
 @media (hover: none) { .code-copy-btn { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
@@ -976,7 +981,7 @@ button:where(.tag.checkable) { border: 0; font-family: inherit; }
 .swatch { width: auto; cursor: copy; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-2); background: var(--bg-card); box-shadow: var(--shadow-1); }
 /* 浅色 token（--warning-light/--fill-1 等）与白卡几乎同色，用内描边兜住色块边界 */
 .swatch .chip { height: 52px; box-shadow: inset 0 0 0 1px var(--border-1); }
-.swatch .info { padding: var(--sp-2) var(--sp-3); }
+.swatch .info { padding: var(--sp-2) var(--sp-3); overflow-wrap: anywhere; }
 .swatch .info .n { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-1); font-family: var(--font-family-code); }
 .swatch .info .v { font-size: var(--fs-caption); color: var(--text-3); margin-top: 2px; font-family: var(--font-family-code); }
 .type-row { display: flex; align-items: baseline; gap: var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px dashed var(--border-2); }
@@ -1035,7 +1040,6 @@ button:where(.tag.checkable) { border: 0; font-family: inherit; }
   --btn-state-text: var(--btn-hover-text);
   --btn-state-border: var(--btn-active-border, var(--btn-hover-border));
 }
-.button-state-matrix [data-button-state="focus-visible"] { box-shadow: var(--focus-ring); }
 @container (width < 760px) {
   .button-state-matrix { display: block; }
   .button-state-matrix thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -1069,9 +1073,6 @@ button:where(.tag.checkable) { border: 0; font-family: inherit; }
   .switch-state-note { display: block; }
   .switch-state-note::before { content: none; }
 }
-.link-state-matrix [data-link-state="hover"] { background: var(--fill-1); text-decoration: underline; }
-.link-state-matrix [data-link-state="active"] { background: var(--fill-hover); text-decoration: underline; }
-.link-state-matrix [data-link-state="focus"] { box-shadow: var(--focus-ring); }
 .variant-samples { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
 .variant-sample { min-width: calc(var(--sp-10) * 2); display: grid; justify-items: center; gap: var(--sp-2); }
 @media (max-width: 600px) { .tag-choice-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1321,6 +1322,7 @@ body.nav-open { overflow: hidden; }
 [data-bg="warning"] { background: var(--warning) !important; }
 [data-bg="warning-light"] { background: var(--warning-light) !important; }
 [data-fg="danger"] { color: var(--danger) !important; }
+[data-fg="danger-text"] { color: var(--danger-text) !important; }
 [data-fg="primary"] { color: var(--primary) !important; }
 [data-fg="text-1"] { color: var(--text-1) !important; }
 [data-fg="text-2"] { color: var(--text-2) !important; }
@@ -1386,7 +1388,7 @@ body.nav-open { overflow: hidden; }
 .u-mb-5 { margin-bottom: var(--sp-5); }
 .u-minw-180 { min-width: 180px; }
 .u-minw-240 { min-width: 240px; }
-.u-minw-280 { min-width: 280px; }
+.u-minw-280 { min-width: min(280px, 100%); }
 .u-mt-1 { margin-top: var(--sp-1); }
 .u-mt-2 { margin-top: var(--sp-2); }
 .u-mt-3 { margin-top: var(--sp-3); }
@@ -1434,7 +1436,7 @@ body.nav-open { overflow: hidden; }
     </button>
     <span class="gallery-group" id="gallery-group">总览</span>
     <span class="gallery-title" id="gallery-title">总览 Overview</span>
-    <span class="gallery-ver">v1.7.10</span>
+    <span class="gallery-ver">v1.7.12</span>
   </div>
   <div class="gallery-mask" id="gallery-mask"></div>
 
@@ -1442,7 +1444,7 @@ body.nav-open { overflow: hidden; }
   <nav class="sidebar" id="gallery-sidebar" aria-label="组件库导航" tabindex="-1">
 <div class="sidebar-brand">
         <div class="logo">sloped <b>UI</b></div>
-        <div class="sub">组件库设计规范 v1.7.10</div>
+        <div class="sub">组件库设计规范 v1.7.12</div>
       </div>
       <div class="nav-search"><input type="search" id="nav-search-input" class="nav-search-input" placeholder="搜索面板" aria-label="搜索面板"></div>
       <div class="nav-search-empty" id="nav-search-empty" hidden>无匹配组件</div>
@@ -1613,7 +1615,7 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">版本与维护 <span class="en">Version</span></h2>
         <div class="descriptions">
-          <div class="descriptions-item"><div class="descriptions-label">当前版本</div><div class="descriptions-value">v1.7.10 · 2026-12-08</div></div>
+          <div class="descriptions-item"><div class="descriptions-label">当前版本</div><div class="descriptions-value">v1.7.12 · 2026-12-09</div></div>
           <div class="descriptions-item"><div class="descriptions-label">规范源</div><div class="descriptions-value">design.md（冷启动先读 §0）</div></div>
           <div class="descriptions-item"><div class="descriptions-label">维护约定</div><div class="descriptions-value">标记区实现为准，与文档冲突按 BUG 修</div></div>
         </div>
@@ -2017,32 +2019,34 @@ body.nav-open { overflow: hidden; }
         <h2 class="block-title">徽标样式 <span class="en">Variants</span></h2>
         <h3 class="block-label">计数与文字角标</h3>
         <div class="variant-samples badge-count-samples">
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="没有新消息"><span class="icon" aria-hidden="true">📬</span><span class="badge-count" aria-hidden="true" hidden>0</span></span><figcaption class="hint">无角标</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="未读 0 条"><span class="icon" aria-hidden="true">📬</span><span class="badge-count" aria-hidden="true">0</span></span><figcaption class="hint">显示 0</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="未读 99 条"><span class="icon" aria-hidden="true">📬</span><span class="badge-count" aria-hidden="true">99</span></span><figcaption class="hint">上限 99</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="未读 100 条"><span class="icon" aria-hidden="true">📬</span><span class="badge-count" aria-hidden="true">99+</span></span><figcaption class="hint">超过 99</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="新功能"><span class="icon" aria-hidden="true">📬</span><span class="badge-count" aria-hidden="true">新</span></span><figcaption class="hint">文字角标</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="没有新消息"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-count" aria-hidden="true" hidden>0</span></span><figcaption class="hint">无角标</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="未读 0 条"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-count" aria-hidden="true">0</span></span><figcaption class="hint">显示 0</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="未读 99 条"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-count" aria-hidden="true">99</span></span><figcaption class="hint">上限 99</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="未读 100 条"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-count" aria-hidden="true">99+</span></span><figcaption class="hint">超过 99</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="新功能"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-count" aria-hidden="true">新</span></span><figcaption class="hint">文字角标</figcaption></figure>
         </div>
         <h3 class="block-label">提醒点与状态点</h3>
         <div class="variant-samples">
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="有新消息"><span class="icon" aria-hidden="true">📬</span><span class="badge-dot" aria-hidden="true"></span></span><figcaption class="hint">有新消息</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="成功"><span class="icon" aria-hidden="true">📬</span><span class="badge-status success" aria-hidden="true"></span></span><figcaption class="hint">成功</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="警告"><span class="icon" aria-hidden="true">📬</span><span class="badge-status warning" aria-hidden="true"></span></span><figcaption class="hint">警告</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="异常"><span class="icon" aria-hidden="true">📬</span><span class="badge-status danger" aria-hidden="true"></span></span><figcaption class="hint">异常</figcaption></figure>
-          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="信息"><span class="icon" aria-hidden="true">📬</span><span class="badge-status info" aria-hidden="true"></span></span><figcaption class="hint">信息</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="有新消息"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-dot" aria-hidden="true"></span></span><figcaption class="hint">有新消息</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="成功"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-status success" aria-hidden="true"></span></span><figcaption class="hint">成功</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="警告"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-status warning" aria-hidden="true"></span></span><figcaption class="hint">警告</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="异常"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-status danger" aria-hidden="true"></span></span><figcaption class="hint">异常</figcaption></figure>
+          <figure class="variant-sample"><span class="badge-wrap" role="img" aria-label="信息"><span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span><span class="badge-status info" aria-hidden="true"></span></span><figcaption class="hint">信息</figcaption></figure>
         </div>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.badge-wrap</code></td><td>定位容器，必需</td></tr>
-          <tr><td><code>.icon</code></td><td>图标底座</td></tr>
+          <tr><td><code>.icon</code></td><td>图标底座，示例内嵌 <code>.icon-svg</code></td></tr>
           <tr><td><code>.badge-count</code></td><td>由调用方提供展示值；超过 99 传入 99+，计数为 0 时可省略角标或显式显示 0</td></tr>
           <tr><td><code>.badge-dot</code></td><td>红点提醒（8px 圆点）</td></tr>
           <tr><td><code>.badge-status(.success/.warning/.danger/.info)</code></td><td>状态点；语义色圆点</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;span class="badge-wrap" role="img" aria-label="未读 100 条"&gt;
-  &lt;span class="icon" aria-hidden="true"&gt;📬&lt;/span&gt;
+  &lt;span class="icon" aria-hidden="true"&gt;
+    &lt;svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;rect x="3" y="5" width="18" height="14" rx="2"/&gt;&lt;path d="m3 8 9 6 9-6"/&gt;&lt;/svg&gt;
+  &lt;/span&gt;
   &lt;span class="badge-count" aria-hidden="true"&gt;99+&lt;/span&gt;
 &lt;/span&gt;</code></pre></div>
       </details>
@@ -2281,34 +2285,22 @@ body.nav-open { overflow: hidden; }
       <h1 class="page-title">链接 Link</h1>
       <p class="page-desc">用于导航到其它页面或当前页的指定位置；触发操作时使用按钮。</p>
       <div class="block">
-        <h2 class="block-title" id="link-states-title">语义与状态 <span class="en">Tones &amp; States</span></h2>
-        <table class="variant-matrix link-state-matrix" aria-labelledby="link-states-title">
-          <thead><tr><th scope="col">语义</th><th scope="col">常态</th><th scope="col">悬停</th><th scope="col">按下</th><th scope="col">聚焦</th><th scope="col">禁用</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">默认</th><td><span class="text-link">详情</span></td><td><span class="text-link" data-link-state="hover">详情</span></td><td><span class="text-link" data-link-state="active">详情</span></td><td><span class="text-link" data-link-state="focus">详情</span></td><td><a class="text-link" role="link" aria-disabled="true">详情</a></td></tr>
-            <tr><th scope="row">成功</th><td><span class="text-link success">详情</span></td><td><span class="text-link success" data-link-state="hover">详情</span></td><td><span class="text-link success" data-link-state="active">详情</span></td><td><span class="text-link success" data-link-state="focus">详情</span></td><td><a class="text-link success" role="link" aria-disabled="true">详情</a></td></tr>
-            <tr><th scope="row">警告</th><td><span class="text-link warning">详情</span></td><td><span class="text-link warning" data-link-state="hover">详情</span></td><td><span class="text-link warning" data-link-state="active">详情</span></td><td><span class="text-link warning" data-link-state="focus">详情</span></td><td><a class="text-link warning" role="link" aria-disabled="true">详情</a></td></tr>
-            <tr><th scope="row">危险</th><td><span class="text-link danger">详情</span></td><td><span class="text-link danger" data-link-state="hover">详情</span></td><td><span class="text-link danger" data-link-state="active">详情</span></td><td><span class="text-link danger" data-link-state="focus">详情</span></td><td><a class="text-link danger" role="link" aria-disabled="true">详情</a></td></tr>
-          </tbody>
-        </table>
-        <h3 class="block-label">导航体验</h3>
+        <h2 class="block-title">导航示例</h2>
         <div class="row">
           <a class="text-link" href="#panel-overview">组件总览</a>
           <a class="text-link" href="#panel-colors"><img class="component-glyph" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiB2aWV3Qm94PSIwIDAgMTIgMTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJlZGl0L2xpbmsiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMi42NDEyNCA3Ljk0NDU0QzIuMjUwNzIgOC4zMzUwNyAyLjI1MDcyIDguOTY4MjMgMi42NDEyNCA5LjM1ODc2QzMuMDMxNzcgOS43NDkyOCAzLjY2NDkzIDkuNzQ5MjggNC4wNTU0NiA5LjM1ODc2TDYuMTc2NzggNy4yMzc0NEM2LjU2NzMgNi44NDY5MSA2LjU2NzMgNi4yMTM3NSA2LjE3Njc4IDUuODIzMjJMNi44ODM4OCA1LjExNjEyQzcuNjY0OTMgNS44OTcxNyA3LjY2NDkzIDcuMTYzNSA2Ljg4Mzg4IDcuOTQ0NTRMNC43NjI1NiAxMC4wNjU5QzMuOTgxNTEgMTAuODQ2OSAyLjcxNTE4IDEwLjg0NjkgMS45MzQxNCAxMC4wNjU5QzEuMTUzMDkgOS4yODQ4MiAxLjE1MzA5IDguMDE4NDkgMS45MzQxNCA3LjIzNzQ0TDMuMTcxNTcgNkwzLjg3ODY4IDYuNzA3MTFMMi42NDEyNCA3Ljk0NDU0Wk01LjExNjEyIDYuODgzODhDNC4zMzUwNyA2LjEwMjgzIDQuMzM1MDcgNC44MzY1IDUuMTE2MTIgNC4wNTU0Nkw3LjIzNzQ0IDEuOTM0MTRDOC4wMTg0OSAxLjE1MzA5IDkuMjg0ODIgMS4xNTMwOSAxMC4wNjU5IDEuOTM0MTRDMTAuODQ2OSAyLjcxNTE4IDEwLjg0NjkgMy45ODE1MSAxMC4wNjU5IDQuNzYyNTZMOC44Mjg0MyA2TDguMTIxMzIgNS4yOTI4OUw5LjM1ODc2IDQuMDU1NDZDOS43NDkyOCAzLjY2NDkzIDkuNzQ5MjggMy4wMzE3NyA5LjM1ODc2IDIuNjQxMjRDOC45NjgyMyAyLjI1MDcyIDguMzM1MDcgMi4yNTA3MiA3Ljk0NDU0IDIuNjQxMjRMNS44MjMyMiA0Ljc2MjU2QzUuNDMyNyA1LjE1MzA5IDUuNDMyNyA1Ljc4NjI1IDUuODIzMjIgNi4xNzY3OEw1LjExNjEyIDYuODgzODhaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzE2NURGRiIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="16" height="16">查看色板</a>
-          <a class="text-link success" href="#panel-result">查看成功结果</a>
-          <a class="text-link warning" href="#panel-alert">查看风险提示</a>
-          <a class="text-link danger" href="#panel-popconfirm">查看危险操作说明</a>
-          <a class="text-link" role="link" aria-disabled="true">暂无访问权限</a>
+          <a class="text-link" role="link" aria-disabled="true">查看归档（无权限）</a>
         </div>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名 / 属性</th><th>说明</th></tr></thead><tbody>
-          <tr><td><code>.text-link / .success / .warning / .danger</code></td><td>真实导航用 a[href]；修饰类表达语义，不替代说明文字。</td></tr>
+          <tr><td><code>.text-link</code></td><td>导航使用默认链接色。成功、风险和失败由独立的标签或提示文字表达。</td></tr>
+          <tr><td><code>.success / .warning / .danger</code></td><td>仅为已有的彩色链接保留兼容，新页面不使用。</td></tr>
           <tr><td><code>aria-disabled=&quot;true&quot;</code></td><td>不可用时不渲染 <code>href</code>，加 <code>role="link"</code> 与 <code>aria-disabled="true"</code>；不进入 Tab 顺序。</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button type="button" class="code-copy-btn">复制</button><pre class="code"><code>&lt;a class="text-link" href="settings.html"&gt;查看设置&lt;/a&gt;
-&lt;a class="text-link" role="link" aria-disabled="true"&gt;暂无访问权限&lt;/a&gt;</code></pre></div>
+&lt;a class="text-link" role="link" aria-disabled="true"&gt;查看归档（无权限）&lt;/a&gt;</code></pre></div>
       </details>
     </section>
 
@@ -2514,8 +2506,11 @@ body.nav-open { overflow: hidden; }
         <h2 class="block-title">形态 <span class="en">Variants</span></h2>
         <div class="col u-gap-3 u-maxw-320">
           <input class="input" placeholder="请输入内容">
-          <div class="input-wrap"><span class="prefix">🔍</span><input class="input" placeholder="带前缀搜索"></div>
-          <input class="input lg" placeholder="大尺寸 40px">
+          <div class="input-wrap">
+            <span class="prefix icon-svg arco-icon sm" data-arco-icon="search" aria-hidden="true"></span>
+            <input class="input" placeholder="带前缀搜索">
+          </div>
+          <input class="input lg" placeholder="大尺寸 36px">
           <input class="input" value="禁用" disabled>
           <div class="col u-gap-1">
             <input class="input invalid" value="格式不正确" aria-invalid="true">
@@ -2527,12 +2522,12 @@ body.nav-open { overflow: hidden; }
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.input</code></td><td>文本输入；:hover/:focus/:disabled 内置</td></tr>
-          <tr><td><code>.input.lg</code></td><td>大尺寸 40px</td></tr>
+          <tr><td><code>.input.lg</code></td><td>大尺寸 36px</td></tr>
           <tr><td><code>.input-wrap &gt; .prefix + .input</code></td><td>前缀组合</td></tr>
           <tr><td><code>.input.invalid</code></td><td>校验失败：危险色描边 + 焦点环；同排配 <code>.form-error</code> 文案</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="input-wrap"&gt;
-  &lt;span class="prefix"&gt;🔍&lt;/span&gt;
+  &lt;span class="prefix icon-svg arco-icon sm" data-arco-icon="search" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;input class="input" placeholder="搜索..."&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
@@ -2799,7 +2794,7 @@ body.nav-open { overflow: hidden; }
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.cascader</code></td><td>容器；打开态加 <code>.open</code></td></tr>
           <tr><td><code>.cascader-trigger</code> + <code>.cascader-value(.placeholder)</code></td><td>触发按钮与回填文本</td></tr>
-          <tr><td><code>.cascader-panel &gt; .cascader-menu[data-level]</code></td><td>多列菜单，列宽 150px</td></tr>
+          <tr><td><code>.cascader-panel &gt; .cascader-menu[data-level]</code></td><td>多列菜单，常规列宽 150px；空间不足时各列同时收窄</td></tr>
           <tr><td><code>.cascader-option(.has-child/.active)</code></td><td>选项行；子级选项需带 <code>data-parent</code> 关联父级</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="cascader"&gt;
@@ -3157,7 +3152,7 @@ body.nav-open { overflow: hidden; }
               <div class="steps-node"><span class="steps-dot"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="steps-line"></span></div>
               <span class="steps-label">模型标签</span>
             </div>
-            <div class="steps-item active">
+            <div class="steps-item active" aria-current="step">
               <div class="steps-node"><span class="steps-dot">3</span><span class="steps-line"></span></div>
               <span class="steps-label">模型能力</span>
             </div>
@@ -3180,17 +3175,19 @@ body.nav-open { overflow: hidden; }
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
-          <tr><td><code>.steps &gt; .steps-item(.done/.active)</code></td><td>步骤项，done/active 三态</td></tr>
+          <tr><td><code>.steps &gt; .steps-item(.done/.active/.danger)</code></td><td>已完成／当前步骤／已中断；无修饰类为未开始。</td></tr>
           <tr><td><code>.steps-node &gt; .steps-dot + .steps-line</code></td><td>节点列；末项无连线</td></tr>
           <tr><td><code>.steps-label</code></td><td>步骤名称</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="steps"&gt;
   &lt;div class="steps-item done"&gt;
-    &lt;div class="steps-node"&gt;&lt;span class="steps-dot"&gt;✓svg&lt;/span&gt;&lt;span class="steps-line"&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="steps-node"&gt;&lt;span class="steps-dot"&gt;
+      &lt;svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"&gt;&lt;path d="M2.5 6l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;
+    &lt;/span&gt;&lt;span class="steps-line"&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;span class="steps-label"&gt;第一步&lt;/span&gt;
   &lt;/div&gt;
-  &lt;div class="steps-item active"&gt;
-    &lt;div class="steps-node"&gt;&lt;span class="steps-dot"&gt;2&lt;/span&gt;&lt;span class="steps-line"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="steps-item active" aria-current="step"&gt;
+    &lt;div class="steps-node"&gt;&lt;span class="steps-dot"&gt;2&lt;/span&gt;&lt;/div&gt;
     &lt;span class="steps-label"&gt;第二步&lt;/span&gt;
   &lt;/div&gt;
  &lt;/div&gt;</code></pre></div>
@@ -3345,11 +3342,11 @@ body.nav-open { overflow: hidden; }
           <div class="dropdown">
             <button class="btn md default" type="button" data-dropdown>更多操作 <span class="icon-svg arco-icon" data-arco-icon="down" aria-hidden="true"></span></button>
             <ul class="dropdown-menu">
-              <li><button type="button" class="dropdown-item" data-toast="info::已复制链接">复制链接</button></li>
+              <li><button type="button" class="dropdown-item" data-toast="success::已复制链接">复制链接</button></li>
               <li><button type="button" class="dropdown-item" data-toast="success::已加入收藏">加入收藏</button></li>
               <li><button type="button" class="dropdown-item" disabled>转移所有权</button></li>
               <li><div class="dropdown-divider"></div></li>
-              <li><button type="button" class="dropdown-item danger" data-toast="danger::已删除（演示）">删除项目</button></li>
+              <li><button type="button" class="dropdown-item danger" data-toast="success::已删除（演示）">删除项目</button></li>
             </ul>
           </div>
           <button class="btn md default" type="button" disabled>没有可用操作</button>
@@ -3384,9 +3381,9 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">演示 <span class="en">Preview</span></h2>
         <header class="page-header">
-          <nav class="breadcrumb" aria-label="当前位置"><span class="breadcrumb-item"><a href="#panel-overview">组件库</a></span><span class="breadcrumb-item" aria-current="page">项目详情</span></nav>
+          <nav class="breadcrumb" aria-label="当前位置"><span class="breadcrumb-item"><a href="#panel-list-page">项目列表</a></span><span class="breadcrumb-item" aria-current="page">项目详情</span></nav>
           <div class="page-header-row">
-            <div class="page-header-main"><a class="text-link" href="#panel-overview" aria-label="返回项目列表"><img class="component-glyph" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJkaXJlY3Rpb24vbGVmdCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC4xOTUzIDIuMzI4NTZMMTEuMTM4MSAzLjI3MTM3TDYuNDI0MDMgNy45ODU0MkwxMS4xMzgxIDEyLjY5OTVMMTAuMTk1MyAxMy42NDIzTDUuMDA5ODUgOC40NTY4NkM1LjAwOTgzIDguNDU2ODQgNS4wMDk4MSA4LjQ1NjgyIDUuNDgxMjIgNy45ODU0Mkw1LjAwOTg1IDguNDU2ODZMNC41Mzg0MSA3Ljk4NTQyTDEwLjE5NTMgMi4zMjg1NloiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjNEU1OTY5Ii8+CjwvZz4KPC9zdmc+Cg==" alt="" width="16" height="16"></a><h2 class="page-header-title">项目详情</h2><span class="page-header-subtitle">PL-104</span></div>
+            <div class="page-header-main"><a class="text-link" href="#panel-list-page" aria-label="返回项目列表"><img class="component-glyph" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJkaXJlY3Rpb24vbGVmdCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC4xOTUzIDIuMzI4NTZMMTEuMTM4MSAzLjI3MTM3TDYuNDI0MDMgNy45ODU0MkwxMS4xMzgxIDEyLjY5OTVMMTAuMTk1MyAxMy42NDIzTDUuMDA5ODUgOC40NTY4NkM1LjAwOTgzIDguNDU2ODQgNS4wMDk4MSA4LjQ1NjgyIDUuNDgxMjIgNy45ODU0Mkw1LjAwOTg1IDguNDU2ODZMNC41Mzg0MSA3Ljk4NTQyTDEwLjE5NTMgMi4zMjg1NloiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjNEU1OTY5Ii8+CjwvZz4KPC9zdmc+Cg==" alt="" width="16" height="16"></a><h2 class="page-header-title">项目详情</h2><span class="page-header-subtitle">PL-104</span></div>
             <div class="page-header-actions"><button type="button" class="btn md default" data-toast="success::已收藏">收藏</button><button type="button" class="btn md primary" data-toast="info::进入编辑（演示）">编辑项目</button></div>
           </div>
         </header>
@@ -3398,10 +3395,10 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.page-header-main / .page-header-title / .page-header-actions</code></td><td>副标题仅放必要短信息；返回链接必须有可访问名称。</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button type="button" class="code-copy-btn">复制</button><pre class="code"><code>&lt;header class="page-header"&gt;
-  &lt;nav class="breadcrumb" aria-label="当前位置"&gt;&lt;span class="breadcrumb-item"&gt;&lt;a href="#panel-overview"&gt;组件库&lt;/a&gt;&lt;/span&gt;&lt;span class="breadcrumb-item" aria-current="page"&gt;项目详情&lt;/span&gt;&lt;/nav&gt;
+  &lt;nav class="breadcrumb" aria-label="当前位置"&gt;&lt;span class="breadcrumb-item"&gt;&lt;a href="projects.html"&gt;项目列表&lt;/a&gt;&lt;/span&gt;&lt;span class="breadcrumb-item" aria-current="page"&gt;项目详情&lt;/span&gt;&lt;/nav&gt;
   &lt;div class="page-header-row"&gt;
-    &lt;div class="page-header-main"&gt;&lt;a class="text-link" href="#panel-overview" aria-label="返回项目列表"&gt;返回&lt;/a&gt;&lt;h2 class="page-header-title"&gt;项目详情&lt;/h2&gt;&lt;span class="page-header-subtitle"&gt;PL-104&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="page-header-actions"&gt;&lt;button type="button" class="btn md default" data-toast="success::已收藏"&gt;收藏&lt;/button&gt;&lt;button type="button" class="btn md primary" data-toast="info::进入编辑（演示）"&gt;编辑项目&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="page-header-main"&gt;&lt;a class="text-link" href="projects.html" aria-label="返回项目列表"&gt;返回&lt;/a&gt;&lt;h2 class="page-header-title"&gt;项目详情&lt;/h2&gt;&lt;span class="page-header-subtitle"&gt;PL-104&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="page-header-actions"&gt;&lt;button type="button" class="btn md primary"&gt;编辑项目&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/header&gt;</code></pre></div>
       </details>
@@ -3510,7 +3507,7 @@ body.nav-open { overflow: hidden; }
     <!-- ===== 卡片 ===== -->
     <section class="content-panel" id="panel-card">
       <h1 class="page-title">卡片 Card</h1>
-      <p class="page-desc">信息分组容器：白底、12px 圆角、--border-2 描边。</p>
+      <p class="page-desc">信息分组容器：白底、圆角与描边；纯正文卡片不需要空标题。</p>
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Variants</span></h2>
         <div class="row u-items-stretch u-gap-4">
@@ -3524,23 +3521,34 @@ body.nav-open { overflow: hidden; }
             <div class="card-body">应用研发组 · 2026-11-17</div>
             <div class="row u-mt-3"><span class="tag orange">维护中</span><span class="tag gray">接口</span></div>
           </div>
+          <div class="card u-w-280">
+            <p class="card-body">本项目继承团队的通知设置。</p>
+          </div>
         </div>
-        <p class="hint u-mt-3">默认描边（左）；需要浮起时叠 .elevated（右），仅浮层或强强调使用</p>
+        <p class="hint u-mt-3">默认用描边；只有需要强调的卡片才叠 .elevated。</p>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
-          <tr><td><code>.card</code></td><td>卡片容器：白底、12px 圆角、--border-2 描边、内边距 20px</td></tr>
-          <tr><td><code>.card-title</code></td><td>卡片标题（16px/600）</td></tr>
+          <tr><td><code>.card</code></td><td>卡片容器：--bg-card 底色、--radius-lg 圆角、--border-2 描边、--sp-5 内边距</td></tr>
+          <tr><td><code>.card-title</code></td><td>按所在层级使用标题元素；长名称自动换行</td></tr>
           <tr><td><code>.card-body</code></td><td>卡片正文（14px / 次级色）</td></tr>
           <tr><td><code>.card.elevated</code></td><td>浮起层级：--shadow-2；用于需要与页面背景分离的卡片</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="card"&gt;
-  &lt;div class="card-title"&gt;项目 Alpha&lt;/div&gt;
-  &lt;div class="card-body"&gt;负责部门：数据平台组&lt;/div&gt;
-&lt;/div&gt;
-&lt;!-- 强调层级时 --&gt;
-&lt;div class="card elevated"&gt;…同构…&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">普通卡片</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="card"&gt;
+  &lt;h3 class="card-title"&gt;项目 Alpha&lt;/h3&gt;
+  &lt;p class="card-body"&gt;负责部门：数据平台组&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">浮起卡片</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="card elevated"&gt;
+  &lt;h3 class="card-title"&gt;项目 Beta&lt;/h3&gt;
+  &lt;p class="card-body"&gt;负责部门：应用研发组&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">纯正文</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="card"&gt;
+  &lt;p class="card-body"&gt;本项目继承团队的通知设置。&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
       </details>
     </section>
 
@@ -3553,7 +3561,7 @@ body.nav-open { overflow: hidden; }
         <div class="table-wrap"><table class="table">
           <thead><tr><th>名称</th><th>类型</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead>
           <tbody>
-            <tr><td>项目 Alpha</td><td><span class="tag gray">数据表</span></td><td><span class="tag green">运行中</span></td><td>2026-11-18</td><td><button class="btn sm link">编辑</button><button class="btn sm link" data-fg="danger">删除</button></td></tr>
+            <tr><td>项目 Alpha</td><td><span class="tag gray">数据表</span></td><td><span class="tag green">运行中</span></td><td>2026-11-18</td><td><button class="btn sm link">编辑</button><button class="btn sm link" data-fg="danger-text">删除</button></td></tr>
             <tr><td>项目 Beta</td><td><span class="tag gray">接口</span></td><td><span class="tag orange">维护中</span></td><td>2026-11-17</td><td><button class="btn sm link">编辑</button></td></tr>
             <tr><td>项目 Gamma</td><td><span class="tag gray">数据表</span></td><td><span class="tag red">异常</span></td><td>2026-11-16</td><td><button class="btn sm link">编辑</button></td></tr>
           </tbody>
@@ -3587,7 +3595,9 @@ body.nav-open { overflow: hidden; }
           <div>
             <div class="hint">图标 + 文案 + 引导</div>
             <div class="empty-state">
-              <div class="empty-state-icon" aria-hidden="true">🗂️</div>
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18"/></svg>
+              </div>
               <div class="empty-state-title">暂无数据</div>
               <div>当前筛选条件下没有匹配项</div>
               <button class="btn md primary u-mt-2">新建项目</button>
@@ -3596,7 +3606,9 @@ body.nav-open { overflow: hidden; }
           <div>
             <div class="hint">图标 + 文案</div>
             <div class="empty-state">
-              <div class="empty-state-icon" aria-hidden="true">🗂️</div>
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18"/></svg>
+              </div>
               <div class="empty-state-title">暂无数据</div>
               <div>当前筛选条件下没有匹配项</div>
             </div>
@@ -3613,11 +3625,13 @@ body.nav-open { overflow: hidden; }
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.empty-state</code></td><td>垂直居中容器</td></tr>
-          <tr><td><code>.empty-state-icon</code></td><td>40px 图标；装饰性须 aria-hidden</td></tr>
+          <tr><td><code>.empty-state-icon &gt; .icon-svg</code></td><td>40px SVG 图标；装饰性须 aria-hidden</td></tr>
           <tr><td><code>.empty-state-title</code></td><td>16px 主文案，--text-2</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="empty-state"&gt;
-  &lt;div class="empty-state-icon" aria-hidden="true"&gt;🗂️&lt;/div&gt;
+  &lt;div class="empty-state-icon" aria-hidden="true"&gt;
+    &lt;svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18"/&gt;&lt;/svg&gt;
+  &lt;/div&gt;
   &lt;div class="empty-state-title"&gt;暂无数据&lt;/div&gt;
   &lt;button class="btn md primary"&gt;新建项目&lt;/button&gt;
 &lt;/div&gt;</code></pre></div>
@@ -3634,7 +3648,7 @@ body.nav-open { overflow: hidden; }
         <div class="descriptions u-maxw-720">
           <div class="descriptions-item"><div class="descriptions-label">项目名称</div><div class="descriptions-value">组件库重构</div></div>
           <div class="descriptions-item"><div class="descriptions-label">负责人</div><div class="descriptions-value">张伟</div></div>
-          <div class="descriptions-item"><div class="descriptions-label">状态</div><div class="descriptions-value"><span class="tag green">进行中</span></div></div>
+          <div class="descriptions-item"><div class="descriptions-label">状态</div><div class="descriptions-value"><span class="tag blue">进行中</span></div></div>
           <div class="descriptions-item"><div class="descriptions-label">创建时间</div><div class="descriptions-value">2026-11-01</div></div>
           <div class="descriptions-item"><div class="descriptions-label">迭代周期</div><div class="descriptions-value">2 周</div></div>
           <div class="descriptions-item"><div class="descriptions-label">优先级</div><div class="descriptions-value"><span class="tag orange">高</span></div></div>
@@ -4192,41 +4206,39 @@ body.nav-open { overflow: hidden; }
     <!-- ===== 警告提示 ===== -->
     <section class="content-panel" id="panel-alert">
       <h1 class="page-title">警告提示 Alert</h1>
-      <p class="page-desc">浅底语义色提示条；四变体，可关闭（交互内置）。</p>
+      <p class="page-desc">说明当前区域的风险或状态。仍影响操作的风险应常驻，已知晓即可忽略的信息可以关闭。</p>
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Info / Success / Warning / Danger</span></h2>
         <div class="col u-gap-3">
           <div class="alert">
-            <span class="alert-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+            <span class="alert-icon" aria-hidden="true"><span class="icon-svg arco-icon" data-arco-icon="info-circle-fill" aria-hidden="true"></span></span>
             <div class="alert-body">
-              <div class="alert-title">信息提示</div>
-              <div class="alert-content">当前版本将在 30 天后到期，可前往控制台续费。</div>
+              <div class="alert-title">订阅即将到期</div>
+              <div class="alert-content">当前订阅将在 30 天后到期，可在控制台续费。</div>
             </div>
-            <button type="button" class="alert-close"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="alert-close" aria-label="关闭续费提示"><span class="icon-svg sm arco-icon" data-arco-icon="close" aria-hidden="true"></span></button>
           </div>
           <div class="alert success">
-            <span class="alert-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
+            <span class="alert-icon" aria-hidden="true"><span class="icon-svg arco-icon" data-arco-icon="check" aria-hidden="true"></span></span>
             <div class="alert-body">
               <div class="alert-title">保存成功</div>
-              <div class="alert-content">项目配置已保存并生效。</div>
+              <div class="alert-content">项目配置已生效。</div>
             </div>
-            <button type="button" class="alert-close"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="alert-close" aria-label="关闭保存提示"><span class="icon-svg sm arco-icon" data-arco-icon="close" aria-hidden="true"></span></button>
           </div>
           <div class="alert warning">
-            <span class="alert-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></svg></span>
+            <span class="alert-icon" aria-hidden="true"><span class="icon-svg arco-icon" data-arco-icon="exclamation-circle-fill" aria-hidden="true"></span></span>
             <div class="alert-body">
-              <div class="alert-title">注意</div>
-              <div class="alert-content">删除操作不可恢复，请确认后再执行。</div>
+              <div class="alert-title">删除后无法恢复</div>
+              <div class="alert-content">请先确认项目记录已备份。</div>
             </div>
-            <button type="button" class="alert-close"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <div class="alert danger">
-            <span class="alert-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+            <span class="alert-icon" aria-hidden="true"><span class="icon-svg arco-icon" data-arco-icon="close" aria-hidden="true"></span></span>
             <div class="alert-body">
-              <div class="alert-title">发布失败</div>
-              <div class="alert-content">网络异常，请检查连接后重试（错误码 5002）。</div>
+              <div class="alert-title">附件上传中断</div>
+              <div class="alert-content">已填写的信息仍保留，请重新选择附件。</div>
             </div>
-            <button type="button" class="alert-close"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
         </div>
       </div>
@@ -4237,13 +4249,39 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.alert-icon / .alert-body / .alert-title / .alert-content</code></td><td>图标、内容区、标题与描述</td></tr>
           <tr><td><code>.alert-close</code></td><td>关闭按钮，点击隐藏所在提示条（交互内置）</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="alert warning"&gt;
-  &lt;span class="alert-icon"&gt;&lt;svg class="icon-svg" ...&gt;...&lt;/svg&gt;&lt;/span&gt;
+        <p class="hint u-mt-3">信息 · 可关闭</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="alert"&gt;
+  &lt;span class="alert-icon" aria-hidden="true"&gt;&lt;span class="icon-svg arco-icon" data-arco-icon="info-circle-fill" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
   &lt;div class="alert-body"&gt;
-    &lt;div class="alert-title"&gt;注意&lt;/div&gt;
-    &lt;div class="alert-content"&gt;删除操作不可恢复&lt;/div&gt;
+    &lt;div class="alert-title"&gt;订阅即将到期&lt;/div&gt;
+    &lt;div class="alert-content"&gt;当前订阅将在 30 天后到期，可在控制台续费。&lt;/div&gt;
   &lt;/div&gt;
-  &lt;button type="button" class="alert-close"&gt;✕SVG&lt;/button&gt;
+  &lt;button type="button" class="alert-close" aria-label="关闭续费提示"&gt;&lt;span class="icon-svg sm arco-icon" data-arco-icon="close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">成功 · 可关闭</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="alert success"&gt;
+  &lt;span class="alert-icon" aria-hidden="true"&gt;&lt;span class="icon-svg arco-icon" data-arco-icon="check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="alert-body"&gt;
+    &lt;div class="alert-title"&gt;保存成功&lt;/div&gt;
+    &lt;div class="alert-content"&gt;项目配置已生效。&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="button" class="alert-close" aria-label="关闭保存提示"&gt;&lt;span class="icon-svg sm arco-icon" data-arco-icon="close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">警告 · 常驻</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="alert warning"&gt;
+  &lt;span class="alert-icon" aria-hidden="true"&gt;&lt;span class="icon-svg arco-icon" data-arco-icon="exclamation-circle-fill" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="alert-body"&gt;
+    &lt;div class="alert-title"&gt;删除后无法恢复&lt;/div&gt;
+    &lt;div class="alert-content"&gt;请先确认项目记录已备份。&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">错误 · 常驻</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="alert danger"&gt;
+  &lt;span class="alert-icon" aria-hidden="true"&gt;&lt;span class="icon-svg arco-icon" data-arco-icon="close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="alert-body"&gt;
+    &lt;div class="alert-title"&gt;附件上传中断&lt;/div&gt;
+    &lt;div class="alert-content"&gt;已填写的信息仍保留，请重新选择附件。&lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
     </section>
@@ -4255,45 +4293,71 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">线形 <span class="en">Line</span></h2>
         <div class="col u-gap-4">
-          <div class="progress" data-percent="60"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
-          <div class="progress success" data-percent="100"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
-          <div class="progress warning" data-percent="80"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
-          <div class="progress danger" data-percent="35"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
+          <div>
+            <span class="hint" id="progress-line-default">处理中</span>
+            <div class="progress" role="progressbar" aria-labelledby="progress-line-default" data-percent="60"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
+          </div>
+          <div>
+            <span class="hint" id="progress-line-success">已完成</span>
+            <div class="progress success" role="progressbar" aria-labelledby="progress-line-success" data-percent="100"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
+          </div>
+          <div>
+            <span class="hint" id="progress-line-warning">处理延迟</span>
+            <div class="progress warning" role="progressbar" aria-labelledby="progress-line-warning" data-percent="80"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
+          </div>
+          <div>
+            <span class="hint" id="progress-line-danger">处理失败</span>
+            <div class="progress danger" role="progressbar" aria-labelledby="progress-line-danger" data-percent="35"><div class="progress-track"><div class="progress-inner"></div></div><span class="progress-percent"></span></div>
+          </div>
         </div>
       </div>
       <div class="block">
         <h2 class="block-title">环形 <span class="en">Circle</span></h2>
         <div class="row u-gap-8">
-          <div class="progress-circle" data-percent="75">
-            <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
-            <span class="progress-percent"></span>
+          <div class="variant-sample">
+            <div class="progress-circle" role="progressbar" aria-labelledby="progress-circle-default" data-percent="75">
+              <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="progress-percent"></span>
+            </div>
+            <span class="hint" id="progress-circle-default">处理中</span>
           </div>
-          <div class="progress-circle success" data-percent="100">
-            <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
-            <span class="progress-percent"></span>
+          <div class="variant-sample">
+            <div class="progress-circle success" role="progressbar" aria-labelledby="progress-circle-success" data-percent="100">
+              <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="progress-percent"></span>
+            </div>
+            <span class="hint" id="progress-circle-success">已完成</span>
           </div>
-          <div class="progress-circle warning" data-percent="60">
-            <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
-            <span class="progress-percent"></span>
+          <div class="variant-sample">
+            <div class="progress-circle warning" role="progressbar" aria-labelledby="progress-circle-warning" data-percent="60">
+              <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="progress-percent"></span>
+            </div>
+            <span class="hint" id="progress-circle-warning">处理延迟</span>
           </div>
-          <div class="progress-circle danger" data-percent="42">
-            <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
-            <span class="progress-percent"></span>
+          <div class="variant-sample">
+            <div class="progress-circle danger" role="progressbar" aria-labelledby="progress-circle-danger" data-percent="42">
+              <svg viewBox="0 0 72 72" width="72" height="72"><circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/><circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="progress-percent"></span>
+            </div>
+            <span class="hint" id="progress-circle-danger">处理失败</span>
           </div>
         </div>
       </div>
       <details class="block api-block">
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
-          <tr><td><code>.progress[data-percent]</code></td><td>线形容器；叠加 <code>.success/.warning/.danger</code> 换语义色</td></tr>
+          <tr><td><code>.progress[data-percent]</code></td><td>用进度值配合状态文字；成功、延迟、失败不能只靠变色区分</td></tr>
           <tr><td><code>.progress-track &gt; .progress-inner</code></td><td>轨道与进度段</td></tr>
           <tr><td><code>.progress-circle[data-percent]</code></td><td>环形容器（72px）；SVG 双 circle + 居中百分比；语义色同线形</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="progress" data-percent="60"&gt;
+        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="hint" id="upload-progress-label"&gt;文件上传中&lt;/div&gt;
+&lt;div class="progress" role="progressbar" aria-labelledby="upload-progress-label" data-percent="60"&gt;
   &lt;div class="progress-track"&gt;&lt;div class="progress-inner"&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;span class="progress-percent"&gt;&lt;/span&gt;
 &lt;/div&gt;
-&lt;div class="progress-circle" data-percent="75"&gt;
+&lt;div class="hint" id="sync-progress-label"&gt;文件同步中&lt;/div&gt;
+&lt;div class="progress-circle" role="progressbar" aria-labelledby="sync-progress-label" data-percent="75"&gt;
   &lt;svg viewBox="0 0 72 72" width="72" height="72"&gt;
     &lt;circle class="circle-trail" cx="36" cy="36" r="32" fill="none" stroke-width="4"/&gt;
     &lt;circle class="circle-bar" cx="36" cy="36" r="32" fill="none" stroke-width="4" stroke-linecap="round"/&gt;
@@ -4310,10 +4374,17 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Sizes / With Text</span></h2>
         <div class="row u-gap-6">
-          <span class="spin sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
-          <span class="spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
-          <span class="spin lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
-          <span class="spin-wrap"><span class="spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>加载中…</span>
+          <span class="spin sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
+          <span class="spin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
+          <span class="spin lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
+          <span class="spin-wrap" role="status">
+            <span class="spin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
+            正在加载
+          </span>
+          <button class="btn md default" type="button" disabled aria-busy="true">
+            <span class="spin sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/></svg></span>
+            正在保存
+          </button>
         </div>
       </div>
       <details class="block api-block">
@@ -4322,7 +4393,16 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.spin</code></td><td>旋转指示，尺寸档 <code>.sm/.lg</code>（默认 20px）</td></tr>
           <tr><td><code>.spin-wrap</code></td><td>与文字横向组合</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;span class="spin"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"&gt;&lt;circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/&gt;&lt;/svg&gt;&lt;/span&gt;</code></pre></div>
+        <p class="hint u-mt-3">独立加载：文字提供状态，图标不朗读。</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;span class="spin-wrap" role="status"&gt;
+  &lt;span class="spin" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"&gt;&lt;circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/&gt;&lt;/svg&gt;&lt;/span&gt;
+  正在加载
+&lt;/span&gt;</code></pre></div>
+        <p class="hint u-mt-3">按钮已有状态文字：转圈只作装饰；使用 .btn.loading 自带的转圈时，不再叠加 .spin。</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;button class="btn md default" type="button" disabled aria-busy="true"&gt;
+  &lt;span class="spin sm" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"&gt;&lt;circle cx="12" cy="12" r="9" stroke-dasharray="40 17"/&gt;&lt;/svg&gt;&lt;/span&gt;
+  正在保存
+&lt;/button&gt;</code></pre></div>
       </details>
     </section>
 
@@ -4333,19 +4413,22 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Avatar / Lines / Rect</span></h2>
         <div class="col u-gap-5 u-maxw-420">
-          <div class="skeleton-row">
-            <span class="skeleton-avatar"></span>
-            <div class="skeleton flex-1">
-              <div class="skeleton-line w-md"></div>
-              <div class="skeleton-line w-sm"></div>
+          <div role="region" aria-label="项目摘要" aria-busy="true">
+            <div class="skeleton-row" aria-hidden="true">
+              <span class="skeleton-avatar"></span>
+              <div class="skeleton flex-1">
+                <div class="skeleton-line w-md"></div>
+                <div class="skeleton-line w-sm"></div>
+              </div>
             </div>
+            <p class="biz-project-summary" hidden></p>
           </div>
-          <div class="skeleton">
+          <div class="skeleton" aria-hidden="true">
             <div class="skeleton-line"></div>
             <div class="skeleton-line w-md"></div>
             <div class="skeleton-line w-sm"></div>
           </div>
-          <div class="skeleton"><div class="skeleton-rect"></div></div>
+          <div class="skeleton" aria-hidden="true"><div class="skeleton-rect"></div></div>
         </div>
       </div>
       <details class="block api-block">
@@ -4356,13 +4439,25 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.skeleton-rect</code></td><td>矩形内容块位</td></tr>
           <tr><td><code>.skeleton-row</code></td><td>横向组合容器</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="skeleton-row"&gt;
-  &lt;span class="skeleton-avatar"&gt;&lt;/span&gt;
-  &lt;div class="skeleton flex-1"&gt;
-    &lt;div class="skeleton-line w-md"&gt;&lt;/div&gt;
-    &lt;div class="skeleton-line w-sm"&gt;&lt;/div&gt;
+        <p class="hint u-mt-3">加载中：忙碌标记放在内容区，隐藏的是装饰骨架，而不是整个内容区。</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div role="region" aria-label="项目摘要" aria-busy="true"&gt;
+  &lt;div class="skeleton-row" aria-hidden="true"&gt;
+    &lt;span class="skeleton-avatar"&gt;&lt;/span&gt;
+    &lt;div class="skeleton flex-1"&gt;
+      &lt;div class="skeleton-line w-md"&gt;&lt;/div&gt;
+      &lt;div class="skeleton-line w-sm"&gt;&lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
+  &lt;p class="biz-project-summary" hidden&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">业务 JS：请求成功后传入同一个区域和返回的文本。空态或失败时同样要结束忙碌，改为对应反馈。</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>function showProjectSummary(region, text) {
+  const summary = region.querySelector('.biz-project-summary');
+  summary.textContent = text;
+  region.querySelector('.skeleton-row').hidden = true;
+  summary.hidden = false;
+  region.setAttribute('aria-busy', 'false');
+}</code></pre></div>
       </details>
     </section>
 
@@ -4374,28 +4469,30 @@ body.nav-open { overflow: hidden; }
         <h2 class="block-title">形态 <span class="en">Success / Danger / Info / Warning</span></h2>
         <div class="grid grid-cols-2">
           <div class="result success">
-            <div class="result-icon"><svg class="icon-svg xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-            <div class="result-title">发布成功</div>
-            <div class="result-desc">新版本 1.2.0 已发布至生产环境，预计 5 分钟内全量生效。</div>
-            <div class="result-actions"><button class="btn md primary" type="button">查看版本</button><button class="btn md default" type="button">返回列表</button></div>
+            <div class="result-icon" aria-hidden="true"><span class="icon-svg xl arco-icon" data-arco-icon="check" aria-hidden="true"></span></div>
+            <h3 class="result-title">发布成功</h3>
+            <p class="result-desc">版本 1.2.0 已生效，无需再次发布。</p>
           </div>
           <div class="result danger">
-            <div class="result-icon"><svg class="icon-svg xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
-            <div class="result-title">支付失败</div>
-            <div class="result-desc">账户余额不足，请充值后重新发起支付。</div>
-            <div class="result-actions"><button class="btn md primary" type="button">去充值</button><button class="btn md default" type="button">查看账单</button></div>
+            <div class="result-icon" aria-hidden="true"><span class="icon-svg xl arco-icon" data-arco-icon="close" aria-hidden="true"></span></div>
+            <h3 class="result-title">导入未完成</h3>
+            <p class="result-desc">本次未写入任何项目。请修正文件后再导入。</p>
+            <div class="result-actions">
+              <details>
+                <summary class="btn md primary">查看失败明细</summary>
+                <p class="result-desc">第 3 行：项目编号与已有记录重复。</p>
+              </details>
+            </div>
           </div>
           <div class="result info">
-            <div class="result-icon"><span class="icon-svg xl arco-icon" data-arco-icon="info-circle-fill" aria-hidden="true"></span></div>
-            <div class="result-title">申请待审核</div>
-            <div class="result-desc">审核完成后将通过站内消息通知你。</div>
-            <div class="result-actions"><button class="btn md primary" type="button">查看申请</button></div>
+            <div class="result-icon" aria-hidden="true"><span class="icon-svg xl arco-icon" data-arco-icon="info-circle-fill" aria-hidden="true"></span></div>
+            <h3 class="result-title">申请待审核</h3>
+            <p class="result-desc">审核完成后，你会收到站内通知。</p>
           </div>
           <div class="result warning">
-            <div class="result-icon"><span class="icon-svg xl arco-icon" data-arco-icon="exclamation-circle-fill" aria-hidden="true"></span></div>
-            <div class="result-title">操作受限</div>
-            <div class="result-desc">需要管理员权限才能继续。</div>
-            <div class="result-actions"><button class="btn md primary" type="button">返回列表</button></div>
+            <div class="result-icon" aria-hidden="true"><span class="icon-svg xl arco-icon" data-arco-icon="exclamation-circle-fill" aria-hidden="true"></span></div>
+            <h3 class="result-title">操作受限</h3>
+            <p class="result-desc">当前账号只有查看权限。请联系项目管理员申请编辑权限。</p>
           </div>
         </div>
       </div>
@@ -4403,27 +4500,37 @@ body.nav-open { overflow: hidden; }
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.result</code></td><td>居中容器，叠加 <code>.success/.danger/.info/.warning</code>；不加修饰类的颜色与信息态相同</td></tr>
-          <tr><td><code>.result-icon / .result-title / .result-desc / .result-actions</code></td><td>大圆图标、标题、描述、操作区</td></tr>
+          <tr><td><code>.result-icon / .result-title / .result-desc / .result-actions</code></td><td>装饰图标、结果标题、下一步说明；有真实动作才加操作区</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="result success"&gt;
-  &lt;div class="result-icon"&gt;对勾SVG&lt;/div&gt;
-  &lt;div class="result-title"&gt;发布成功&lt;/div&gt;
-  &lt;div class="result-desc"&gt;描述文案&lt;/div&gt;
-  &lt;div class="result-actions"&gt;&lt;button class="btn md primary"&gt;主操作&lt;/button&gt;&lt;/div&gt;
+        <p class="hint u-mt-3">成功 · 无需再次操作</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="result success"&gt;
+  &lt;div class="result-icon" aria-hidden="true"&gt;&lt;span class="icon-svg xl arco-icon" data-arco-icon="check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;h3 class="result-title"&gt;发布成功&lt;/h3&gt;
+  &lt;p class="result-desc"&gt;版本 1.2.0 已生效，无需再次发布。&lt;/p&gt;
 &lt;/div&gt;</code></pre></div>
-        <p class="hint u-mt-3">信息态：用于告知进展，不暗示操作失败。</p>
+        <p class="hint u-mt-3">失败 · 明细可用键盘展开</p>
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="result danger"&gt;
+  &lt;div class="result-icon" aria-hidden="true"&gt;&lt;span class="icon-svg xl arco-icon" data-arco-icon="close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;h3 class="result-title"&gt;导入未完成&lt;/h3&gt;
+  &lt;p class="result-desc"&gt;本次未写入任何项目。请修正文件后再导入。&lt;/p&gt;
+  &lt;div class="result-actions"&gt;
+    &lt;details&gt;
+      &lt;summary class="btn md primary"&gt;查看失败明细&lt;/summary&gt;
+      &lt;p class="result-desc"&gt;第 3 行：项目编号与已有记录重复。&lt;/p&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="hint u-mt-3">信息 · 等待后续通知</p>
         <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="result info"&gt;
-  &lt;div class="result-icon"&gt;&lt;span class="icon-svg xl arco-icon" data-arco-icon="info-circle-fill" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
-  &lt;div class="result-title"&gt;申请待审核&lt;/div&gt;
-  &lt;div class="result-desc"&gt;审核完成后将通过站内消息通知你。&lt;/div&gt;
-  &lt;div class="result-actions"&gt;&lt;button class="btn md primary" type="button"&gt;查看申请&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="result-icon" aria-hidden="true"&gt;&lt;span class="icon-svg xl arco-icon" data-arco-icon="info-circle-fill" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;h3 class="result-title"&gt;申请待审核&lt;/h3&gt;
+  &lt;p class="result-desc"&gt;审核完成后，你会收到站内通知。&lt;/p&gt;
 &lt;/div&gt;</code></pre></div>
-        <p class="hint u-mt-3">警告态：交代限制或风险，并给出下一步。</p>
+        <p class="hint u-mt-3">警告 · 明确目前的限制</p>
         <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;div class="result warning"&gt;
-  &lt;div class="result-icon"&gt;&lt;span class="icon-svg xl arco-icon" data-arco-icon="exclamation-circle-fill" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
-  &lt;div class="result-title"&gt;操作受限&lt;/div&gt;
-  &lt;div class="result-desc"&gt;需要管理员权限才能继续。&lt;/div&gt;
-  &lt;div class="result-actions"&gt;&lt;button class="btn md primary" type="button"&gt;返回列表&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="result-icon" aria-hidden="true"&gt;&lt;span class="icon-svg xl arco-icon" data-arco-icon="exclamation-circle-fill" aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;h3 class="result-title"&gt;操作受限&lt;/h3&gt;
+  &lt;p class="result-desc"&gt;当前账号只有查看权限。请联系项目管理员申请编辑权限。&lt;/p&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
     </section>
@@ -4495,20 +4602,21 @@ body.nav-open { overflow: hidden; }
       <p class="page-desc">居中对话框；默认宽 520px，标题居中，页头与页脚有分隔线。支持 Esc 和遮罩关闭。</p>
       <div class="block">
         <h2 class="block-title">触发演示 <span class="en">Trigger</span></h2>
-        <div class="row">
-          <button class="btn md primary" type="button" data-modal-open="demo-modal">打开对话框</button>
-          <span class="hint">支持 ESC / 点击遮罩 / 取消按钮三种关闭方式</span>
-        </div>
+        <form id="demo-modal-draft" class="col u-gap-3 u-maxw-460">
+          <label class="form-label" for="demo-modal-note">审批备注草稿</label>
+          <textarea class="textarea" rows="2" id="demo-modal-note">待财务复核。</textarea>
+          <div class="row"><button class="btn md default" type="button" data-modal-open="demo-modal" aria-haspopup="dialog" aria-controls="demo-modal">放弃修改</button></div>
+        </form>
         <div class="modal-mask" data-mask="demo-modal"></div>
         <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
           <div class="modal-header">
-            <div class="modal-title" id="demo-modal-title">确认删除</div>
-            <button type="button" class="modal-close" data-modal-close aria-label="关闭对话框"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <h2 class="modal-title" id="demo-modal-title">放弃备注修改？</h2>
+            <button type="button" class="modal-close" data-modal-close aria-label="关闭对话框"><span class="icon-svg arco-icon" data-arco-icon="close" aria-hidden="true"></span></button>
           </div>
-          <div class="modal-body">删除后该项目的所有配置与数据将无法恢复，确定要删除「演示项目」吗？</div>
+          <div class="modal-body">备注将恢复为「待财务复核。」，本次修改不会保留。</div>
           <div class="modal-footer">
-            <button class="btn md default" type="button" data-modal-close>取消</button>
-            <button class="btn md danger" type="button" data-modal-close data-toast="success::已删除">确定删除</button>
+            <button class="btn md default" type="button" data-modal-close>继续编辑</button>
+            <button class="btn md danger" type="reset" form="demo-modal-draft" data-modal-close>放弃修改</button>
           </div>
         </div>
       </div>
@@ -4519,19 +4627,20 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.modal-mask[data-mask="id"]</code></td><td>遮罩，data-mask 对应 modal id</td></tr>
           <tr><td><code>.modal(.open)</code></td><td>弹窗容器；打开态由 JS 切换</td></tr>
           <tr><td><code>.modal-header/.modal-title/.modal-body/.modal-footer</code></td><td>四段结构</td></tr>
-          <tr><td><code>[data-modal-close]</code></td><td>关闭：按钮、ESC、点击遮罩均内置</td></tr>
+          <tr><td><code>[data-modal-close]</code></td><td>关闭：按钮、Esc、遮罩均可收起浮层。只读详情无需保存；编辑时等业务保存成功再关闭。</td></tr>
           <tr><td><code>overlay-before-close</code></td><td>在弹窗上监听。调用 <code>event.preventDefault()</code> 可保留当前弹窗；<code>event.detail.trigger</code> 是关闭按钮、遮罩或 <code>null</code>（Esc）。普通弹窗无需监听。</td></tr>
           <tr><td><code>.modal[data-visual-viewport]</code></td><td>可选，表单弹窗随当前可见区域重新定位；带滚动区的 Popover 在触发器被裁切时改在可见区域内显示，不切换焦点。</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;button class="btn md primary" data-modal-open="m1"&gt;打开&lt;/button&gt;
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;button class="btn md primary" type="button" data-modal-open="m1" aria-haspopup="dialog" aria-controls="m1"&gt;查看审批意见&lt;/button&gt;
 &lt;div class="modal-mask" data-mask="m1"&gt;&lt;/div&gt;
 &lt;div class="modal" id="m1" role="dialog" aria-modal="true" aria-labelledby="m1-title"&gt;
-  &lt;div class="modal-header"&gt;&lt;div class="modal-title" id="m1-title"&gt;标题&lt;/div&gt;
-    &lt;button type="button" class="modal-close" data-modal-close aria-label="关闭对话框"&gt;✕SVG&lt;/button&gt;&lt;/div&gt;
-  &lt;div class="modal-body"&gt;内容&lt;/div&gt;
+  &lt;div class="modal-header"&gt;
+    &lt;h2 class="modal-title" id="m1-title"&gt;财务审批意见&lt;/h2&gt;
+    &lt;button type="button" class="modal-close" data-modal-close aria-label="关闭审批意见"&gt;&lt;span class="icon-svg arco-icon" data-arco-icon="close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="modal-body"&gt;请补充 12 月 3 日的行程单后，再提交报销申请。&lt;/div&gt;
   &lt;div class="modal-footer"&gt;
-    &lt;button class="btn md default" data-modal-close&gt;取消&lt;/button&gt;
-    &lt;button class="btn md primary" data-modal-close&gt;确定&lt;/button&gt;
+    &lt;button class="btn md default" type="button" data-modal-close&gt;知道了&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
@@ -4544,22 +4653,24 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">触发演示 <span class="en">Trigger</span></h2>
         <div class="row">
-          <button class="btn md primary" type="button" data-drawer-open="demo-drawer">打开抽屉</button>
-          <span class="hint">用于详情、表单等承载体量较大的内容</span>
+          <button class="btn md primary" type="button" data-drawer-open="demo-drawer" aria-haspopup="dialog" aria-controls="demo-drawer">查看项目详情</button>
         </div>
         <div class="drawer-mask" data-mask="demo-drawer"></div>
         <div class="drawer" id="demo-drawer" role="dialog" aria-modal="true" aria-labelledby="demo-drawer-title">
           <div class="drawer-header">
-            <div class="drawer-title" id="demo-drawer-title">项目详情</div>
-            <button type="button" class="drawer-close" data-drawer-close aria-label="关闭抽屉"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <h2 class="drawer-title" id="demo-drawer-title">北岸演示站</h2>
+            <button type="button" class="drawer-close" data-drawer-close aria-label="关闭项目详情"><span class="icon-svg arco-icon" data-arco-icon="close" aria-hidden="true"></span></button>
           </div>
           <div class="drawer-body">
-            <p class="u-m-0">抽屉承载体量较大的内容：详情、复杂表单、列表筛选等。内容区可滚动，底部操作区固定。</p>
-            <p class="u-mt-4 u-fs-caption" data-fg="text-3">支持 ESC / 点击遮罩 / 关闭按钮三种关闭方式。</p>
+            <dl class="descriptions cols-2">
+              <div class="descriptions-item"><dt class="descriptions-label">负责人</dt><dd class="descriptions-value">林晓</dd></div>
+              <div class="descriptions-item"><dt class="descriptions-label">状态</dt><dd class="descriptions-value">进行中</dd></div>
+              <div class="descriptions-item"><dt class="descriptions-label">项目编号</dt><dd class="descriptions-value">PRJ-018</dd></div>
+              <div class="descriptions-item"><dt class="descriptions-label">负责团队</dt><dd class="descriptions-value">数据平台组</dd></div>
+            </dl>
           </div>
           <div class="drawer-footer">
-            <button class="btn md default" type="button" data-drawer-close>取消</button>
-            <button class="btn md primary" type="button" data-drawer-close data-toast="success::已保存">保存</button>
+            <button class="btn md default" type="button" data-drawer-close>关闭详情</button>
           </div>
         </div>
       </div>
@@ -4570,15 +4681,26 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>.drawer-mask[data-mask="id"]</code></td><td>遮罩，与 modal 共用 data-mask 机制</td></tr>
           <tr><td><code>.drawer(.open)</code></td><td>抽屉容器，右滑入场</td></tr>
           <tr><td><code>.drawer-header/.drawer-body/.drawer-footer</code></td><td>三段结构，body 自动滚动</td></tr>
-          <tr><td><code>[data-drawer-close]</code></td><td>关闭按钮；ESC、点击遮罩均内置</td></tr>
+          <tr><td><code>[data-drawer-close]</code></td><td>关闭按钮；Esc、遮罩也可收起抽屉。只读详情不提交数据，不能用关闭代替保存。</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;button class="btn md primary" data-drawer-open="d1"&gt;打开&lt;/button&gt;
+        <div class="code-wrap"><button class="code-copy-btn" type="button">复制</button><pre class="code"><code>&lt;button class="btn md primary" type="button" data-drawer-open="d1" aria-haspopup="dialog" aria-controls="d1"&gt;查看项目详情&lt;/button&gt;
 &lt;div class="drawer-mask" data-mask="d1"&gt;&lt;/div&gt;
 &lt;div class="drawer" id="d1" role="dialog" aria-modal="true" aria-labelledby="d1-title"&gt;
-  &lt;div class="drawer-header"&gt;&lt;div class="drawer-title" id="d1-title"&gt;标题&lt;/div&gt;
-    &lt;button type="button" class="drawer-close" data-drawer-close aria-label="关闭抽屉"&gt;✕SVG&lt;/button&gt;&lt;/div&gt;
-  &lt;div class="drawer-body"&gt;内容&lt;/div&gt;
-  &lt;div class="drawer-footer"&gt;&lt;button class="btn md primary" data-drawer-close&gt;确定&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="drawer-header"&gt;
+    &lt;h2 class="drawer-title" id="d1-title"&gt;北岸演示站&lt;/h2&gt;
+    &lt;button type="button" class="drawer-close" data-drawer-close aria-label="关闭项目详情"&gt;&lt;span class="icon-svg arco-icon" data-arco-icon="close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="drawer-body"&gt;
+    &lt;dl class="descriptions cols-2"&gt;
+      &lt;div class="descriptions-item"&gt;&lt;dt class="descriptions-label"&gt;负责人&lt;/dt&gt;&lt;dd class="descriptions-value"&gt;林晓&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="descriptions-item"&gt;&lt;dt class="descriptions-label"&gt;状态&lt;/dt&gt;&lt;dd class="descriptions-value"&gt;进行中&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="descriptions-item"&gt;&lt;dt class="descriptions-label"&gt;项目编号&lt;/dt&gt;&lt;dd class="descriptions-value"&gt;PRJ-018&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="descriptions-item"&gt;&lt;dt class="descriptions-label"&gt;负责团队&lt;/dt&gt;&lt;dd class="descriptions-value"&gt;数据平台组&lt;/dd&gt;&lt;/div&gt;
+    &lt;/dl&gt;
+  &lt;/div&gt;
+  &lt;div class="drawer-footer"&gt;
+    &lt;button class="btn md default" type="button" data-drawer-close&gt;关闭详情&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
       </details>
     </section>
@@ -4767,7 +4889,10 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">整页结构 <span class="en">Full Page</span></h2>
         <div class="page-toolbar">
-          <div class="input-wrap"><span class="prefix">🔍</span><input type="text" class="input u-w-200" placeholder="搜索项目" data-table-search></div>
+          <div class="input-wrap">
+            <span class="prefix icon-svg arco-icon sm" data-arco-icon="search" aria-hidden="true"></span>
+            <input type="text" class="input u-w-200" placeholder="搜索项目" data-table-search>
+          </div>
           <select class="select" data-table-filter><option value="all">全部状态</option><option value="进行中">进行中</option><option value="已完成">已完成</option><option value="已暂停">已暂停</option></select>
           <span class="spacer"></span>
           <button class="btn md primary" type="button" data-toast="info::演示环境未接入数据源">新建项目</button>
@@ -4782,7 +4907,7 @@ body.nav-open { overflow: hidden; }
           </tbody>
         </table></div>
         <div class="empty-state" data-search-empty hidden>
-          <div class="u-fs-40">🔍</div>
+          <div class="empty-state-icon" aria-hidden="true"><span class="icon-svg arco-icon" data-arco-icon="search"></span></div>
           <div class="u-fs-title" data-fg="text-2">没有匹配的项目</div>
           <div>换个关键词或清除筛选条件试试</div>
         </div>
@@ -4801,7 +4926,10 @@ body.nav-open { overflow: hidden; }
           <tr><td><code>[data-search-empty]</code></td><td>无匹配时的空态占位（JS 自动显隐）</td></tr>
         </tbody></table></div>
         <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="page-toolbar"&gt;
-  &lt;div class="input-wrap"&gt;&lt;span class="prefix"&gt;🔍&lt;/span&gt;&lt;input class="input" data-table-search&gt;&lt;/div&gt;
+  &lt;div class="input-wrap"&gt;
+    &lt;span class="prefix icon-svg arco-icon sm" data-arco-icon="search" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;input class="input" data-table-search&gt;
+  &lt;/div&gt;
   &lt;select class="select" data-table-filter&gt;…&lt;/select&gt;
   &lt;span class="spacer"&gt;&lt;/span&gt;
   &lt;button class="btn md primary"&gt;新建&lt;/button&gt;
@@ -4945,10 +5073,10 @@ body.nav-open { overflow: hidden; }
           <div class="u-flex-1 u-minw-240">
             <h3 class="block-label">审批进度</h3>
             <div class="steps">
-              <div class="steps-item done"><div class="steps-node"><span class="steps-dot">✓</span><span class="steps-line"></span></div><span class="steps-label">提交申请</span></div>
-              <div class="steps-item done"><div class="steps-node"><span class="steps-dot">✓</span><span class="steps-line"></span></div><span class="steps-label">部门审批</span></div>
-              <div class="steps-item active"><div class="steps-node"><span class="steps-dot">3</span><span class="steps-line"></span></div><span class="steps-label">财务审批</span></div>
-              <div class="steps-item"><div class="steps-node"><span class="steps-dot">4</span></div><span class="steps-label">完成</span></div>
+              <div class="steps-item done"><div class="steps-node"><span class="steps-dot"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="steps-line"></span></div><span class="steps-label">提交申请</span></div>
+              <div class="steps-item done"><div class="steps-node"><span class="steps-dot"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="steps-line"></span></div><span class="steps-label">部门审批</span></div>
+              <div class="steps-item active" aria-current="step"><div class="steps-node"><span class="steps-dot">3</span><span class="steps-line"></span></div><span class="steps-label">财务审批</span></div>
+              <div class="steps-item" data-approval-complete><div class="steps-node"><span class="steps-dot">4</span></div><span class="steps-label">完成</span></div>
             </div>
           </div>
           <div class="u-flex-14 u-minw-280">
@@ -4976,12 +5104,34 @@ body.nav-open { overflow: hidden; }
         <summary class="block-title">类 API 与结构模板 <span class="en">Class API / Structure</span></summary>
         <div class="table-wrap"><table class="table"><thead><tr><th>类名/属性</th><th>说明</th></tr></thead><tbody>
           <tr><td><code>.steps + .timeline.approval-log</code></td><td>左进度右记录的双栏结构（flex 布局对切）</td></tr>
-          <tr><td><code>[data-approve] / [data-reject]</code></td><td>通过/驳回按钮；当前记录原位转换为结果+toast 内置，意见取 <code>.approval-comment</code> 值</td></tr>
+          <tr><td><code>[data-approval-flow]</code></td><td>独立页面的审批范围；终点项可用 <code>[data-approval-complete]</code> 标记，通过后显示完成。</td></tr>
+          <tr><td><code>[data-approve] / [data-reject]</code></td><td>通过／驳回后同步更新步骤与记录，审批意见取 <code>.approval-comment</code>。</td></tr>
         </tbody></table></div>
-        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div class="timeline approval-log"&gt;…审批记录…&lt;/div&gt;
-&lt;textarea class="textarea approval-comment"&gt;&lt;/textarea&gt;
-&lt;button class="btn md primary" data-approve&gt;通过&lt;/button&gt;
-&lt;button class="btn md outline" data-reject&gt;驳回&lt;/button&gt;</code></pre></div>
+        <div class="code-wrap"><button class="code-copy-btn">复制</button><pre class="code"><code>&lt;div data-approval-flow&gt;
+  &lt;div class="steps"&gt;
+    &lt;div class="steps-item active" aria-current="step"&gt;
+      &lt;div class="steps-node"&gt;&lt;span class="steps-dot"&gt;1&lt;/span&gt;&lt;span class="steps-line"&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;span class="steps-label"&gt;财务审批&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="steps-item" data-approval-complete&gt;
+      &lt;div class="steps-node"&gt;&lt;span class="steps-dot"&gt;2&lt;/span&gt;&lt;/div&gt;
+      &lt;span class="steps-label"&gt;完成&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="timeline approval-log"&gt;
+    &lt;div class="timeline-item primary"&gt;
+      &lt;div class="timeline-node"&gt;&lt;span class="timeline-dot"&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="timeline-content"&gt;
+        &lt;div class="timeline-time"&gt;当前&lt;/div&gt;
+        &lt;div class="timeline-title"&gt;财务审批中&lt;/div&gt;
+        &lt;div class="timeline-desc"&gt;审批人：李静&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;textarea class="textarea approval-comment" aria-label="审批意见"&gt;&lt;/textarea&gt;
+  &lt;button class="btn md primary" type="button" data-approve&gt;通过&lt;/button&gt;
+  &lt;button class="btn md outline" type="button" data-reject&gt;驳回&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
       </details>
     </section>
   </main>
@@ -5291,6 +5441,20 @@ body.nav-open { overflow: hidden; }
     }
     return {left:view.offsetLeft, top:view.offsetTop, right:view.offsetLeft + view.width, bottom:view.offsetTop + view.height};
   }
+  function fitCascader(cascader){
+    var panel = cascader.querySelector('.cascader-panel'), anchor = cascader.getBoundingClientRect();
+    if (!panel || !anchor.width) return;
+    var view = viewportRect(true), left = view.left + 8, right = view.right - 8;
+    for (var parent = cascader.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+      if (!/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(parent).overflowX)) continue;
+      var start = parent.getBoundingClientRect().left + parent.clientLeft;
+      left = Math.max(left, start);
+      right = Math.min(right, start + parent.clientWidth);
+    }
+    panel.style.setProperty('--cascader-limit', Math.max(0, right - left) + 'px');
+    var x = Math.max(left, Math.min(anchor.left, right - panel.getBoundingClientRect().width));
+    panel.style.setProperty('--cascader-shift', (x - anchor.left) + 'px');
+  }
   function fitModalViewport(panel){
     if (!panel || !panel.matches('.modal[data-visual-viewport]')) return;
     var rect = viewportRect(true), style = panel.style;
@@ -5484,6 +5648,7 @@ body.nav-open { overflow: hidden; }
       fitModalViewport(panel);
       revealModalControl(panel, document.activeElement);
     }
+    document.querySelectorAll('.cascader.open').forEach(fitCascader);
     queueFloatingPosition();
   }
   function handleFloatingKeys(event){
@@ -5561,15 +5726,27 @@ body.nav-open { overflow: hidden; }
     if (top && !top.panel.contains(document.activeElement)) focusOverlay(top.panel);
   }
   function syncProgress(p){
-    var v = Math.max(0, Math.min(100, parseFloat(p.getAttribute('data-percent') || '0')));
+    var v = Math.max(0, Math.min(100, parseFloat(p.getAttribute('data-percent')) || 0));
     var inner = p.querySelector('.progress-inner');
     if (inner) inner.style.width = v + '%';
     var bar = p.querySelector('.circle-bar');
     if (bar) { var C = 2 * Math.PI * (parseFloat(bar.getAttribute('r') || '32')); bar.setAttribute('stroke-dasharray', C); bar.setAttribute('stroke-dashoffset', C * (1 - v / 100)); }
     var pct = p.querySelector('.progress-percent');
     if (pct) pct.textContent = Math.round(v) + '%';
+    if (p.getAttribute('role') === 'progressbar') p.setAttribute('aria-valuenow', Math.round(v));
   }
   function syncProgresses(){ document.querySelectorAll('.progress[data-percent], .progress-circle[data-percent]').forEach(syncProgress); }
+  function settleApprovalStep(step, pass){
+    if (!step) return;
+    step.classList.remove('active');
+    step.classList.add(pass ? 'done' : 'danger');
+    step.removeAttribute('aria-current');
+    var dot = step.querySelector('.steps-dot');
+    var path = pass ? 'M2.5 6l2.5 2.5 4.5-5' : 'M3 3l6 6m0-6-6 6';
+    if (dot) dot.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="' + path + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var label = step.querySelector('.steps-label');
+    if (!pass && label) label.textContent += '（驳回）';
+  }
   /* ---- 业务页面模板 ---- */
   function bulkBoxes(table){
     return Array.from(table.querySelectorAll('tbody tr:not([data-column-filter-hidden]) input[type="checkbox"]:not(:disabled)'));
@@ -5712,7 +5889,10 @@ body.nav-open { overflow: hidden; }
     }
     /* 级联选择：触发器开合 */
     var ct = e.target.closest('.cascader-trigger');
-    if (ct) { ct.closest('.cascader').classList.toggle('open'); }
+    if (ct) {
+      var cascader = ct.closest('.cascader');
+      if (cascader && cascader.classList.toggle('open')) fitCascader(cascader);
+    }
     /* 级联选择：选项点击 */
     var co = e.target.closest('.cascader-option');
     if (co) {
@@ -5736,6 +5916,7 @@ body.nav-open { overflow: hidden; }
           nextMenu.querySelectorAll('.cascader-option').forEach(function(o){
             o.parentElement.style.display = (o.getAttribute('data-parent') === coLabel) ? '' : 'none';
           });
+          fitCascader(casc);
         }
       } else {
         var path = [];
@@ -5874,7 +6055,8 @@ body.nav-open { overflow: hidden; }
     /* 审批流：通过/驳回（当前节点原位转换为结果记录） */
     var apb = e.target.closest('[data-approve], [data-reject]');
     if (apb) {
-      var aPanel = apb.closest('.content-panel');
+      var aPanel = apb.closest('[data-approval-flow], .content-panel');
+      if (!aPanel || apb.disabled) return;
       var pass = apb.hasAttribute('data-approve');
       var log = aPanel.querySelector('.approval-log');
       var comment = aPanel.querySelector('.approval-comment');
@@ -5889,13 +6071,9 @@ body.nav-open { overflow: hidden; }
         }
       }
       var stepsBox = aPanel.querySelector('.steps');
-      if (stepsBox && pass) {
-        var activeStep = stepsBox.querySelector('.steps-item.active');
-        if (activeStep) {
-          activeStep.classList.remove('active');
-          activeStep.classList.add('done');
-          var sdot = activeStep.querySelector('.steps-dot'); if (sdot) sdot.textContent = '✓';
-        }
+      if (stepsBox) {
+        settleApprovalStep(stepsBox.querySelector('.steps-item.active'), pass);
+        if (pass) settleApprovalStep(stepsBox.querySelector('[data-approval-complete]'), true);
       }
       showToast(pass ? 'success' : 'danger', pass ? '审批已通过' : '已驳回，流程退回');
       aPanel.querySelectorAll('[data-approve], [data-reject]').forEach(function(b){ b.disabled = true; });
@@ -6567,7 +6745,7 @@ body.nav-open { overflow: hidden; }
   ];
   const states = [
     ['default', '常态'], ['hover', '悬停'], ['active', '按下'],
-    ['focus-visible', '键盘聚焦'], ['disabled', '禁用'], ['loading', '加载'],
+    ['disabled', '禁用'], ['loading', '加载'],
   ];
   const matrix = document.getElementById('button-state-matrix');
   matrix.tHead.innerHTML = `<tr role="row"><th scope="col" role="columnheader">按钮类型</th>${states.map(([, label]) =>

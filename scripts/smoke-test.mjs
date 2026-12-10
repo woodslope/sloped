@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { gallery, renderExample } from './export-example.mjs';
+import { checkCopyQuality } from './copy-quality.mjs';
 
 const chromeBin = process.env.CHROME_BIN || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -43,16 +44,32 @@ try {
   assert.doesNotMatch(html, /arco-demo-assets|data-arco-demo-source/);
   assert.doesNotMatch(html, /icon-catalog|https?:\/\/www\.figma\.com/);
   const gallerySource = readFileSync(gallery, 'utf8');
-  function snippet(panel, marker) {
+  for (const [, code] of gallerySource.matchAll(/<pre class="code"><code>([\s\S]*?)<\/code><\/pre>/g)) {
+    assert.doesNotMatch(code, /\b(?:href\s*=\s*["']#panel-|data-(?:button|link)-state\s*=)/, '结构模板不应引用画廊链接或静态交互态');
+  }
+  function snippets(panel) {
     const section = gallerySource.split(`id="panel-${panel}">`)[1].split('</section>')[0];
-    const code = [...section.matchAll(/<pre class="code"><code>([\s\S]*?)<\/code><\/pre>/g)]
-      .find(match => match[1].includes(marker))?.[1];
+    return [...section.matchAll(/<pre class="code"><code>([\s\S]*?)<\/code><\/pre>/g)]
+      .map(([, code]) => code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'));
+  }
+  function snippet(panel, marker) {
+    const code = snippets(panel).find(code => code.includes(marker));
     assert.ok(code, `未找到 ${panel} 面板的 ${marker} 模板`);
-    return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    return code;
+  }
+  for (const [panel, marker, icon] of [
+    ['badge', 'class="badge-wrap"', /<svg\b/],
+    ['input', 'class="input-wrap"', /data-arco-icon="search"/],
+    ['empty', 'class="empty-state"', /<svg\b/],
+    ['list-page', 'data-table-search', /data-arco-icon="search"/],
+  ]) {
+    const code = snippet(panel, marker);
+    assert.match(code, icon, `${panel} 结构模板应使用 SVG 图标`);
+    assert.doesNotMatch(code, /[\p{Emoji_Presentation}\uFE0F]/u, `${panel} 结构模板不应包含 Emoji 图标`);
   }
   const dropdownFixture = snippet('dropdown', 'class="dropdown"');
-  const modalFixture = snippet('modal', 'data-modal-open="m1"').replace('<div class="modal-body">内容</div>',
-    `<div class="modal-body"><div class="table-wrap" style="display:flex;justify-content:flex-end">${dropdownFixture}</div>${snippet('tooltip', 'data-tooltip=')}</div>`);
+  const modalFixture = snippet('modal', 'data-modal-open="m1"').replace('<div class="modal-body">',
+    tag => `${tag}<div class="table-wrap" style="display:flex;justify-content:flex-end">${dropdownFixture}</div>${snippet('tooltip', 'data-tooltip=')}`);
   const fixture = `<div class="color-picker" id="snapshot-color" data-color-picker>
     <input type="color" value="#165dff" aria-label="选择颜色">
     <input data-color-value aria-label="HEX 颜色">
@@ -132,19 +149,39 @@ try {
   const read = (selector, property) => evaluate(`document.querySelector(${JSON.stringify(selector)})[${JSON.stringify(property)}]`);
 
   await send('Runtime.enable');
+  await checkCopyQuality({ temp, example, snippets, visit, viewport, evaluate, send, key, checkFocus, matchesFocus, assign, read, waitFor });
   await viewport(1440, 900);
   const style = (selector, property) => evaluate(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).getPropertyValue(${JSON.stringify(property)})`);
+  async function checkTextContrast(selector) {
+    const ratio = await evaluate(`(() => {
+      const element = document.querySelector(${JSON.stringify(selector)});
+      const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const paint = color => { context.fillStyle = color; context.fillRect(0, 0, 1, 1); };
+      const light = () => [...context.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n / 255)
+        .map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4)
+        .reduce((sum, n, index) => sum + n * [.2126, .7152, .0722][index], 0);
+      const backgrounds = [];
+      for (let node = element; node; node = node.parentElement) backgrounds.unshift(getComputedStyle(node).backgroundColor);
+      paint('#fff');
+      backgrounds.forEach(paint);
+      const background = light();
+      paint(getComputedStyle(element).color);
+      const foreground = light();
+      return (Math.max(background, foreground) + .05) / (Math.min(background, foreground) + .05);
+    })()`);
+    assert.ok(ratio >= 4.5, `${selector} 文字对比度 ${ratio.toFixed(2)}，须达到 4.5:1`);
+  }
   await visit(`${gallery.href}#panel-btn`, '#panel-btn.active');
   assert.equal(await style('#panel-btn .btn.md.primary', 'background-color'), 'rgb(22, 93, 255)');
   assert.equal(await style('#panel-btn .btn.lg.primary', 'height'), '36px');
   assert.equal(await style('#panel-btn .btn.md.default', 'background-color'), 'rgb(242, 243, 245)');
   const matrix = '#button-state-matrix';
   const buttonTypes = ['primary', 'default', 'secondary', 'danger', 'outline', 'outline danger', 'dashed', 'link'];
-  const states = ['default', 'hover', 'active', 'focus-visible', 'disabled', 'loading'];
+  const states = ['default', 'hover', 'active', 'disabled', 'loading'];
   const preview = (type, state) => `${matrix} [data-button-type="${type}"] [data-button-state="${state}"]`;
   assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('${matrix} [data-button-type]'), row => [
     row.dataset.buttonType, [...row.querySelectorAll('button[inert]')].map(button => button.dataset.buttonState),
-  ])`), buttonTypes.map(type => [type, states]), '每种类型应有六个非交互状态样例');
+  ])`), buttonTypes.map(type => [type, states]), '每种类型应有五个非交互状态样例');
   await send('DOM.enable');
   await send('CSS.enable');
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -155,17 +192,17 @@ try {
   for (const type of buttonTypes) {
     const normal = preview(type, 'default');
     const nodeId = await nodeFor(normal);
-    for (const state of ['hover', 'active', 'focus-visible']) {
+    for (const state of ['hover', 'active']) {
       await forceState(nodeId, state);
       await waitFor(async () => JSON.stringify(await buttonStyle(normal)) === JSON.stringify(await buttonStyle(preview(type, state))),
         `${type} ${state} 的静态样例应与真实状态样式一致`);
     }
     await forceState(nodeId);
     assert.notDeepEqual(await buttonStyle(preview(type, 'active')), await buttonStyle(preview(type, 'hover')), `${type} 应有可区分的按下反馈`);
-    assert.equal(await style(preview(type, 'focus-visible'), 'box-shadow'), 'rgba(22, 93, 255, 0.18) 0px 0px 0px 3px');
     assert.ok(await read(preview(type, 'disabled'), 'disabled'));
     assert.ok(await evaluate(`getComputedStyle(document.querySelector('${preview(type, 'loading')}'), '::before').width === '14px'`), `${type} 加载态应显示图标`);
   }
+  await checkTextContrast(preview('primary', 'hover'));
   const disabled = preview('primary', 'disabled');
   const disabledNode = await nodeFor(disabled);
   await forceState(disabledNode, 'hover');
@@ -174,6 +211,13 @@ try {
   await send('CSS.disable');
   await send('DOM.disable');
   await send('Emulation.setEmulatedMedia', { features: [] });
+
+  const sizeButtons = '#panel-btn .button-shape:first-child';
+  const keyboardButton = `${sizeButtons} .btn.md:not(:disabled)`;
+  await checkFocus(`${sizeButtons} .btn.sm:not(:disabled)`);
+  await key('Tab');
+  assert.ok(await matchesFocus(keyboardButton), 'Tab 应能移到真实按钮');
+  assert.equal(await style(keyboardButton, 'box-shadow'), 'rgba(22, 93, 255, 0.18) 0px 0px 0px 3px', '真实按钮仍应显示键盘焦点环');
 
   for (const name of ['plus', 'download']) {
     const icon = `#panel-btn .icon-only [data-arco-icon="${name}"]`;
@@ -266,6 +310,26 @@ try {
   await commonPanel('badge');
   assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.badge-count-samples .badge-count'), b => [b.textContent, getComputedStyle(b).display !== 'none'])`),
     [['0', false], ['0', true], ['99', true], ['99+', true], ['新', true]]);
+  assert.equal(await evaluate(`document.querySelectorAll('#panel-badge .badge-wrap .icon > svg.icon-svg').length`), 10);
+  await checkTextContrast('#panel-badge .badge-count:not([hidden])');
+  await commonPanel('input');
+  const svgMask = /data:image\/svg\+xml/;
+  assert.match(await style('#panel-input .prefix', 'mask-image'), svgMask);
+  assert.equal(await read('#panel-input .input.lg', 'placeholder'), `大尺寸 ${await style('#panel-input .input.lg', 'height')}`);
+  await commonPanel('empty');
+  assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#panel-empty .empty-state-icon > svg'), icon =>
+    [icon.getBoundingClientRect().width, icon.getBoundingClientRect().height])`), [[40, 40], [40, 40]]);
+  await commonPanel('list-page');
+  const listSearch = '#panel-list-page [data-table-search]';
+  const listEmpty = '#panel-list-page [data-search-empty]';
+  assert.match(await style('#panel-list-page .prefix', 'mask-image'), svgMask);
+  await assign(listSearch, '没有这个项目');
+  assert.equal(await style(listEmpty, 'display'), 'flex');
+  assert.match(await style(`${listEmpty} .icon-svg`, 'mask-image'), svgMask);
+  assert.equal(await style(`${listEmpty} .icon-svg`, 'width'), '40px');
+  await assign(listSearch, '');
+  assert.equal(await style(listEmpty, 'display'), 'none');
+  console.log('通过：徽标、搜索前缀、空状态及列表无结果使用 SVG，结构模板同步');
   await commonPanel('icon');
   assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.icon-motion-matrix tbody tr'), row =>
     Array.from(row.querySelectorAll('.icon-svg'), icon => [icon.offsetWidth, getComputedStyle(icon).animationName]))`),
@@ -292,28 +356,107 @@ try {
   await waitFor(async () => (await ellipsisStates())[3].join('/') === 'false/false', '变短后应隐藏按钮并清除展开态');
 
   await commonPanel('link');
-  const linkStates = await evaluate(`Array.from(document.querySelectorAll('.link-state-matrix tbody tr'), row =>
-    Array.from(row.querySelectorAll('.text-link'), el => {
-      el.focus();
-      return [getComputedStyle(el).color, el.hasAttribute('href'), document.activeElement === el];
-    }))`);
-  assert.equal(linkStates.length, 4);
-  assert.ok(linkStates.every(states => states.length === 5 && states.slice(0, 4).every(s => s[0] === states[0][0]) &&
-    states[4][0] === 'rgb(169, 174, 184)' && !states[4][1] && !states[4][2]), JSON.stringify(linkStates));
+  const liveLink = '#panel-link a.text-link[href="#panel-overview"]';
+  const blockedLink = '#panel-link a.text-link[aria-disabled="true"]';
+  assert.equal(await evaluate(`document.querySelectorAll('#panel-link :is(.link-state-matrix, [data-link-state], span.text-link, .text-link:is(.success, .warning, .danger))').length`), 0);
+  assert.equal(await style(liveLink, 'color'), 'rgb(22, 93, 255)');
+  assert.equal(await style(blockedLink, 'color'), 'rgb(169, 174, 184)');
+  assert.equal(await evaluate(`document.querySelector(${JSON.stringify(blockedLink)}).hasAttribute('href')`), false);
+  await checkFocus(blockedLink);
+  assert.ok(!(await matchesFocus(blockedLink)), '禁用链接不能聚焦');
   assert.deepEqual(await evaluate(`(() => {
-    const link = document.querySelector('.link-state-matrix [aria-disabled]');
+    const link = document.querySelector(${JSON.stringify(blockedLink)});
     link.href = '#panel-ov-must-not-navigate';
     const stopped = ['click', 'auxclick'].map(type => !link.dispatchEvent(new MouseEvent(type, {bubbles:true, cancelable:true, button:type === 'click' ? 0 : 1})));
     link.removeAttribute('href');
     return stopped;
   })()`), [true, true]);
+  await send('DOM.enable');
+  await send('CSS.enable');
+  const linkRoot = (await send('DOM.getDocument')).root;
+  const liveLinkNode = (await send('DOM.querySelector', { nodeId: linkRoot.nodeId, selector: liveLink })).nodeId;
+  for (const [state, color] of [['hover', 'rgb(242, 243, 245)'], ['active', 'rgb(229, 230, 235)']]) {
+    await forceState(liveLinkNode, state);
+    await waitFor(async () => await style(liveLink, 'background-color') === color, `真实链接应有 ${state} 反馈`);
+    assert.equal(await style(liveLink, 'text-decoration-line'), 'underline');
+  }
+  await forceState(liveLinkNode, 'focus-visible');
+  assert.notEqual(await style(liveLink, 'box-shadow'), 'none');
+  await forceState(liveLinkNode);
+  await send('CSS.disable');
+  await send('DOM.disable');
+  await checkFocus(liveLink);
+  await key('Enter');
+  await waitFor(() => evaluate(`location.hash === '#panel-overview' && !!document.querySelector('#panel-overview.active')`), '真实链接应支持键盘导航');
+
+  assert.deepEqual(await evaluate(`(() => {
+    const colors = new Map([['进行中', 'blue'], ['已完成', 'green'], ['已暂停', 'gray'], ['有风险', 'orange'], ['异常', 'red']]);
+    return [...document.querySelectorAll('.content-panel .tag')].filter(tag => {
+      const color = colors.get(tag.textContent.trim());
+      return color && !tag.classList.contains(color);
+    }).map(tag => [tag.closest('.content-panel').id, tag.textContent]);
+  })()`), [], '同名业务状态不应跨页变色');
+  await commonPanel('pageheader');
+  await checkFocus('#panel-pageheader a[aria-label="返回项目列表"]');
+  await key('Enter');
+  await waitFor(() => evaluate(`location.hash === '#panel-list-page' && !!document.querySelector('#panel-list-page.active')`), '返回链接应到达项目列表');
+  await commonPanel('progress');
+  assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#panel-progress [role=progressbar]'), el => {
+    const label = document.getElementById(el.getAttribute('aria-labelledby'));
+    return [label?.textContent, el.getAttribute('aria-valuenow'), Boolean(label?.getClientRects().length)];
+  })`), [['处理中', '60', true], ['已完成', '100', true], ['处理延迟', '80', true], ['处理失败', '35', true],
+    ['处理中', '75', true], ['已完成', '100', true], ['处理延迟', '60', true], ['处理失败', '42', true]]);
+  await commonPanel('approval');
+  await evaluate(`document.querySelector('#panel-approval [data-reject]').click()`);
+  assert.equal(await read('#panel-approval .steps-item.danger .steps-label', 'textContent'), '财务审批（驳回）');
+  assert.ok(await evaluate(`!document.querySelector('#panel-approval .steps-item:is(.active, [aria-current=step]), #panel-approval [data-approval-complete].done')`));
+  assert.equal(await read('#panel-approval .timeline-item.danger .timeline-title', 'textContent'), '财务审批驳回');
+  console.log('通过：真实链接交互、状态配色、返回目标、进度提示及审批驳回一致');
+
   await viewport(320, 900);
   await waitFor(() => evaluate('innerWidth === 320'), '通用组件布局视口未就绪');
-  for (const panel of ['btn', 'tag', 'badge', 'switch', 'icon', 'text', 'ellipsis', 'link']) {
+  for (const panel of ['btn', 'tag', 'badge', 'switch', 'icon', 'text', 'ellipsis', 'link', 'progress', 'approval']) {
     await commonPanel(panel);
     assert.ok(await evaluate('document.documentElement.scrollWidth === innerWidth'), panel + ' 不应在 320px 产生页面横向滚动');
   }
+  assert.ok(await evaluate(`(() => {
+    const row = document.querySelector('#panel-approval .steps').parentElement.parentElement;
+    return row.scrollWidth <= row.clientWidth + 1;
+  })()`), '审批记录不应超出窄屏卡片');
+  await commonPanel('colors');
+  assert.ok(await evaluate(`[...document.querySelectorAll('#panel-colors .swatch .v')]
+    .every(value => value.scrollWidth <= value.clientWidth + 1)`), '窄屏应能读到完整色值');
+  await commonPanel('transfer');
+  const alignedTransfer = () => evaluate(`(() => {
+    const [source, target] = document.querySelectorAll('#panel-transfer .transfer-panel');
+    const [a, b] = [source.getBoundingClientRect(), target.getBoundingClientRect()];
+    return Math.abs(a.top - b.top) <= 1 && Math.abs(a.bottom - b.bottom) <= 1;
+  })()`);
+  assert.ok(await alignedTransfer(), '目标列表为空时两栏仍应对齐');
+  await click('#panel-transfer .transfer-item input');
+  await click('#panel-transfer .transfer-btn[data-op="right"]');
+  assert.equal(await read('#panel-transfer .transfer-panel:last-child .transfer-item', 'textContent'), '研发部');
+  assert.ok(await alignedTransfer(), '移动项后两栏仍应对齐');
+
+  await commonPanel('cascader');
+  const cascader = '#panel-cascader .cascader';
+  await click(`${cascader} .cascader-trigger`);
+  await click(`${cascader} [data-level="1"] .has-child`);
+  await click(`${cascader} [data-level="2"] .has-child[data-parent="广东省"]`);
+  assert.ok(await evaluate(`(() => {
+    const menu = document.querySelector('${cascader} .cascader-panel');
+    const box = menu.getBoundingClientRect();
+    return menu.querySelectorAll('.cascader-menu:not([hidden])').length === 3 &&
+      box.left >= 0 && box.right <= innerWidth && document.documentElement.scrollWidth === innerWidth;
+  })()`), '窄屏三级菜单须完整显示，不撑宽页面');
+  await click(`${cascader} [data-level="3"] [data-parent="深圳市"]`);
+  assert.equal(await read(`${cascader} .cascader-value`, 'textContent'), '广东省 / 深圳市 / 南山区');
   await viewport(1440, 900);
+  await commonPanel('avatar');
+  for (const tone of ['success', 'warning', 'danger']) await checkTextContrast(`#panel-avatar .avatar.${tone}`);
+  await commonPanel('table');
+  await checkTextContrast('#panel-table [data-fg="danger-text"]');
+  console.log('通过：窄屏三级选择、穿梭框对齐、审批及色板宽度，按钮和状态文字对比度');
   console.log('通过：通用组件交叉状态、标签禁用和键盘行为、收起状态复位、链接禁用及 320px 布局');
 
   await visit(`${gallery.href}#panel-select`, '#panel-select.active');
@@ -322,7 +465,7 @@ try {
   await evaluate(`document.querySelector(${JSON.stringify(invalidSelect)}).focus()`);
   await waitFor(async () => (await style(invalidSelect, 'background-color')) === 'rgb(255, 255, 255)', '校验失败的选择器聚焦时应切回白底');
   assert.equal(await style(invalidSelect, 'border-top-color'), 'rgb(245, 63, 63)', '聚焦时应保留红色校验边框');
-  console.log('通过：按钮 8 × 6 状态、静态与交互样式一致、窄屏布局、加载交互、选择器校验样式');
+  console.log('通过：按钮 8 × 5 状态、真实键盘焦点、窄屏布局、加载交互、选择器校验样式');
 
   for (const name of ['modal', 'drawer']) {
     const trigger = `[data-${name}-open="demo-${name}"]`;
@@ -342,6 +485,13 @@ try {
     await clickAt(12, 12);
     assert.ok(await matchesFocus(trigger), `${name} 点击遮罩关闭后应回到触发器`);
     assert.equal(await evaluate('document.documentElement.style.overflow'), '', '关闭后应释放滚动锁');
+    if (name === 'modal') {
+      const draft = '#demo-modal-note', original = await read(draft, 'defaultValue');
+      await assign(draft, '需补充行程单'); await click(trigger); await key('Escape');
+      assert.equal(await read(draft, 'value'), '需补充行程单', 'Esc 只关层，不放弃修改');
+      await click(trigger); await key('Tab', true); await key('Enter');
+      assert.equal(await read(draft, 'value'), original, '明确放弃后应实际还原草稿');
+    }
   }
   console.log('通过：桌面 Modal / Drawer 的点击、遮罩、Tab 循环和焦点归还');
 
@@ -577,14 +727,24 @@ try {
   await viewport(1440, 900);
   await visit(`${example.href}?scenario=success&save=success`, '#projects');
   await waitFor(() => listState('ready'), '桌面直接成功场景未显示项目');
+  assert.equal(await read('#projects-rows .tag[data-status="active"]', 'className'), 'tag blue');
   await click('#edit-south');
   await assign('#project-name', '南桥预览站');
+  await assign('#project-status', 'active');
   await checkFocus('#project-name');
   await key('Enter');
   await waitFor(async () => !(await editorOpen()), '直接保存成功后应关闭弹窗');
   assert.equal(await read('#projects-rows tr:last-child .biz-name', 'textContent'), '南桥预览站');
+  assert.equal(await read('#projects-rows tr:last-child .tag', 'className'), 'tag blue');
   assert.ok(await matchesFocus('#edit-south'));
   console.log('通过：桌面样例通过表单 Enter 直接保存并回写目标行');
+  await evaluate(`document.querySelector('main').insertAdjacentHTML('beforeend', ${JSON.stringify(snippet('approval', 'data-approval-flow'))})`);
+  await evaluate(`document.querySelector('[data-approval-flow] [data-approve]').click()`);
+  assert.ok(await evaluate(`!!document.querySelector('[data-approval-flow] [data-approval-complete].done svg') &&
+    !document.querySelector('[data-approval-flow] .steps-item:is(.active, [aria-current=step])') &&
+    [...document.querySelectorAll('[data-approval-flow] :is([data-approve], [data-reject])')].every(button => button.disabled)`));
+  assert.equal(await read('[data-approval-flow] .timeline-item.success .timeline-title', 'textContent'), '财务审批通过');
+  console.log('通过：复制审批模板脱离组件库后，通过结果与终点同步完成');
 
   await visit(`${gallery.href}#panel-overview`, '#panel-overview.active');
   for (const width of [1440, 390]) {
@@ -676,6 +836,7 @@ try {
   assert.ok(await matchesFocus(menuItem(1)), '方向键应循环');
   await key('End');
   assert.ok(await matchesFocus(menuItem(5)));
+  assert.match(await evaluate(`document.querySelector(${JSON.stringify(menuItem(5))}).dataset.toast`), /^success::已删除/);
   await key('Home');
   await capture('arco-dropdown-keyboard');
   await key('Enter');

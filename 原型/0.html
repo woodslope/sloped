@@ -1,0 +1,2985 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>模型服务部署 · 星辰MaaS平台</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f7fb;color:#1f2d3d;font:13px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .hide{display:none !important}
+  .crumb{padding:11px 20px;background:#f7f9fe;color:#8a90a2;font-size:12px;border-bottom:1px solid #eceff7}
+  .crumb b{color:#5a6172;font-weight:normal}
+  .page{background:#fff;min-height:calc(100vh - 40px);margin:0 12px;border:1px solid #e7eaf2}
+
+  .steps{display:flex;justify-content:center;align-items:center;padding:20px 0 18px;border-bottom:1px solid #eef0f6}
+  .step{display:flex;align-items:center;gap:8px;color:#9aa1b3;font-size:13px;cursor:pointer}
+  .step .dot{width:20px;height:20px;border-radius:50%;background:#e9ecf4;color:#8a90a2;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .step.on{color:#1f2430;font-weight:bold}
+  .step.on .dot{background:#1664ff;color:#fff}
+  .step.done .dot{background:#e8f0ff;color:#1664ff}
+  .step-line{width:96px;height:1px;background:#dfe4ef;margin:0 16px}
+
+  .f{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:13px}
+  .f>label{text-align:right;color:#3a4050;font-size:12.5px}
+  .req{color:#e34b4b;margin-right:3px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:4px 7px;border:1px solid #e0e5f0;border-radius:3px;background:#f8f9fd;
+    font:12.5px -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:#1f2430;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#1664ff;background:#fff}
+  textarea{font:12px/1.6 Consolas,Menlo,monospace;padding:8px 9px;resize:vertical;white-space:pre;tab-size:2;background:#fbfcfe}
+  input[type=radio]{width:auto;margin:0 4px 0 0;vertical-align:-1px}
+  input[type=checkbox]{width:auto;margin:0 6px 0 0;vertical-align:-1px}
+  .resgrp .rt label{cursor:pointer}
+  .radios{display:flex;gap:22px;align-items:center;font-size:12.5px;flex-wrap:wrap}
+  .radios label{cursor:pointer}
+  .radios label.dis{color:#a8afbe;cursor:not-allowed}
+  .radios label.dis input{cursor:not-allowed}
+  .locktip{font-size:11.5px;color:#8a90a2;background:#f4f6fb;border:1px solid #e3e7f0;padding:1px 6px;border-radius:3px}
+  .subbox{grid-column:2}
+  code{font:11.5px Consolas,Menlo,monospace;background:#f1f3f9;padding:0 3px}
+  .errbar{background:#fff2f2;border:1px solid #f6cccc;color:#b03232;padding:7px 10px;font-size:12px;margin-bottom:12px}
+  .okbar{background:#f2f8ff;border:1px solid #d9e6ff;color:#2a4f8f;padding:7px 10px;font-size:12px;margin-bottom:12px}
+  .warnline{background:#fff8e8;border:1px solid #f0dcb4;color:#8a6410;padding:7px 10px;font-size:12px}
+
+  .form1{width:660px;max-width:94%;margin:26px auto 60px}
+  /* 克隆 / 更新：两步合并单页，第一步变为平铺面板，不再独立成页 */
+  .form1.merged{width:auto;max-width:none;margin:0;padding:14px 20px 4px;border-bottom:1px solid #eef0f6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .form1.merged .f{margin-bottom:10px}
+  .form1.merged #s1err{grid-column:1/-1}
+  .form1.merged .f:last-child{grid-column:auto}
+    .merged-hint{padding:10px 20px;background:#fcfdff;border-bottom:1px solid #eef0f6;color:#5a6172;font-size:12px;font-weight:600}
+  @media(max-width:900px){.form1.merged{grid-template-columns:1fr}}
+  .nodeinput{display:flex;gap:8px;align-items:center}
+  .tag{font-size:10.5px;color:#0e9f6e;background:#e9f8f1;border:1px solid #cfeede;padding:0 6px;border-radius:3px;white-space:nowrap}
+
+  .nodebar{display:flex;gap:10px;align-items:center;padding:9px 20px;border-bottom:1px solid #eef0f6;color:#5a6172;font-size:12px;background:#fcfdff}
+  .s2{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;padding:16px 20px 80px;align-items:start}
+  .anchor{position:sticky;top:14px;border-right:2px solid #e7eaf2;padding-right:12px;font-size:12px}
+  .anchor div{padding:5px 0;color:#8a90a2;cursor:pointer}
+  .anchor div.on{color:#1664ff;font-weight:bold}
+  .panel{border:1px solid #e7eaf2;margin-bottom:14px;background:#fff}
+  .panel>h3{margin:0;padding:9px 14px;font-size:13px;font-weight:bold;border-bottom:1px solid #eef0f6;background:#fafbfe;cursor:pointer}
+  .panel .body{padding:14px 18px 4px}
+  .panel .body .f{grid-template-columns:150px minmax(0,1fr)}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px}
+  .grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 12px}
+  .grid2 .f,.grid3 .f,.grid4 .f{grid-template-columns:104px minmax(0,1fr)}
+
+  .rolegrp{border:1px solid #e7eaf2;background:#fcfdff;padding:10px 14px 0;margin-bottom:12px}
+  .rolegrp.pd{border-left:3px solid #1664ff}
+  .rh{font-size:12.5px;font-weight:bold;color:#1664ff;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+  .rh .rsub{font-weight:normal;color:#6a7285;font-size:11.5px}
+
+  .tabs{display:flex;gap:0;border-bottom:1px solid #e0e5f0;margin:0 0 12px}
+  .tabs>div{padding:6px 18px;font-size:12.5px;color:#5a6172;cursor:pointer;border:1px solid transparent;
+    border-bottom:none;border-radius:3px 3px 0 0;margin-bottom:-1px;background:transparent;user-select:none}
+  .tabs>div:hover{color:#1664ff}
+  .tabs>div.on{color:#1664ff;font-weight:bold;background:#fff;border-color:#e0e5f0;border-bottom:1px solid #fff}
+  .pane{border:1px solid #e7eaf2;background:#fcfdff;border-left:3px solid #1664ff;padding:12px 14px 0}
+  .resgrp{border:1px solid #eef0f6;background:#fff;padding:9px 12px 0;margin-bottom:12px}
+  .resgrp .rt{font-size:12px;color:#3a4050;font-weight:bold;margin-bottom:8px}
+  .resgrp .rt .rt-tip{font-weight:normal;color:#8a90a2;font-size:11px;margin-left:8px}
+  .rt.hcrt{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+  .rt.hcrt .hc-sum{flex:1;min-width:0;font-weight:normal;color:#8a90a2;font-size:11.5px}
+  .rt.hcrt button.mini{padding:2px 12px;font-size:11.5px}
+  .envbox{border:1px solid #e0e5f0;border-radius:3px;background:#fbfcfe;padding:8px 9px}
+  .envlist{display:flex;flex-direction:column;gap:7px}
+  .envrow{display:flex;gap:8px;align-items:center}
+  .envrow input{flex:1;min-width:0;background:#fff;border:1px solid #dfe4ef}
+  .envrow input:focus{border-color:#1664ff;background:#fff}
+  .envrow input.ek{flex:0 0 36%}
+  .envrow input.ev{flex:1 1 auto}
+  .envrow .del{flex:none;padding:3px 10px;font-size:12px;color:#b03232;border-color:#f0c8c8}
+  .envrow .del:hover{color:#fff;background:#e34b4b;border-color:#e34b4b}
+  .envempty{font-size:11.5px;color:#8a90a2;padding:1px 0 2px}
+
+  .resblock{grid-column:2;background:#fafbfe;border:1px solid #eef0f6;padding:10px 12px;margin-bottom:14px}
+  .res-t{font-size:11.5px;color:#4a5265;margin-bottom:8px}
+  .res-row{margin-bottom:10px}
+  .res-head{display:flex;justify-content:space-between;font-size:11.5px;color:#4a5265;background:#f0f3fa;padding:4px 9px;border-radius:3px}
+  .res-bar{height:8px;background:#e9edf5;border-radius:4px;overflow:hidden;display:flex;margin:6px 0 3px}
+  .res-bar i{display:block;height:100%;background:#aeb9d0}
+  .res-bar i.new{background:#1664ff}
+  .res-foot{font-size:11px;color:#6a7285;display:flex;justify-content:space-between}
+  /* 本次申请算式：副本数 × 资源池名称 + 单副本资源 */
+  .resformula{background:#f4f8ff;border:1px solid #e1eaf9;border-radius:3px;padding:8px 10px;margin-bottom:10px;display:flex;flex-direction:column;gap:5px}
+  .resfx{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#3a4050}
+  .resfx .rrole{color:#6a7285}
+  .resfx .rrep{color:#1664ff;font-weight:bold}
+  .resfx .rtimes{color:#8a90a2;font-weight:bold}
+  .resfx .rpool{font-weight:bold}
+  .resfx .rdot{color:#c9cfda}
+  .badge{font-size:10px;color:#d97a24;background:#fff3e7;border:1px solid #ffe0bd;padding:0 5px;border-radius:3px;margin-left:6px}
+
+  .cmdbox{grid-column:2}
+  .cmdstate{font-size:11.5px;color:#6a7285;margin-left:8px}
+  .derived{background:#fff;border:1px solid #e6e9f2;padding:7px 9px;font:11.5px/1.6 Consolas,Menlo,monospace;white-space:pre-line;margin:8px 0 12px;color:#3a4050}
+
+  .footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e7eaf2;padding:9px;display:flex;justify-content:center;gap:8px;z-index:20}
+  button{padding:5px 14px;border:1px solid #cfd6e4;background:#fff;color:#3a4050;border-radius:3px;cursor:pointer;font:12.5px -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+  button:hover{border-color:#1664ff;color:#1664ff}
+  button.primary{background:#1664ff;border-color:#1664ff;color:#fff}
+  button.primary:hover{background:#0952d6;color:#fff}
+  button:disabled{background:#f2f4f8;color:#a8afbe;border-color:#e3e7f0;cursor:not-allowed}
+
+  .mask{position:fixed;inset:0;background:rgba(20,24,36,.45);display:none;align-items:center;justify-content:center;padding:26px;z-index:40}
+  .mask.open{display:flex}
+  .modal{background:#fff;width:1060px;max-width:100%;max-height:100%;display:flex;flex-direction:column;border-radius:4px;overflow:hidden}
+  .mh{padding:11px 15px;border-bottom:1px solid #e7eaf2;display:flex;gap:10px;align-items:center}
+  .mh h3{margin:0;font-size:14px}
+  .mh .sp{margin-left:auto;display:flex;gap:7px}
+  .mbar{padding:8px 15px;background:#fafbfe;border-bottom:1px solid #eef0f6;font-size:12px;color:#3a4050}
+  .mbar.bad{color:#b03232;background:#fff5f5}
+  .modal pre{margin:0;padding:14px 16px;background:#fbfcfe;overflow:auto;flex:1;font:12px/1.6 Consolas,Menlo,monospace;white-space:pre}
+  /* ===== 调度策略弹窗 ===== */
+  .modal.sched{width:900px}
+  .sched-bd{padding:14px 16px 6px;overflow:auto;flex:1;background:#f7f9fc}
+  .scard{background:#fff;border:1px solid #e7eaf2;border-radius:4px;margin-bottom:13px}
+  .scard-hd{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-bottom:1px solid #eef0f6}
+  .scard-no{width:18px;height:18px;border-radius:3px;background:#eef3ff;color:#1664ff;font-size:11px;
+    display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .scard-t{font-size:13px;font-weight:bold;color:#1f2430}
+  .scard-d{font-size:11.5px;color:#8a90a2;margin-top:2px}
+  .scard-hd .right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+  .sw{position:relative;width:34px;height:18px;border-radius:9px;background:#dfe4ef;cursor:pointer;transition:.15s;flex:none}
+  .sw.on{background:#1664ff}
+  .sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+  .sw.on i{left:18px}
+  .badge-on{font-size:10.5px;color:#0e9f6e;background:#e9f8f1;border:1px solid #cfeede;padding:0 6px;border-radius:3px;white-space:nowrap}
+  .badge-off{font-size:10.5px;color:#8a90a2;background:#f3f5fa;border:1px solid #e3e7f0;padding:0 6px;border-radius:3px;white-space:nowrap}
+  .badge-req{font-size:10.5px;color:#8a5a00;background:#fff6e5;border:1px solid #f5e0b8;padding:0 6px;border-radius:3px;white-space:nowrap}
+  .badge-side{font-size:10.5px;color:#1664ff;background:#eef3ff;border:1px solid #d8e3ff;padding:0 6px;border-radius:3px;white-space:nowrap}
+  .badge-side.d{color:#7a4bd0;background:#f3edff;border-color:#e2d6ff}
+  .scard-bd{padding:12px 13px 2px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .scard.off .scard-bd{opacity:.45;pointer-events:none}
+  .sf{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:11px}
+  .sf>label{color:#3a4050;font-size:12px;text-align:right;white-space:nowrap}
+  .unit{display:flex;align-items:center;gap:6px}
+  .unit span{color:#8a90a2;font-size:11.5px;flex:none}
+  .fallthrough{padding:7px 13px;border-top:1px dashed #e7eaf2;color:#8a90a2;font-size:11.5px;background:#fcfdff}
+  .sched-ft{padding:9px 15px;border-top:1px solid #e7eaf2;display:flex;gap:8px;align-items:center;background:#fafbfe}
+  .sched-ft .hint{margin-right:auto;min-width:0;flex:1 1 auto;color:#8a90a2;font-size:11.5px}
+  .sched-ft button{flex:none;white-space:nowrap}
+  .chain{font-size:12px;color:#3a4050;line-height:1.9}
+  .chain b{color:#1664ff;font-weight:normal}
+  .routebox{display:flex;gap:9px;align-items:center}
+  .routebox button{white-space:nowrap;flex:none}
+  .routebox .chain{flex:1;background:#f8f9fd;border:1px solid #e0e5f0;border-radius:3px;padding:4px 9px;min-height:27px}
+  /* LLM 智能路由：开关 + 下拉同行 */
+  .img-box{border:1px solid #dfe4ef;border-radius:3px;overflow:hidden}
+  .img-tabs{display:flex;width:100%;gap:0;border-bottom:1px solid #e0e5f0;background:#fafbfe}
+  .img-tabs>div{flex:1;padding:7px 0;font-size:12.5px;color:#5a6172;cursor:pointer;text-align:center;user-select:none;border-right:1px solid #e0e5f0;transition:.12s}
+  .img-tabs>div:last-child{border-right:0}
+  .img-tabs>div:hover{color:#1664ff}
+  .img-tabs>div.on{background:#fff;color:#1664ff;font-weight:600;box-shadow:inset 0 -2px 0 #1664ff}
+  /* 运行镜像：三段式选择器 + 选择框 / 地址输入 + 访问凭证 */
+  .seg-tabs{display:flex;background:#fff;border:1px solid #dfe4ef;border-radius:4px;overflow:hidden;margin:0 0 10px}
+  .seg-tabs .seg{flex:1;text-align:center;padding:6px 0;font-size:12px;color:#5b6b80;cursor:pointer;user-select:none;border-right:1px solid #dbe4ef;transition:.12s}
+  .seg-tabs .seg:last-child{border-right:0}
+  .seg-tabs .seg:hover{color:#1664ff;background:#f5f9ff}
+  .seg-tabs .seg.on{background:#1664ff;color:#fff;font-weight:500}
+  .img-body{padding:10px;background:#fff}
+  .img-picked{display:flex;align-items:center;gap:8px;border:1px solid #dfe4ef;border-radius:3px;background:#fff;padding:0 10px;height:30px;cursor:pointer}
+  .img-picked:hover{border-color:#b9c8e4}
+  .img-picked>span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .img-picked .ph{color:#a4adbb}
+  .img-picked svg{flex:none;width:14px;height:14px;stroke:#8a90a2;fill:none;stroke-width:2}
+  .img-body>div input{width:100%}
+  .auth-toggle{background:none;border:none;color:#1664ff;font-size:12px;padding:5px 0;cursor:pointer}
+  .auth-toggle:hover{text-decoration:underline}
+  .auth-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:8px}
+  .auth-f label{display:block;margin-bottom:4px;color:#3a4050;font-size:12px}
+  .pwd-box{display:flex;gap:6px;align-items:center}
+  .pwd-box input{flex:1;min-width:0}
+  .pwd-eye{flex:none;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #dfe4ef;border-radius:3px;cursor:pointer;color:#8a90a2}
+  .pwd-eye svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+  .pwd-eye:hover{color:#1664ff;border-color:#b9c8e4}
+  /* 镜像选择弹窗 */
+  #maskImg .modal{width:640px}
+  #maskModel .modal{width:640px}
+  .img-pick-bd{padding:15px;display:flex;flex-direction:column;overflow:auto}
+  .img-search{display:flex;gap:8px;align-items:center;margin-bottom:11px}
+  .img-search input{flex:1;min-width:0}
+  .img-reset{flex:none;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #dfe4ef;border-radius:3px;background:#fff;cursor:pointer;color:#5b6b80}
+  .img-reset svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+  .img-list{max-height:340px;overflow:auto;border:1px solid #e8edf3;border-radius:4px}
+  .img-item{padding:9px 12px;cursor:pointer;border-bottom:1px solid #f0f3f8}
+  .img-item:last-child{border-bottom:none}
+  .img-item:hover{background:#f8fafd}
+  .img-item.on{background:#eef4ff}
+  .img-item-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .img-item-hd b{font-size:12.5px;color:#0f1e33}
+  .img-tags{display:flex;gap:5px;flex:none}
+  .img-tag{font-size:10.5px;padding:1px 7px;border-radius:999px;background:#e8f0fe;color:#1664ff}
+  .img-item-id{font-size:11px;color:#8a94a6;margin-top:2px}
+  .img-item-uri{font-size:11px;color:#8a94a6;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .img-empty{padding:34px 10px;text-align:center;color:#8a94a6;font-size:12px}
+  /* 模型弹窗：条目展开的多版本子行 */
+  .ver-sub{padding:2px 12px 10px;border-bottom:1px solid #f0f3f8;background:#fafcff}
+  .ver-sub .ver-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:7px 10px;margin-top:6px;border:1px solid #e3e9f4;border-radius:4px;cursor:pointer;font-size:12px;color:#4e5969}
+  .ver-sub .ver-line:hover{border-color:#bcd3ff;background:#f5f9ff}
+  .ver-sub .ver-line.on{border-color:#1664ff;background:#eef4ff;color:#1664ff}
+  .ver-sub .ver-line .img-tag{border:0;background:#eef4ff;padding:1px 8px}
+  .ver-sub .ver-no{font-weight:600;color:#0f1e33;min-width:34px}
+  .ver-sub .ver-line.on .ver-no{color:#1664ff}
+  /* 版本级运行时标签：架构 / 运行时版本 / 推理引擎，三组差异一眼可比 */
+  .ver-arch{font-size:10.5px;line-height:1.7;padding:0 7px;border-radius:3px;border:1px solid transparent;font-weight:500}
+  .ver-arch.cuda{background:#eaf7f0;color:#1a7f45;border-color:#cbe9d8}
+  .ver-arch.cann{background:#fdeeeb;color:#c0392b;border-color:#f6d7d1}
+  .ver-eng{font-size:10.5px;line-height:1.7;padding:0 7px;border-radius:3px;background:#f2f5fa;border:1px solid #e6ebf3;color:#5b6b80}
+  .ver-mark{margin-left:auto;font-size:11px;color:#1664ff;display:inline-flex;align-items:center;gap:3px}
+  .img-tag.arch-cuda{background:#eaf7f0;color:#1a7f45}
+  .img-tag.arch-cann{background:#fdeeeb;color:#c0392b}
+  .ver-count{color:#86909c;font-weight:400}
+  #maskRoll .modal{width:520px}
+  .img-box select{height:32px}
+  .img-box .img-addr{height:32px;padding:0 10px}
+  /* 服务标签：键值成对输入 + 已添加标签 chips */
+  .tagrow{display:flex;gap:8px;align-items:center}
+  .tagrow input{flex:1;min-width:0}
+  .tagrow button{flex:none;white-space:nowrap}
+  .tagchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .tagchips:empty{margin-top:0}
+  .tagchip{display:inline-flex;align-items:center;gap:5px;background:#f0f5ff;border:1px solid #d8e3ff;color:#1664ff;font-size:11.5px;padding:2px 10px;border-radius:999px;line-height:1.6}
+  .tagchip b{font-weight:500}
+  .tagchip i{cursor:pointer;color:#8a90a2;font-style:normal;font-weight:bold;font-size:12px}
+  .tagchip i:hover{color:#d54941}
+  /* 表单行内标签展示：胶囊 + 尾部铅笔，点击弹编辑 */
+  .tag-show{min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;cursor:pointer;min-height:26px;user-select:none}
+  .tag-show .tag-empty{color:#a4adbb}
+  .tag-show:hover .tag-empty{color:#5b6b80}
+  .tag-show svg{flex:none;color:#b3bcc9;margin-left:auto}
+  .tag-show:hover svg{color:#1664ff}
+  #maskTag .modal{width:560px}
+  .tag-ed{padding:15px;overflow:auto}
+  /* 模型选择：下拉 + 来源标识 chip（预置=星河模型仓库 / 自定义=AI 资产） */
+  .model-pick{display:flex;gap:8px;align-items:center;min-width:0}
+  .model-pick .img-picked{flex:1;min-width:0}
+  /* 推理中心 / 部署集群：两级联动选择 */
+  .node-pick{display:flex;gap:8px;align-items:center;min-width:0}
+  .node-pick select{flex:1;min-width:0}
+  .pick-sep{flex:none;color:#b8c1cf}
+  /* 更多配置：展开/收起 + 问号提示 + 单位输入 */
+  .more-cfg{margin-top:2px}
+  .more-toggle{background:none;border:none;color:#1664ff;font-size:12px;cursor:pointer;padding:4px 0}
+  .more-toggle:hover{text-decoration:underline}
+  .more-cfg .grid2{margin-top:10px}
+  .qh{display:inline-flex;width:14px;height:14px;margin-left:5px;border:1px solid #c3ccd8;border-radius:50%;color:#98a2b3;font-size:10px;font-style:normal;line-height:1;align-items:center;justify-content:center;cursor:help;vertical-align:-2px}
+  .unit input{flex:1;min-width:0}
+  .unit select{flex:none;width:auto;min-width:56px}
+  /* 滚动更新：开关 + 修改配置 + 眼睛预览浮层 */
+  .roll-ctl{display:flex;align-items:center;gap:10px;min-width:0}
+  .roll-tools{display:none;align-items:center;gap:10px}
+  .roll-tools:not(.hide){display:flex}
+  .roll-edit{color:#1664ff;cursor:pointer;font-size:12px}
+  .roll-edit:hover{text-decoration:underline}
+  .vsep{width:1px;height:14px;background:#e0e5f0}
+  .roll-eye{position:relative;display:inline-flex;cursor:pointer;color:#8a90a2}
+  .roll-eye:hover{color:#1664ff}
+  .roll-pop{display:none;position:absolute;top:22px;right:0;background:#fff;border:1px solid #e3e9f0;border-radius:4px;box-shadow:0 6px 18px rgba(15,23,42,.14);padding:9px 12px;min-width:210px;z-index:30}
+  .roll-pop::before{content:'';position:absolute;top:-5px;right:7px;width:8px;height:8px;background:#fff;border-left:1px solid #e3e9f0;border-top:1px solid #e3e9f0;transform:rotate(45deg)}
+  .roll-eye:hover .roll-pop{display:block}
+  .roll-pop b{display:block;font-size:12px;color:#0f1e33;margin-bottom:5px}
+  .roll-pop span{display:flex;justify-content:space-between;gap:14px;font-size:11.5px;color:#5b6b80;margin-top:3px}
+  .roll-pop i{font-style:normal;color:#0f1e33}
+  .src-chip{flex:none;background:#f2f5f9;border:1px solid #e3e9f0;color:#8a94a6;font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap;cursor:default}
+  /* ===== 部署模板 ===== */
+  .tplflag{font-size:11px;color:#8a5a00;background:#fff6e5;border:1px solid #f5e0b8;padding:1px 6px;border-radius:3px;white-space:nowrap}
+  .modal.tpl{width:880px}
+  .tpl-bd{padding:14px 18px 4px;overflow:auto;flex:1}
+  .tsec{font-size:12.5px;font-weight:bold;color:#1f2430;margin:2px 0 12px;cursor:pointer;user-select:none}
+  .trow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:11px;padding-left:14px}
+  .trow>label{color:#3a4050;font-size:12px;text-align:right;white-space:nowrap}
+  .tctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .tctl select{width:auto;min-width:190px;max-width:300px}
+  .q{display:inline-flex;width:13px;height:13px;border-radius:50%;border:1px solid #c9d2e4;color:#8a90a2;
+    font-size:10px;align-items:center;justify-content:center;cursor:help;flex:none}
+  .seg{display:inline-flex;border:1px solid #d8dfec;border-radius:3px;overflow:hidden}
+  .seg button{border:0;border-radius:0;border-right:1px solid #e7eaf2;background:#fff;padding:4px 15px;font-size:12px;color:#3a4050}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:#eef3ff;color:#1664ff;font-weight:bold}
+  /* 横铺选项组：替代下拉，全部候选平铺可见 */
+  .opts{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .opts button{padding:4px 12px;font-size:12px;white-space:nowrap}
+  .opts button.on{background:#eef3ff;border-color:#1664ff;color:#1664ff;font-weight:bold}
+  .optline{display:flex;gap:8px;align-items:flex-start;width:100%}
+  .optline .lbl{flex:none;width:50px;font-size:11.5px;color:#8a90a2;line-height:27px}
+  .optline .opts{flex:1;min-width:0}
+  .opts.grow{flex:1 1 auto;min-width:0}
+  /* 卡型号只读展示：由第一步「适配平台」决定，模版里不可改 */
+  .gchips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .gchip{display:inline-flex;align-items:center;padding:4px 11px;border:1px dashed #cfd6e4;border-radius:3px;
+    background:#f8f9fd;font-size:12px;color:#6b7280}
+  .gchip.on{border-style:solid;border-color:#1664ff;background:#eef3ff;color:#1664ff;font-weight:bold}
+  .gchip em{font-style:normal;font-weight:normal;color:#8a90a2;margin-left:7px;font-size:11px}
+  /* 由所选部署模板决定的只读项：引擎 / PD 分离 / 部署场景 */
+  .roline{display:flex;gap:7px;flex-wrap:wrap;align-items:center;line-height:27px}
+  .rochip{display:inline-flex;align-items:center;padding:3px 11px;border:1px dashed #cfd6e4;border-radius:3px;
+    background:#f8f9fd;font-size:12px;color:#6b7280}
+
+  .pvcard{border:1px solid #e7eaf2;border-radius:4px;margin:0 0 14px;overflow:hidden}
+  .pv-hd{padding:9px 12px;font-size:12px;font-weight:bold;color:#1f2430;display:flex;align-items:center;gap:7px}
+  .pv-hd .copy{margin-left:auto;color:#8a90a2;font-size:11.5px;cursor:pointer;font-weight:normal}
+  .pvcard pre{margin:0 12px 12px;border:1px solid #eef0f6;border-radius:3px;max-height:250px;flex:none;font-size:11.5px}
+  .chips{padding:0 12px 12px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#f8f9fd;border:1px solid #e0e5f0;border-radius:3px;
+    padding:5px 9px;font:11.5px/1.4 Consolas,Menlo,monospace;color:#3a4050;margin:0 8px 6px 0}
+  .chip b{font-weight:normal;color:#8a90a2}
+
+  table{border-collapse:collapse;font-size:12px;margin:8px 0 14px}
+  th,td{border:1px solid #dfe4ef;padding:4px 8px;text-align:left}
+  @media(max-width:900px){.s2{grid-template-columns:1fr}.anchor{display:none}.form1{width:auto;margin:20px 16px 60px}.grid3,.grid4,.grid5{grid-template-columns:1fr 1fr}}
+  /* 中性品牌控制台外壳；部署业务样式保持原有结构与联动 */
+  :root{--brand:#1664ff;--ink:#0f1e33;--text:#1f2d3d;--secondary:#5b6b80;--border:#dbe4ef}
+  a{color:#1664ff;text-decoration:none}.topbar{height:52px;background:#fff;border-bottom:1px solid #dbe4ef;display:flex;align-items:center;padding:0 22px;gap:24px;position:relative;z-index:22}
+  .brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:650;color:#0f1e33;white-space:nowrap}.brand-mark{width:27px;height:27px;border-radius:6px;background:linear-gradient(145deg,#0f1e33,#1664ff);display:grid;place-items:center;color:#fff}.brand-mark svg{width:18px;height:18px}.brand-edition{font-size:10px;font-weight:500;color:#5b6b80;border-left:1px solid #dbe4ef;padding-left:9px}.prototype{font-size:10px;line-height:18px;padding:0 6px;color:#1664ff;background:#e8f0fe;border:1px solid #c9d6f3;border-radius:3px}
+  .topnav{display:flex;align-self:stretch;gap:24px}.topnav a{display:flex;align-items:center;color:#5b6b80;font-size:13px;position:relative}.topnav a.active{color:#1664ff;font-weight:600}.topnav a.active:after{content:"";height:2px;background:#1664ff;position:absolute;left:0;right:0;bottom:0}.top-spacer{flex:1}.top-actions{display:flex;align-items:center;gap:16px;color:#5b6b80}.top-actions a{color:#5b6b80}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:#1664ff;font-weight:650}.user{display:flex;align-items:center;gap:8px;border-left:1px solid #dbe4ef;padding-left:16px}.user-text{line-height:1.25;color:#1f2d3d}.user-text small{display:block;color:#8a94a6;font-size:10px;margin-top:2px}
+  .crumb{display:flex;align-items:center;gap:8px;padding:0 20px;height:42px;background:#f4f7fb}.crumb a{color:#5b6b80}.crumb-right{margin-left:auto;font-size:11px;color:#8a94a6}.deploy-context{margin:0 20px 12px;padding:13px 16px;background:#fff;border:1px solid #dbe4ef;border-radius:4px;display:flex;align-items:center;gap:16px}.heading{margin:0;color:#0f1e33;font-size:20px;line-height:1.4}.paragraph{margin:4px 0 0;color:#5b6b80;font-size:12px}.deploy-intent{margin-left:auto;padding:7px 11px;background:#edf5ff;border-left:3px solid #1664ff;color:#40536b;font-size:12px}.deploy-intent:empty{display:none}.page{margin:0 20px 68px;border-color:#dbe4ef;border-radius:4px;overflow:hidden}.card{background:#fff}.footer{box-shadow:0 -3px 12px rgba(15,30,51,.04)}
+  .step.on .dot,.sw.on,button.primary{background:#1664ff}.steps{padding:22px 0 20px}.panel{border-radius:3px}.panel>h3{color:#0f1e33}.footer button{min-width:76px}.footer button.primary{min-width:92px}
+  @media(max-width:900px){.topnav{display:none}.top-actions{margin-left:auto}.deploy-context{margin:0 12px 12px}.page{margin-left:12px;margin-right:12px}.crumb{padding:0 12px}}
+  @media(max-width:600px){.brand-edition,.user-text{display:none}.topbar{padding:0 12px;gap:10px}.deploy-intent{display:none}.crumb-right{display:none}}
+
+  /* 星辰 MaaS 顶部通栏：统一品牌区与用户信息区 */
+  .topbar{height:64px;padding:0 16px;gap:0;background:#fff;border-bottom:1px solid #eef1f5}
+  .brand{gap:24px;font-weight:500;line-height:1}
+  .brand-company{display:flex;align-items:center;gap:8px}
+  .brand-company-name{font-size:16px;font-weight:500;color:#165dff;letter-spacing:.01em}
+  .brand-mark{width:28px;height:28px;border-radius:0;background:none;color:inherit}
+  .brand-mark svg{display:block;width:28px;height:28px}
+  .brand-title{font-size:20px;font-weight:700;color:#1e3a8a;letter-spacing:.01em}
+  .topnav,.global-search,.top-spacer{display:none!important}
+  .top-actions{margin-left:auto;gap:0}
+  .top-actions>a{display:none!important}
+  .user{gap:8px;border-left:0;padding-left:0;color:#333}
+  .user-text{font-size:14px;line-height:1;color:#333;white-space:nowrap}
+  .user-text small{display:none}
+  .user-more{margin-left:4px;color:#666;font-size:20px;line-height:1}
+  @media(max-width:620px){.topbar{padding:0 12px}.brand{gap:12px}.brand-company-name{display:none}.brand-title{font-size:17px}.user-more{margin-left:0}}
+
+  /* 与模型服务列表、详情页统一的控制台视觉规范 */
+  :root{--primary:#1664ff;--primary-hover:#0952d6;--ink:#0f1e33;--text:#1f2d3d;--secondary:#5b6b80;--muted:#8a94a6;--bg:#f4f7fb;--card:#fff;--border:#dbe4ef;--line:#e8edf3;--accent-light:#e8f0fe}
+  body{background:var(--bg);color:var(--text);font:12px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+  a{color:var(--primary)}
+  button,input,select,textarea{font:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(22,100,255,.35);outline-offset:2px}
+  .crumb{height:38px;padding:0 20px;background:transparent;border-bottom:0;color:var(--muted);font-size:12px}
+  .crumb b{color:var(--secondary)}
+  .deploy-context{margin:0 20px 14px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:4px}
+  .heading{color:var(--ink);font-size:20px;font-weight:600}
+  .paragraph{color:var(--secondary)}
+  .deploy-intent{background:var(--accent-light);border-left-color:var(--primary);color:var(--secondary)}
+  /* 克隆 / 更新模式下的只读锁定字段：置灰不可改，尾部加“不可修改” */
+  /* 克隆 / 更新：不可修改字段统一置灰，说明只在区块标题处给一次，避免逐字段重复 */
+  .froze,select.froze{background:#f5f7fa!important;color:var(--secondary)!important;border-color:#e3e7f0!important;cursor:not-allowed}
+  select.froze{pointer-events:none;-webkit-appearance:none;appearance:none}
+  .f.frozen>label{color:#8a90a2}
+  .f.frozen #modelPickBox{opacity:.62;pointer-events:none}
+  .page{margin:0 20px 76px;background:#fff;border:1px solid var(--border);border-radius:4px}
+  .steps{padding:18px 0;border-bottom:1px solid var(--line)}
+  .step{color:var(--muted)}
+  .step.on{color:var(--primary);font-weight:600}
+  .step .dot{background:#f2f4f8;color:var(--secondary)}
+  .step.on .dot{background:var(--primary);color:#fff}
+  .step.done{color:var(--secondary)}
+  .step.done .dot{background:var(--accent-light);color:var(--primary)}
+  .step-line{background:var(--border)}
+  input[type=text],input[type=number],select,textarea{min-height:30px;padding:4px 8px;border:1px solid var(--border);border-radius:3px;background:#fff;color:var(--text)}
+  input[readonly]{background:#f5f7fa!important;color:var(--secondary)!important}
+  input:focus,select:focus,textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 2px rgba(22,100,255,.07)}
+  textarea{background:#fbfcfe}
+  .f>label,.grid2 .f>label,.grid3 .f>label,.grid4 .f>label{color:var(--text)}
+  .nodebar{padding:10px 20px;background:#fafbfe;border-bottom:1px solid var(--line);color:var(--secondary)}
+  .panel{border:1px solid var(--border);border-radius:4px;overflow:hidden}
+  .panel>h3{padding:11px 16px;background:#fafbfe;border-bottom:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600}
+  .panel>h3:hover{color:var(--primary)}
+  .panel .body{padding:16px 18px 5px}
+  .rolegrp,.resgrp{border-color:var(--line);background:#fff}
+  .rolegrp.pd,.pane{border-left-color:var(--primary)}
+  .rh{color:var(--primary)}
+  .anchor{border-right-color:var(--border)}
+  .anchor div.on{color:var(--primary)}
+  button{min-height:30px;padding:4px 14px;border:1px solid #cfd6e4;border-radius:3px;background:#fff;color:var(--text)}
+  button:hover{border-color:var(--primary);color:var(--primary)}
+  button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+  button.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff}
+  .footer{padding:10px 20px;border-top:1px solid var(--border);box-shadow:0 -3px 12px rgba(15,30,51,.04)}
+  .modal{border:1px solid var(--border);border-radius:4px}
+  .mask{background:rgba(15,23,42,.45)}
+  @media(max-width:900px){.crumb{padding:0 12px}.deploy-context{margin:0 12px 12px}.page{margin-left:12px;margin-right:12px}.s2{padding:14px 14px 76px}.panel .body{padding:14px 14px 4px}}
+  @media(max-width:600px){
+    .grid2,.grid3,.grid4,.grid5{grid-template-columns:minmax(0,1fr)}
+    .panel .body .f,.grid2 .f,.grid3 .f,.grid4 .f,.grid5 .f{grid-template-columns:minmax(0,1fr);gap:5px}
+    .panel .body .f>label{text-align:left}
+    .cmdbox{grid-column:1}
+    .rolegrp,.pane{padding-left:10px;padding-right:10px}
+    .footer{padding-left:12px;padding-right:12px;flex-wrap:wrap}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* 轻提示：确定部署 / 确认更新提交反馈 */
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(16px);background:#1d2129;color:#fff;padding:9px 18px;border-radius:4px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:300;box-shadow:0 6px 18px rgba(15,23,42,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body class="mode-auto" data-palette="ink-blue">
+<header class="topbar">
+  <a class="brand" href="模型服务列表.html" aria-label="星辰MaaS平台首页"><span class="brand-company"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="maasBrandGradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#2f7cff"/><stop offset="1" stop-color="#7047d7"/></linearGradient></defs><path fill="url(#maasBrandGradient)" d="m16 2.8 4 9.2 9.2 4-9.2 4-4 9.2-4-9.2-9.2-4 9.2-4 4-9.2Z"/><path fill="#fff" fill-opacity=".86" d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2L16 9Z"/></svg></span><span class="brand-company-name">天翼AI</span></span><span class="brand-title">星辰MaaS平台</span></a>
+  <nav class="topnav"><a href="#">工作台</a><a class="active" href="模型服务列表.html">模型服务</a><a href="#">资源管理</a></nav><span class="top-spacer"></span>
+  <div class="top-actions"><a href="#">文档</a><a href="#">工单</a><div class="user"><span class="avatar">原</span><div class="user-text">原型用户<small>演示账号</small></div><span class="user-more" aria-hidden="true">⋮</span></div></div>
+</header>
+<div class="crumb"><a href="模型服务列表.html">模型服务</a><span>/</span><b id="crumbAction">部署服务</b><span class="crumb-right">原型演示 · 不会真实创建或修改云端资源</span></div>
+<div class="deploy-context"><div><h1 class="heading" id="pageTitle">部署模型在线服务</h1></div></div>
+<div class="page">
+
+  <!-- ============ 单页：基础信息（含模型与节点）+ 服务配置 ============ -->
+  <div id="step2">
+    <div class="s2">
+      <nav class="anchor" id="anchor">
+        <div class="on" data-t="p-base">基础信息</div>
+        <div data-t="p-res">资源信息</div>
+        <div data-t="p-container">容器配置</div>
+        <div data-t="p-service">调度路由</div>
+      </nav>
+      <div>
+        <!-- 基础信息 -->
+        <section class="panel card" id="p-base">
+          <h3 onclick="togglePanel('p-base')">▾ 基础信息</h3>
+          <div class="body">
+            <div class="f"><label><span class="req">*</span>服务名称</label><input type="text" id="name" placeholder="服务名称支持大小写字母，数字，下划线，必须以小写字母开头"></div>
+            <div class="f"><label>服务简介</label><input type="text" id="svcDesc" placeholder="一句话说明服务用途" maxlength="120"></div>
+            <div class="f"><label>服务标签</label>
+              <div class="tag-show" id="tagShow" onclick="openTagEditor()"></div></div>
+            <div class="f"><label><span class="req">*</span>所属项目</label>
+              <select id="project"><option>demo-project / 模型研发项目</option><option>default / 默认项目</option></select></div>
+            <div class="f"><label><span class="req">*</span>模型类型</label>
+              <div class="radios">
+                <label><input type="radio" name="msrc" value="preset" checked onchange="setModelSrc()">预置模型</label>
+                <label><input type="radio" name="msrc" value="custom" onchange="setModelSrc()">自定义模型</label>
+              </div></div>
+            <div class="f"><label><span class="req">*</span>模型选择</label>
+              <input type="hidden" id="algName">
+              <div class="model-pick">
+                <div class="img-picked" id="modelPickBox" onclick="openModelPicker()">
+                  <span class="ph" id="modelLabel">请选择模型</span>
+                  <span class="src-chip" id="modelSrcChip">星河模型仓库</span>
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div></div>
+            <!-- 推理引擎不在页面暴露：默认 vllm 驱动命令与镜像候选 -->
+            <input type="hidden" id="engine" value="vllm">
+            <div class="f"><label><span class="req">*</span>PD 分离</label>
+              <div class="sw" id="swPd" onclick="togglePd()"><i></i></div></div>
+            <!-- 对外模型名与适配平台不在页面暴露：served 跟随所选模型，platform 取默认平台驱动资源联动 -->
+            <input type="hidden" id="served">
+            <select id="platform" class="hide"></select>
+            <div class="okbar hide" id="baseWarn"></div>
+          </div>
+        </section>
+
+        <!-- 资源信息 -->
+        <section class="panel card" id="p-res">
+          <h3 onclick="togglePanel('p-res')">▾ 资源信息</h3>
+          <div class="body">
+            <div class="f"><label><span class="req">*</span>推理中心</label>
+              <div class="node-pick">
+                <select id="center" onchange="syncClusters()" title="推理中心"></select>
+                <span class="pick-sep">/</span>
+                <select id="node" onchange="render()" title="部署集群"></select>
+              </div></div>
+            <!-- 不开启：单角色资源 -->
+            <div class="rolegrp" id="cfg-single">
+              <div class="rh">服务资源</div>
+              <div class="f"><label><span class="req">*</span>资源池</label><select id="poolS"></select></div>
+              <div class="f"><label><span class="req">*</span>副本数</label><input type="number" id="rep" value="2" min="1"></div>
+              <div class="resgrp">
+                <div class="rt">资源配置<span class="rt-tip">按单副本填写；资源详情中的“本次申请”按副本数汇总</span></div>
+                <div class="grid5">
+                  <div class="f"><label><span class="req">*</span>GPU卡型号</label><select id="gpu"></select></div>
+                  <div class="f"><label><span class="req">*</span>GPU（卡数）</label>
+                    <select id="tp"><option>1</option><option>2</option><option value="4" selected>4</option><option>8</option></select></div>
+                  <div class="f"><label><span class="req">*</span>CPU（核）</label><input type="number" id="cpu" value="32" min="1"></div>
+                  <div class="f"><label><span class="req">*</span>内存（GiB）</label><input type="number" id="mem" value="216" min="1"></div>
+                  <div class="f"><label>系统盘（GiB）</label><input type="number" id="sysDisk" value="30" min="0" onchange="render()"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PD 分离：Prefill / Decode 两个 tab -->
+            <div id="cfg-pd" class="hide">
+              <div class="tabs" id="tabs-res">
+                <div class="on" data-role="prefill" onclick="setTab('prefill')">Prefill</div>
+                <div data-role="decode" onclick="setTab('decode')">Decode</div>
+              </div>
+
+              <div class="pane" id="pane-res-prefill">
+                <div class="f"><label><span class="req">*</span>资源池</label><select id="poolP"></select></div>
+                <div class="f" id="repP-row"><label><span class="req">*</span>副本数</label><input type="number" id="repP" value="1" min="1"></div>
+                <div class="resgrp">
+                  <div class="rt">资源配置<span class="rt-tip">按单副本填写；资源详情中的“本次申请”按副本数汇总</span></div>
+                  <div class="grid5">
+                    <div class="f"><label><span class="req">*</span>GPU卡型号</label><select id="gpuP"></select></div>
+                    <div class="f"><label><span class="req">*</span>GPU（卡数）</label>
+                      <select id="tpP"><option>1</option><option>2</option><option value="4" selected>4</option><option>8</option></select></div>
+                    <div class="f"><label><span class="req">*</span>CPU（核）</label><input type="number" id="cpuP" value="32" min="1"></div>
+                    <div class="f"><label><span class="req">*</span>内存（GiB）</label><input type="number" id="memP" value="128" min="1"></div>
+                    <div class="f"><label>系统盘（GiB）</label><input type="number" id="sysDiskP" value="30" min="0" onchange="render()"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pane hide" id="pane-res-decode">
+                <div class="f"><label><span class="req">*</span>资源池</label><select id="poolD"></select></div>
+                <div class="f" id="repD-row"><label><span class="req">*</span>副本数</label><input type="number" id="repD" value="2" min="1"></div>
+                <div class="resgrp">
+                  <div class="rt">资源配置<span class="rt-tip">按单副本填写；资源详情中的“本次申请”按副本数汇总</span></div>
+                  <div class="grid5">
+                    <div class="f"><label><span class="req">*</span>GPU卡型号</label><select id="gpuD"></select></div>
+                    <div class="f"><label><span class="req">*</span>GPU（卡数）</label>
+                      <select id="tpD"><option>1</option><option>2</option><option value="4" selected>4</option><option>8</option></select></div>
+                    <div class="f"><label><span class="req">*</span>CPU（核）</label><input type="number" id="cpuD" value="32" min="1"></div>
+                    <div class="f"><label><span class="req">*</span>内存（GiB）</label><input type="number" id="memD" value="216" min="1"></div>
+                    <div class="f"><label>系统盘（GiB）</label><input type="number" id="sysDiskD" value="30" min="0" onchange="render()"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rolegrp resource-detail-grp">
+              <div class="rh">资源详情</div>
+              <div class="resformula" id="resFormula"></div>
+              <div class="resblock" id="resDetail"></div>
+            </div>
+
+            <!-- 更多配置：滚动更新 / 共享内存 -->
+            <div class="more-cfg">
+              <button type="button" class="more-toggle" onclick="toggleMoreCfg()">展开更多配置 ▾</button>
+              <div class="hide" id="moreCfgBody">
+                <div class="f"><label>滚动更新<i class="qh" title="多实例进行滚动更新时，设置超过期望的实例数和最大不可用实例数。">?</i></label>
+                  <div class="roll-ctl">
+                    <div class="sw" id="swRoll" onclick="toggleRoll()"><i></i></div>
+                    <span class="roll-tools hide" id="rollTools">
+                      <span class="roll-edit" onclick="openRollDlg()">修改配置</span>
+                      <span class="vsep"></span>
+                      <span class="roll-eye">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span class="roll-pop">
+                          <b>滚动更新</b>
+                          <span>超过期望的实例数<i id="popSurge"></i></span>
+                          <span>最大不可用实例数<i id="popUnavail"></i></span>
+                        </span>
+                      </span>
+                    </span>
+                  </div></div>
+                <div class="f"><label>共享内存<i class="qh" title="设置实例间共享内存大小，加速进程间通信 (IPC)，减少数据复制开销。">?</i></label>
+                  <div class="unit"><input type="number" id="shmSize" value="16" min="0" onchange="render()"><span>GiB</span></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 容器配置 -->
+        <section class="panel card" id="p-container">
+          <h3 onclick="togglePanel('p-container')">▾ 容器配置</h3>
+          <div class="body">
+            <!-- 不开启：单容器 -->
+            <div class="rolegrp" id="cmd-single">
+              <div class="rh">服务容器</div>
+                <div class="f"><label><span class="req">*</span>运行镜像<i class="qh" title="预置镜像从星河纳管的镜像仓库获取已上架镜像列表，自定义镜像从 AI 资产纳管的用户注册镜像中选取">?</i></label>
+                    <div class="img-box">
+                      <div class="seg-tabs" data-img-role="inference">
+                        <div class="seg on" data-img-mode="preset" onclick="setImgMode('inference','preset')">预置镜像</div>
+                        <div class="seg" data-img-mode="custom" onclick="setImgMode('inference','custom')">自定义镜像</div>
+                      </div>
+                      <div class="img-body">
+                        <div class="img-picked" id="img-picked-inference" onclick="openImgPicker('inference')">
+                          <span class="ph" id="imgLabel-inference">请选择预置镜像</span>
+                          <span class="src-chip" id="imgSrcChip-inference">星河镜像仓库</span>
+                          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </div>
+                      </div>
+                    </div></div>
+                <div class="f"><label><span class="req">*</span>端口号</label><input type="number" id="port" value="8000" min="1" max="65535"></div>
+                <div class="f" style="align-items:start"><label><span class="req">*</span>启动命令</label>
+                <div class="cmdbox">
+                  <textarea id="cmd" rows="11" spellcheck="false"></textarea>
+                  <div style="margin-top:7px"><button type="button" onclick="resetCommand('inference')">恢复默认命令</button><span class="cmdstate" id="cmdB"></span></div>
+                </div></div>
+              <div class="f" style="align-items:start"><label>环境变量</label>
+                <div class="cmdbox">
+                  <div class="envbox"><div class="envlist" id="envList-inference"></div></div>
+                  <div style="margin-top:7px"><button type="button" onclick="addEnv('inference')">+ 添加</button><span class="cmdstate">可增删 KEY/value，写入容器 env</span></div>
+                </div></div>
+                <div class="f"><label title="容器内模型存储根目录，模型目录挂载在其下"><span class="req">*</span>挂载路径</label><input type="text" id="mount" value="/models" placeholder="/models" autocomplete="off"></div>
+              <div class="resgrp">
+                <div class="rt hcrt">
+                  <span>健康检查</span>
+                  <div class="sw" id="hcSw-inference" onclick="toggleHC('inference')"><i></i></div>
+                  <span class="hc-sum" id="hcSum-inference">已关闭</span>
+                  <button type="button" class="mini" id="hcCfg-inference" onclick="openHc('inference')">配置</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PD 分离：Prefill / Decode 两个 tab -->
+            <div id="cmd-pd" class="hide">
+              <div class="tabs" id="tabs-cmd">
+                <div class="on" data-role="prefill" onclick="setTab('prefill')">Prefill</div>
+                <div data-role="decode" onclick="setTab('decode')">Decode</div>
+              </div>
+
+              <div class="pane" id="pane-cmd-prefill">
+                <div class="f"><label><span class="req">*</span>运行镜像<i class="qh" title="预置镜像从星河纳管的镜像仓库获取已上架镜像列表，自定义镜像从 AI 资产纳管的用户注册镜像中选取">?</i></label>
+                  <div class="img-box">
+                    <div class="seg-tabs" data-img-role="prefill">
+                      <div class="seg on" data-img-mode="preset" onclick="setImgMode('prefill','preset')">预置镜像</div>
+                      <div class="seg" data-img-mode="custom" onclick="setImgMode('prefill','custom')">自定义镜像</div>
+                    </div>
+                    <div class="img-body">
+                      <div class="img-picked" id="img-picked-prefill" onclick="openImgPicker('prefill')">
+                        <span class="ph" id="imgLabel-prefill">请选择预置镜像</span>
+                        <span class="src-chip" id="imgSrcChip-prefill">星河镜像仓库</span>
+                        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                      </div>
+                    </div>
+                  </div></div>
+                  <div class="f"><label><span class="req">*</span>端口号</label><input type="number" id="portP" value="8000" min="1" max="65535"></div>
+                <div class="f" style="align-items:start"><label><span class="req">*</span>启动命令</label>
+                  <div class="cmdbox">
+                    <textarea id="cmdP" rows="11" spellcheck="false"></textarea>
+                    <div style="margin-top:7px"><button type="button" onclick="resetCommand('prefill')">恢复默认命令</button><span class="cmdstate" id="cmdPB"></span></div>
+                  </div></div>
+                <div class="f" style="align-items:start"><label>环境变量</label>
+                  <div class="cmdbox">
+                    <div class="envbox"><div class="envlist" id="envList-prefill"></div></div>
+                    <div style="margin-top:7px"><button type="button" onclick="addEnv('prefill')">+ 添加</button><span class="cmdstate">可增删 KEY/value，写入容器 env</span></div>
+                  </div></div>
+                <div class="f"><label title="容器内模型存储根目录，模型目录挂载在其下"><span class="req">*</span>挂载路径</label><input type="text" id="mountP" value="/models" placeholder="/models" autocomplete="off"></div>
+                <div class="resgrp">
+                  <div class="rt hcrt">
+                    <span>健康检查</span>
+                    <div class="sw" id="hcSw-prefill" onclick="toggleHC('prefill')"><i></i></div>
+                    <span class="hc-sum" id="hcSum-prefill">已关闭</span>
+                    <button type="button" class="mini" id="hcCfg-prefill" onclick="openHc('prefill')">配置</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pane hide" id="pane-cmd-decode">
+                <div class="f"><label><span class="req">*</span>运行镜像<i class="qh" title="预置镜像从星河纳管的镜像仓库获取已上架镜像列表，自定义镜像从 AI 资产纳管的用户注册镜像中选取">?</i></label>
+                  <div class="img-box">
+                    <div class="seg-tabs" data-img-role="decode">
+                      <div class="seg on" data-img-mode="preset" onclick="setImgMode('decode','preset')">预置镜像</div>
+                      <div class="seg" data-img-mode="custom" onclick="setImgMode('decode','custom')">自定义镜像</div>
+                    </div>
+                    <div class="img-body">
+                      <div class="img-picked" id="img-picked-decode" onclick="openImgPicker('decode')">
+                        <span class="ph" id="imgLabel-decode">请选择预置镜像</span>
+                        <span class="src-chip" id="imgSrcChip-decode">星河镜像仓库</span>
+                        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                      </div>
+                    </div>
+                  </div></div>
+                  <div class="f"><label><span class="req">*</span>端口号</label><input type="number" id="portD" value="8000" min="1" max="65535"></div>
+                <div class="f" style="align-items:start"><label><span class="req">*</span>启动命令</label>
+                  <div class="cmdbox">
+                    <textarea id="cmdD" rows="11" spellcheck="false"></textarea>
+                    <div style="margin-top:7px"><button type="button" onclick="resetCommand('decode')">恢复默认命令</button><span class="cmdstate" id="cmdDB"></span></div>
+                  </div></div>
+                <div class="f" style="align-items:start"><label>环境变量</label>
+                  <div class="cmdbox">
+                    <div class="envbox"><div class="envlist" id="envList-decode"></div></div>
+                    <div style="margin-top:7px"><button type="button" onclick="addEnv('decode')">+ 添加</button><span class="cmdstate">可增删 KEY/value，写入容器 env</span></div>
+                  </div></div>
+                <div class="f"><label title="容器内模型存储根目录，模型目录挂载在其下"><span class="req">*</span>挂载路径</label><input type="text" id="mountD" value="/models" placeholder="/models" autocomplete="off"></div>
+                <div class="resgrp">
+                  <div class="rt hcrt">
+                    <span>健康检查</span>
+                    <div class="sw" id="hcSw-decode" onclick="toggleHC('decode')"><i></i></div>
+                    <span class="hc-sum" id="hcSum-decode">已关闭</span>
+                    <button type="button" class="mini" id="hcCfg-decode" onclick="openHc('decode')">配置</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 健康检查后为调度路由区 -->
+          </div>
+        </section>
+
+        <!-- 服务配置：调度策略收进弹窗，页面只留摘要；PD 时 Prefill / Decode 各一个独立入口 -->
+        <section class="panel card" id="p-service">
+          <h3 onclick="togglePanel('p-service')">▾ 调度路由</h3>
+          <div class="body">
+            <div class="f"><label>LLM 智能路由</label>
+              <div class="img-picked" onclick="openRoutePicker()">
+                <span id="routeLabel">test_common_router</span>
+                <span class="src-chip">Router 服务</span>
+                <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </div></div>
+
+            <div class="f"><label id="chainLabel">调度策略</label>
+              <div class="routebox">
+                <div class="chain" id="chainEcho"></div>
+                <button onclick="openSched('prefill')">配置</button>
+              </div></div>
+            <div class="f" id="pdPolRow"><label>Decode 调度策略</label>
+              <div class="routebox">
+                <div class="chain" id="pdPolEcho"></div>
+                <button onclick="openSched('decode')">配置</button>
+              </div></div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <button onclick="cancelDeploy()">取消</button>
+  <button class="hide" id="btnPrev" onclick="gotoStep(1)">上一步</button>
+  <button class="primary" id="btnNext" onclick="nextStep()">下一步</button>
+  <button class="primary hide" id="btnDeploy" onclick="doDeploy()">确定部署</button>
+  <button class="primary hide" id="btnUpdate" onclick="doDeploy()">确认更新</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 服务标签编辑弹窗 -->
+<div class="mask" id="maskTag" onclick="if(event.target===this)closeTagEditor()">
+  <div class="modal">
+    <div class="mh"><h3>编辑服务标签</h3>
+      <div class="sp"><button onclick="closeTagEditor()">取消</button><button class="primary" onclick="saveTagEditor()">确定</button></div>
+    </div>
+    <div class="tag-ed">
+      <div class="tagrow"><input type="text" id="tagKey" placeholder="标签键" onkeydown="if(event.key==='Enter'){event.preventDefault();addSvcTag()}"><input type="text" id="tagValue" placeholder="标签值（可空）" onkeydown="if(event.key==='Enter'){event.preventDefault();addSvcTag()}"><button type="button" onclick="addSvcTag()">+ 添加</button></div>
+      <div class="tagchips" id="tagChips"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 滚动更新配置弹窗 -->
+<div class="mask" id="maskRoll" onclick="if(event.target===this)cancelRollDlg()">
+  <div class="modal">
+    <div class="mh"><h3>滚动更新</h3>
+      <div class="sp"><button onclick="cancelRollDlg()">取消</button><button class="primary" onclick="saveRollDlg()">确定</button></div>
+    </div>
+    <div class="tag-ed">
+      <div class="f"><label>超过期望的实例数<i class="qh" title="滚动更新期间允许超出期望副本数的最大数量，支持按个数或百分比设置">?</i></label>
+        <div class="unit"><input type="number" id="updSurge" value="1" min="0" onchange="render()"><select id="updSurgeU" onchange="render()"><option value="n">个</option><option value="p">%</option></select></div></div>
+      <div class="f"><label>最大不可用实例数<i class="qh" title="滚动更新期间允许不可用副本的最大数量，支持按个数或百分比设置">?</i></label>
+        <div class="unit"><input type="number" id="updUnavail" value="0" min="0" onchange="render()"><select id="updUnavailU" onchange="render()"><option value="n">个</option><option value="p">%</option></select></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 镜像选择弹窗 -->
+<div class="mask" id="maskImg" onclick="if(event.target===this)cancelImgPicker()">
+  <div class="modal">
+    <div class="mh"><h3 id="imgPickTitle">选择镜像</h3>
+      <div class="sp"><button onclick="cancelImgPicker()">取消</button><button class="primary" onclick="saveImgPicker()">确定</button></div>
+    </div>
+    <div class="img-pick-bd">
+      <div class="img-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a94a6" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" id="imgSearch" placeholder="搜索名称 / ID / URI" oninput="renderImgList()">
+        <button type="button" class="img-reset" onclick="resetImgSearch()" title="重置搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 4M4 13l2 4a7 7 0 0 0 12-2"/></svg></button>
+      </div>
+      <div class="img-list" id="imgList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 模型选择弹窗：搜索（名称 / 版本） + 列表，选中回填模型选择框 -->
+<div class="mask" id="maskModel" onclick="if(event.target===this)cancelModelPicker()">
+  <div class="modal">
+    <div class="mh"><h3 id="modelPickTitle">选择模型</h3>
+      <div class="sp"><button onclick="cancelModelPicker()">取消</button><button class="primary" onclick="saveModelPicker()">确定</button></div>
+    </div>
+    <div class="img-pick-bd">
+      <div class="img-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a94a6" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" id="modelSearch" placeholder="搜索模型名称 / 版本" oninput="renderModelList()">
+        <button type="button" class="img-reset" onclick="resetModelSearch()" title="重置搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 4M4 13l2 4a7 7 0 0 0 12-2"/></svg></button>
+      </div>
+      <div class="img-list" id="modelList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Router 服务选择弹窗 -->
+<div class="mask" id="maskRoute" onclick="if(event.target===this)cancelRoutePicker()">
+  <div class="modal">
+    <div class="mh"><h3>选择 Router 服务</h3>
+      <div class="sp"><button onclick="cancelRoutePicker()">取消</button><button class="primary" onclick="saveRoutePicker()">确定</button></div>
+    </div>
+    <div class="img-pick-bd">
+      <div class="img-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a94a6" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" id="routeSearch" placeholder="搜索名称 / ID" oninput="renderRouteList()">
+        <button type="button" class="img-reset" onclick="resetRouteSearch()" title="重置搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 4M4 13l2 4a7 7 0 0 0 12-2"/></svg></button>
+      </div>
+      <div class="img-list" id="routeList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 调度策略弹窗 -->
+<div class="mask" id="maskSched" onclick="if(event.target===this)closeSched()">
+  <div class="modal sched">
+    <div class="mh"><h3 id="schedTitle">Prefill 调度策略</h3>
+      <div class="sp"><button onclick="closeSched()">取消</button>
+        <button class="primary" onclick="saveSched()">保存</button></div>
+    </div>
+    <div class="sched-bd">
+      <div class="scard" id="card-sa">
+        <div class="scard-hd">
+          <div class="scard-no">1</div>
+          <div><div class="scard-t">会话亲和（Session Aware）</div>
+            <div class="scard-d">会话亲和：请求需携带会话 Header 才能生效，相同会话的请求会优先路由到同一实例</div></div>
+          <div class="right"><span class="badge-side hide" id="side-sa">Prefill 侧</span>
+            <div class="sw on" id="sw-sa" onclick="toggleSched('sa')"><i></i></div>
+            <span class="badge-on" id="badge-sa">生效中</span></div>
+        </div>
+        <div class="scard-bd">
+          <div class="sf"><label>亲和模式</label>
+            <select id="saMode" onchange="syncSaMode()"><option value="Soft" selected>Soft</option><option value="Strict">Strict</option></select></div>
+          <div class="sf"><label>会话 Header</label>
+            <input type="text" id="saHeader" value="session-id"></div>
+          <div class="sf"><label>会话 TTL</label>
+            <div class="unit"><input type="number" id="saTtl" value="259200"><span>s</span></div></div>
+          <div class="sf"><label>最大条目数</label>
+            <input type="number" id="saMaxEntries" value="10000000"></div>
+          <div class="sf"><label>软最大负载比</label>
+            <input type="number" id="saSoftRatio" value="1.5" step="0.1"></div>
+          <div class="sf"><label>强制携带 Session ID</label>
+            <div class="sw" id="sw-force" onclick="toggleSched('force')"><i></i></div></div>
+        </div>
+        <div class="fallthrough">↓ 未命中则下沉到下一层</div>
+      </div>
+
+      <div class="scard" id="card-pc">
+        <div class="scard-hd">
+          <div class="scard-no">2</div>
+          <div><div class="scard-t">前缀缓存（Prefix Cache）</div>
+            <div class="scard-d">前缀缓存亲和：优先选择已缓存相同前缀的实例</div></div>
+          <div class="right"><span class="badge-side hide" id="side-pc">Prefill 侧</span>
+            <div class="sw on" id="sw-pc" onclick="toggleSched('pc')"><i></i></div>
+            <span class="badge-on" id="badge-pc">生效中</span></div>
+        </div>
+        <div class="scard-bd">
+          <div class="sf"><label>负载容忍因子</label>
+            <input type="number" id="pcTolerance" value="0.3" step="0.05"></div>
+          <div class="sf"><label>等待请求阈值</label>
+            <input type="number" id="pcWait" value="2"></div>
+          <div class="sf"><label>命中率阈值</label>
+            <input type="number" id="pcHitRate" value="0.50" step="0.01"></div>
+        </div>
+        <div class="fallthrough">↓ 未命中则下沉到下一层</div>
+      </div>
+
+      <div class="scard" id="card-lb">
+        <div class="scard-hd">
+          <div class="scard-no">3</div>
+          <div><div class="scard-t">负载均衡策略</div>
+            <div class="scard-d">基于实时负载从可用实例中选择，链路最后一层，不可关闭</div></div>
+          <div class="right"><span class="badge-side hide" id="side-lb">Prefill 侧</span>
+            <span class="badge-req">必选</span></div>
+        </div>
+        <div class="scard-bd">
+          <div class="sf"><label>算法</label>
+            <select id="lbAlgo">
+              <option value="least-token" selected>最少 token（least-token）</option>
+              <option value="least-request">最小请求（least-request）</option>
+              <option value="random">随机（random）</option>
+            </select></div>
+        </div>
+        <div class="fallthrough" id="lbNote"></div>
+      </div>
+
+      <div class="scard hide" id="card-pdp">
+        <div class="scard-hd">
+          <div class="scard-no">1</div>
+          <div><div class="scard-t">Decode 负载均衡</div>
+            <div class="scard-d">Decode 侧不做会话亲和与前缀缓存，只按负载选实例；与 Prefill 策略互不影响，可单独配置</div></div>
+          <div class="right"><span class="badge-side d">Decode 侧</span>
+            <span class="badge-req">必选</span></div>
+        </div>
+        <div class="scard-bd">
+          <div class="sf"><label>算法</label>
+            <select id="dLB">
+              <option value="least-token" selected>最少 token（least-token）</option>
+              <option value="least-request">最小请求（least-request）</option>
+              <option value="random">随机（random）</option>
+            </select></div>
+        </div>
+        <div class="fallthrough" id="dNote"></div>
+      </div>
+    </div>
+    <div class="sched-ft"><span class="hint" id="schedHint"></span></div>
+  </div>
+</div>
+
+<!-- 部署模板弹窗：选择配置 + 部署方案预览 -->
+<div class="mask" id="maskTpl" onclick="if(event.target===this)closeTpl()">
+  <div class="modal tpl">
+    <div class="mh"><h3>部署模板</h3>
+      <div class="sp"><button onclick="closeTpl()">✕</button></div>
+    </div>
+    <div class="tpl-bd">
+      <div class="tsec">▾ 选择配置</div>
+      <div class="trow"><label>卡型号</label>
+        <div class="tctl" id="tplGpuBox"></div></div>
+      <div class="trow"><label><span class="req">*</span>推理引擎</label>
+        <div class="tctl"><div class="roline" id="tdEngine"></div>
+          <span class="q" title="由所选部署模板决定，不可修改">?</span></div></div>
+      <div class="trow"><label><span class="req">*</span>PD 分离</label>
+        <div class="tctl"><div class="roline" id="tdShape"></div></div></div>
+      <div class="trow"><label><span class="req">*</span>部署场景</label>
+        <div class="tctl"><div class="roline" id="tdScene"></div>
+          <span class="q" title="由所选部署模板决定，不可修改">?</span></div></div>
+      <div class="trow"><label><span class="req">*</span>推测解码</label>
+        <div class="tctl"><div class="opts" id="tdSpec">
+          <button type="button" data-v="off" onclick="setTdSpec('off')">关闭</button>
+          <button type="button" data-v="eagle" onclick="setTdSpec('eagle')">EAGLE</button>
+          <button type="button" data-v="draft" onclick="setTdSpec('draft')">草稿模型</button>
+        </div><span class="q" title="按引擎追加推测解码参数">?</span></div></div>
+      <div class="trow"><label><span class="req">*</span>KVCache</label>
+        <div class="tctl"><div class="opts" id="tdHicache">
+          <button type="button" data-v="off" onclick="setTdHicache('off')">关闭</button>
+          <button type="button" data-v="l1l2" onclick="setTdHicache('l1l2')">L1 + L2（Host）</button>
+          <button type="button" data-v="l1l2l3" onclick="setTdHicache('l1l2l3')">L1 + L2 + L3（Storage）</button>
+        </div><span class="q" title="SGLang 用 --hicache-*；vLLM 走 --kv-transfer-config 的 OffloadingConnector（CPU tier）或 LMCache（含 L3）">?</span></div></div>
+
+      <div class="tsec" style="margin-top:16px">▾ 部署方案预览</div>
+      <div class="pvcard">
+        <div class="pv-hd">启动命令预览<span class="copy" onclick="copyTd()">复制</span></div>
+        <pre id="tplCmd"></pre>
+      </div>
+      <div class="pvcard">
+        <div class="pv-hd">支持的规格 <span class="q" title="按卡型与卡数推导的单副本规格">?</span></div>
+        <div class="chips" id="tplSpec"></div>
+      </div>
+    </div>
+    <div class="sched-ft"><span class="hint" id="tplHint"></span>
+      <button type="button" onclick="resetTd()">恢复模板默认</button>
+      <button type="button" onclick="closeTpl()">取消</button>
+      <button class="primary" type="button" onclick="saveTd()">确定</button></div>
+  </div>
+</div>
+
+<!-- 健康检查配置弹窗：存活 / 就绪 / 启动 三个探针分别配置 -->
+<div class="mask" id="maskHc" onclick="if(event.target===this)closeHc()">
+  <div class="modal sched">
+    <div class="mh"><h3 id="hcTitle">健康检查</h3>
+      <div class="sp"><button onclick="closeHc()">取消</button>
+        <button class="primary" onclick="saveHc()">保存</button></div>
+    </div>
+    <div class="sched-bd" id="hcBody"></div>
+    <div class="sched-ft"><span class="hint" id="hcHint">分别配置存活、就绪、启动探针；仅启用的探针会写入容器配置。</span></div>
+  </div>
+</div>
+
+<script>
+/* ============ 平台 / 引擎 / 模型 ============ */
+/* 模型版本是模型仓库侧的运行时事实：同一模型的每个版本对应各自的适配架构（CUDA / CANN）、
+   运行时版本（CUDA / CANN 版本）与推理引擎（含引擎版本）。版本行的差异标签由此派生。 */
+const MODELS = {
+  qwen72:{name:'Qwen2.5-72B-Instruct',repo:'Qwen/Qwen2.5-72B-Instruct',mount:'/models/Qwen2.5-72B-Instruct',b:72,ctx:131072,heads:64,versions:[
+    {ver:'v2.1',arch:'cuda',runtime:'CUDA 12.4',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v2.0',arch:'cann',runtime:'CANN 8.0',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v1.9',arch:'cuda',runtime:'CUDA 12.1',engine:'sglang',engineVer:'0.5.2'}
+  ]},
+  qwen32:{name:'Qwen2.5-32B-Instruct',repo:'Qwen/Qwen2.5-32B-Instruct',mount:'/models/Qwen2.5-32B-Instruct',b:32,ctx:32768,heads:40,versions:[
+    {ver:'v1.6',arch:'cuda',runtime:'CUDA 12.4',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v1.5',arch:'cann',runtime:'CANN 8.0',engine:'vllm',engineVer:'0.7.1'}
+  ]},
+  qwen7:{name:'Qwen2.5-7B-Instruct',repo:'Qwen/Qwen2.5-7B-Instruct',mount:'/models/Qwen2.5-7B-Instruct',b:7,ctx:32768,heads:28,versions:[
+    {ver:'v1.2',arch:'cuda',runtime:'CUDA 12.4',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v1.1',arch:'cann',runtime:'CANN 7.0',engine:'vllm',engineVer:'0.8.2'}
+  ]},
+  llama70:{name:'Llama-3.1-70B-Instruct',repo:'meta-llama/Llama-3.1-70B-Instruct',mount:'/models/Llama-3.1-70B-Instruct',b:70,ctx:131072,heads:64,versions:[
+    {ver:'v1.0',arch:'cuda',runtime:'CUDA 12.4',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v0.9',arch:'cuda',runtime:'CUDA 12.1',engine:'sglang',engineVer:'0.4.6'}
+  ]}
+};
+/* 预置模型：星河模型仓库已上架；自定义模型：AI 资产纳管的用户注册模型 */
+const PRESET_IDS={qwen72:'demo-model-001',qwen32:'demo-model-002',qwen7:'demo-model-003',llama70:'demo-model-004'};
+const USER_MODELS={
+  'usr-qwen14b-awq':{name:'Qwen2.5-14B-Instruct-AWQ',repo:'user-registry/qwen14b-awq',mount:'/models/user/qwen14b-awq',b:14,ctx:32768,heads:40,versions:[
+    {ver:'v1.1',arch:'cuda',runtime:'CUDA 12.4',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v1.0',arch:'cann',runtime:'CANN 8.0',engine:'vllm',engineVer:'0.7.1'}
+  ]},
+  'usr-dsr1-qwen32b':{name:'DeepSeek-R1-Distill-Qwen-32B',repo:'user-registry/dsr1-qwen32b',mount:'/models/user/dsr1-qwen32b',b:32,ctx:65536,heads:64,versions:[
+    {ver:'v0.9',arch:'cuda',runtime:'CUDA 12.4',engine:'vllm',engineVer:'0.8.2'},
+    {ver:'v0.8',arch:'cuda',runtime:'CUDA 12.1',engine:'vllm',engineVer:'0.7.1'}
+  ]}
+};
+function allModels(){return Object.assign({},MODELS,USER_MODELS)}
+/* 版本工具：版本号 → 版本对象；模型支持架构由版本派生，不再在模型层级重复声明 */
+function modelVersOf(k){const m=allModels()[k];return (m&&m.versions)||[]}
+function modelVerObj(k,ver){const vs=modelVersOf(k);if(!vs.length)return null;return vs.find(x=>x.ver===ver)||vs[0]}
+function modelArchs(k){return [...new Set(modelVersOf(k).map(x=>x.arch))]}
+function archLabel(a){return a==='cann'?'CANN':'CUDA'}
+/* 当前生效架构：以所选模型版本为准，未选版本时回落平台架构，供镜像后缀等运行时联动使用 */
+function activeArch(){
+  const vo=modelVerObj(v('algName'),MODEL_VER[v('algName')]);
+  return (vo&&vo.arch)||plat().acc;
+}
+let MODEL_SOURCE='preset';
+function setModelSrc(){
+  const r=document.querySelector('input[name=msrc]:checked');
+  MODEL_SOURCE=r?r.value:'preset';
+  const src=MODEL_SOURCE==='preset'?MODELS:USER_MODELS;
+  /* 切换来源后若当前选择不在新来源中，回落到该来源第一个模型并重置版本 */
+  const nk=(!src[v('algName')])?(Object.keys(src)[0]||''):v('algName');
+  document.getElementById('algName').value=nk;
+  if(nk){
+    MODEL_VER[nk]=((src[nk].versions||[])[0]||{}).ver||'';
+    /* 模型换源后引擎跟随该模型默认版本的运行时，避免版本与引擎脱节 */
+    const vo=modelVerObj(nk,MODEL_VER[nk]),hid=document.getElementById('engine');
+    const engList=(plat().engines||Object.keys(ENGS));
+    if(vo&&hid&&vo.engine&&ENGS[vo.engine]&&engList.indexOf(vo.engine)>=0&&hid.value!==vo.engine){
+      hid.value=vo.engine;setSeg('engOpts',vo.engine);
+    }
+  }
+  const chip=document.getElementById('modelSrcChip');
+  if(chip){
+    chip.textContent=MODEL_SOURCE==='preset'?'星河模型仓库':'AI 资产';
+    chip.title=MODEL_SOURCE==='preset'?'预置模型 · 星河模型仓库已上架模型列表':'自定义模型 · AI 资产纳管的用户注册模型';
+  }
+  syncModelPickUI();
+  render();
+}
+let MODEL_VER={};
+/* 行内选择框回显：模型名 + 版本号 */
+function syncModelPickUI(){
+  const k=v('algName'),m=allModels()[k],lbl=document.getElementById('modelLabel');
+  if(!lbl)return;
+  const vo=m?modelVerObj(k,MODEL_VER[k]):null;
+  if(k&&m){lbl.className='';lbl.textContent=m.name+(vo?' '+vo.ver:'')}
+  else{lbl.className='ph';lbl.textContent='请选择模型'}
+}
+/* ============ 模型选择弹窗：搜索（模型名称 / 版本） + 模型列表展开多版本 + 草稿确定 ============ */
+let MODEL_PICK=null,MODEL_VIEW=null;
+function openModelPicker(){
+  const alg=document.getElementById('algName');
+  if(alg&&alg.disabled){toast('服务身份字段已冻结，不可修改');return}
+  const k=v('algName')||'';
+  const vo=modelVerObj(k,MODEL_VER[k]);
+  MODEL_PICK={k:k,ver:vo?vo.ver:''};
+  /* 打开即展开当前模型的版本列表，避免用户看不到已选版本与其它运行时选项 */
+  MODEL_VIEW=k||null;
+  document.getElementById('modelSearch').value='';
+  document.getElementById('modelPickTitle').textContent=MODEL_SOURCE==='preset'?'选择预置模型':'选择自定义模型';
+  renderModelList();
+  document.getElementById('maskModel').classList.add('open');
+}
+/* 搜索口径覆盖版本号 / 架构 / 运行时 / 引擎，便于按运行时差异筛版本 */
+function modelSearchText(m){
+  return [m.name,(m.versions||[]).map(x=>[x.ver,x.arch,x.runtime,x.engine,x.engineVer].join(' ')).join(' ')].join(' ').toLowerCase();
+}
+function renderModelList(){
+  if(MODEL_PICK===null)return;
+  const q=(v('modelSearch')||'').trim().toLowerCase();
+  const src=MODEL_SOURCE==='preset'?MODELS:USER_MODELS;
+  if(q)MODEL_VIEW=null;
+  const data=Object.keys(src).filter(k=>!q||modelSearchText(src[k]).indexOf(q)>=0);
+  document.getElementById('modelList').innerHTML=data.length?data.map(k=>{
+    const vs=src[k].versions||[];
+    let html='<div class="img-item'+(MODEL_PICK.k===k?' on':'')+'" onclick="pickModel(\''+encodeURIComponent(k)+'\')">'+
+    '<div class="img-item-hd"><b>'+escTag(src[k].name)+'</b><span class="img-tags">'+
+    '<span class="img-tag ver-count">'+vs.length+' 个版本</span>'+
+    modelArchs(k).map(a=>'<span class="img-tag arch-'+(a==='cann'?'cann':'cuda')+'">'+archLabel(a)+'</span>').join('')+
+    '<span class="img-tag">'+src[k].b+'B</span></span></div>'+
+    '<div class="img-item-id">模型 ID：'+escTag(PRESET_IDS[k]||k)+'</div>'+
+    '<div class="img-item-uri">'+escTag(src[k].repo)+'</div></div>';
+    if(MODEL_VIEW===k){
+      html+='<div class="ver-sub">'+vs.map((x,vi)=>
+        '<div class="ver-line'+(MODEL_PICK.k===k&&MODEL_PICK.ver===x.ver?' on':'')+'" onclick="pickModelVer(\''+encodeURIComponent(k)+'\',\''+encodeURIComponent(x.ver)+'\')">'+
+        '<span class="ver-no">'+escTag(x.ver)+'</span>'+
+        (vi===0?'<span class="img-tag">最新</span>':'')+
+        '<span class="ver-arch '+(x.arch==='cann'?'cann':'cuda')+'">'+escTag(x.runtime||archLabel(x.arch))+'</span>'+
+        '<span class="ver-eng">'+escTag(((ENGS[x.engine]||{}).label||x.engine||'')+(x.engineVer?' '+x.engineVer:''))+'</span>'+
+        (MODEL_PICK.k===k&&MODEL_PICK.ver===x.ver?'<span class="ver-mark">已选</span>':'')+
+        '</div>').join('')+'</div>';
+    }
+    return html;
+  }).join('')
+    :'<div class="img-empty">未找到匹配的模型</div>';
+}
+/* 点模型卡片：展开该模型的版本列表，并把草稿指向其当前版本（无历史选择时取最新），
+   避免“只展开不选版本”时点确定没有变化 */
+function pickModel(k){
+  k=decodeURIComponent(k);
+  if(MODEL_VIEW===k){MODEL_VIEW=null}
+  else{
+    MODEL_VIEW=k;
+    const vo=modelVerObj(k,MODEL_VER[k]);
+    MODEL_PICK={k:k,ver:vo?vo.ver:''};
+  }
+  renderModelList();
+}
+function pickModelVer(k,ver){k=decodeURIComponent(k);ver=decodeURIComponent(ver);MODEL_PICK={k:k,ver:ver};renderModelList()}
+/* 选定版本后同步运行时：推理引擎与预置镜像候选随版本切换，并说明本次运行时变化 */
+function applyVersionRuntime(k,ver){
+  const vo=modelVerObj(k,ver);
+  if(!vo)return;
+  const hid=document.getElementById('engine');
+  const engList=(plat().engines||Object.keys(ENGS));
+  if(hid&&vo.engine&&ENGS[vo.engine]&&engList.indexOf(vo.engine)>=0&&hid.value!==vo.engine){
+    hid.value=vo.engine;
+    setSeg('engOpts',vo.engine);
+  }
+  /* 架构可能随版本变化，预置镜像候选按版本架构重算后缀 */
+  refreshImages();
+  const E=ENGS[vo.engine]||ENGS.vllm;
+  toast('已按版本 '+vo.ver+' 切换运行时：'+vo.runtime+' · '+E.label+' '+(vo.engineVer||''));
+}
+function saveModelPicker(){
+  if(!MODEL_PICK)return;
+  const k=MODEL_PICK.k,ver=MODEL_PICK.ver,prev=MODEL_VER[k]||'';
+  document.getElementById('algName').value=k;
+  MODEL_VER[k]=ver;
+  MODEL_PICK=null;MODEL_VIEW=null;
+  document.getElementById('maskModel').classList.remove('open');
+  syncModelPickUI();
+  if(ver!==prev)applyVersionRuntime(k,ver);else refreshImages();
+  render();
+}
+function cancelModelPicker(){document.getElementById('maskModel').classList.remove('open');MODEL_PICK=null;MODEL_VIEW=null}
+function resetModelSearch(){document.getElementById('modelSearch').value='';renderModelList()}
+/* ============ 服务标签：行内展示状态，点击弹出编辑，确认后写入 metadata.labels ============ */
+let SVC_TAGS=[],TAG_DRAFT=null;
+const PEN_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+function escTag(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+/* 表单行内：已绑定显示胶囊标签，未绑定显示灰色占位，尾部铅笔提示可编辑 */
+function renderTagShow(){
+  const box=document.getElementById('tagShow');
+  if(!box)return;
+  box.innerHTML=(SVC_TAGS.length
+    ?SVC_TAGS.map(t=>'<span class="tagchip"><b>'+escTag(t.k)+'</b>'+(t.v?'='+escTag(t.v):'')+'</span>').join('')
+    :'<span class="tag-empty">未绑定标签</span>')+PEN_SVG;
+}
+/* 弹窗内：编辑草稿独立于已确认标签，点确定才生效 */
+function renderTagChips(){
+  const box=document.getElementById('tagChips');
+  if(!box)return;
+  box.innerHTML=(TAG_DRAFT||[]).map((t,i)=>
+    '<span class="tagchip"><b>'+escTag(t.k)+'</b>'+(t.v?'='+escTag(t.v):'')+'<i onclick="delSvcTag('+i+')" title="删除">×</i></span>').join('');
+}
+function addSvcTag(){
+  const k=v('tagKey').trim(),vv=v('tagValue').trim();
+  if(!k){alert('请先填写标签键');return}
+  if(TAG_DRAFT.some(t=>t.k===k)){alert('标签键已存在：'+k);return}
+  TAG_DRAFT.push({k:k,v:vv});
+  document.getElementById('tagKey').value='';
+  document.getElementById('tagValue').value='';
+  renderTagChips();
+}
+function delSvcTag(i){TAG_DRAFT.splice(i,1);renderTagChips()}
+function openTagEditor(){
+  TAG_DRAFT=SVC_TAGS.map(t=>({k:t.k,v:t.v}));
+  document.getElementById('tagKey').value='';
+  document.getElementById('tagValue').value='';
+  renderTagChips();
+  document.getElementById('maskTag').classList.add('open');
+}
+function closeTagEditor(){document.getElementById('maskTag').classList.remove('open');TAG_DRAFT=null}
+function saveTagEditor(){SVC_TAGS=TAG_DRAFT.slice();closeTagEditor();renderTagShow();render()}
+const PLATFORMS = {
+  '5090':{label:'5090',acc:'cuda',labelKey:'nvidia-cuda',resKey:'nvidia.com/gpu',prodKey:'nvidia.com/gpu.product',
+    gpus:{'5090-32G':'NVIDIA-GeForce-RTX-5090'},suffix:'',
+    centers:[{name:'上海推理中心',clusters:['sh-cluster-01','sh-cluster-02'],pools:['上海 5090 独占资源池','上海共享推理资源池']},{name:'北京推理中心',clusters:['bj-cluster-01','bj-cluster-02'],pools:['北京 5090 独占资源池','北京共享推理资源池']}],engines:['vllm','sglang'],
+    pools:['5090 独占资源池','共享推理资源池']},
+  'B300':{label:'B300',acc:'cuda',labelKey:'nvidia-cuda',resKey:'nvidia.com/gpu',prodKey:'nvidia.com/gpu.product',
+    gpus:{'B300-288G':'NVIDIA-B300-288GB'},suffix:'',
+    centers:[{name:'上海推理中心',clusters:['sh-b300-cluster-01','sh-b300-cluster-02','sh-b300-cluster-03'],pools:['上海 B300 独占资源池','上海共享推理资源池']},{name:'北京推理中心',clusters:['bj-b300-cluster-01','bj-b300-cluster-02'],pools:['北京 B300 独占资源池']}],engines:['vllm','sglang'],
+    pools:['B300 独占资源池','共享推理资源池']},
+  '910B4':{label:'910B4',acc:'cann',labelKey:'ascend-cann',resKey:'huawei.com/Ascend910',prodKey:'huawei.com/Ascend910.product',
+    gpus:{'910B4-64G':'Ascend910B4-64GB'},suffix:'-ascend',
+    centers:[{name:'南宁推理中心',clusters:['nn-atlas-cluster-01','nn-atlas-cluster-02','nn-atlas-cluster-03'],pools:['昇腾 / 南宁节点独占资源池','昇腾 / 南宁共享推理资源池']},{name:'上海推理中心',clusters:['sh-atlas-cluster-01','sh-atlas-cluster-02'],pools:['昇腾 / 上海节点独占资源池']}],engines:['vllm','sglang'],
+    pools:['昇腾 / 南宁节点独占资源池','昇腾 / 共享推理资源池']},
+  '950DT':{label:'950DT',acc:'cann',labelKey:'ascend-cann',resKey:'huawei.com/Ascend950',prodKey:'huawei.com/Ascend950.product',
+    gpus:{'950DT-144G':'Ascend950DT-144GB'},suffix:'-ascend',
+    centers:[{name:'上海推理中心',clusters:['sh-950-cluster-01','sh-950-cluster-02'],pools:['昇腾 / 上海 950DT 独占资源池']},{name:'北京推理中心',clusters:['bj-950-cluster-01','bj-950-cluster-02'],pools:['昇腾 / 北京 950DT 独占资源池','昇腾 / 北京共享推理资源池']}],engines:['vllm','sglang'],
+    pools:['昇腾 / 950DT 独占资源池','昇腾 / 共享推理资源池']}
+};
+const ENGS = {
+  vllm:{label:'vLLM',vers:['0.8.2','0.7.1'],image:v=>'vllm/vllm-openai:v'+v,bin:'vllm serve'},
+  sglang:{label:'SGLang',vers:['0.5.2','0.4.6'],image:v=>'lmsysorg/sglang:v'+v,bin:'python3 -m sglang.launch_server'}
+};
+/* ============ 部署模板（元数据 model_deploy_template） ============ */
+const TEMPLATES = {
+  'qwen3-72b.vllm.b300': {
+    template_id: 'qwen3-72b.vllm.b300',
+    template_name: 'TA场景 72B PD 分离部署模板 · B300',
+    version: 4,
+    model: 'qwen3-72b-instruct',
+    engine: 'vllm',
+    platform_scope: ['B300'],
+    weight_source: 'pvc',
+    mount_path: '/models/Qwen3-72B',
+    dtype: 'bf16',
+    scene: 'balanced',
+    spec_decode: 'off',
+    hicache: 'off',
+    default_shape: 'static',
+    args: {
+      single: { '--max-model-len': 32768 },
+      pd_prefill: { '--max-num-seqs': 64, '--gpu-memory-utilization': 0.85 },
+      pd_decode: { '--max-num-seqs': 256, '--gpu-memory-utilization': 0.90 }
+    },
+    resource: {
+      single: { platform_id: 'B300-288G', gpu_count: 4, tp_options: [4], cpu_per_gpu: 6, memory_gi_per_gpu: 24 },
+      pd_prefill: { platform_id: 'B300-288G', gpu_count: 4, tp_options: [4], cpu_per_gpu: 7, memory_gi_per_gpu: 28 },
+      pd_decode: { platform_id: 'B300-288G', gpu_count: 8, tp_options: [4, 8], cpu_per_gpu: 5, memory_gi_per_gpu: 22 }
+    },
+    env: {
+      single: { HF_HUB_OFFLINE: '1', VLLM_ATTENTION_BACKEND: 'FLASHINFER', VLLM_WORKER_MULTIPROC_METHOD: 'spawn' },
+      pd_prefill: { HF_HUB_OFFLINE: '1', VLLM_ATTENTION_BACKEND: 'FLASHINFER', VLLM_WORKER_MULTIPROC_METHOD: 'spawn',
+                    NCCL_IB_HCA: 'mlx5_0', VLLM_NIXL_SIDE_CHANNEL_PORT: '8100' },
+      pd_decode: { HF_HUB_OFFLINE: '1', VLLM_ATTENTION_BACKEND: 'FLASHINFER', VLLM_WORKER_MULTIPROC_METHOD: 'spawn',
+                   NCCL_IB_HCA: 'mlx5_2', VLLM_NIXL_SIDE_CHANNEL_PORT: '8200' }
+    },
+    rps: 10,
+    default_groups: 1,
+    default_replicas: { prefill: 1, decode: 2 },
+    default_kv_backend: 'nixl',
+    default_routing: 'prefix-cache'
+  },
+  'qwen2.5-32b.vllm.b300': {
+    template_id: 'qwen2.5-32b.vllm.b300',
+    template_name: '32B 非 PD 标准部署模板 · B300',
+    version: 2,
+    model: 'qwen2.5-32b-instruct',
+    engine: 'vllm',
+    platform_scope: ['B300'],
+    weight_source: 'pvc',
+    mount_path: '/models/Qwen2.5-32B-Instruct',
+    dtype: 'bf16',
+    scene: 'balanced',
+    spec_decode: 'off',
+    hicache: 'off',
+    default_shape: 'off',
+    args: { single: { '--max-model-len': 32768, '--gpu-memory-utilization': 0.90, '--max-num-seqs': 256 } },
+    resource: { single: { platform_id: 'B300-288G', gpu_count: 4, tp_options: [4], cpu_per_gpu: 6, memory_gi_per_gpu: 20 } },
+    env: { single: { HF_HUB_OFFLINE: '1' } },
+    rps: 24,
+    default_groups: 1,
+    default_replicas: { inference: 2 },
+    default_kv_backend: 'nixl',
+    default_routing: 'least-kv-cache'
+  },
+  'qwen2.5-7b.vllm.5090': {
+    template_id: 'qwen2.5-7b.vllm.5090',
+    template_name: '7B 轻量单机部署模板 · 5090',
+    version: 1,
+    model: 'qwen2.5-7b-instruct',
+    engine: 'vllm',
+    platform_scope: ['5090'],
+    weight_source: 'pvc',
+    mount_path: '/models/Qwen2.5-7B-Instruct',
+    dtype: 'bf16',
+    scene: 'low',
+    spec_decode: 'off',
+    hicache: 'off',
+    default_shape: 'off',
+    args: { single: { '--max-model-len': 32768, '--gpu-memory-utilization': 0.88, '--max-num-seqs': 128 } },
+    resource: { single: { platform_id: '5090-32G', gpu_count: 1, tp_options: [1], cpu_per_gpu: 8, memory_gi_per_gpu: 32 } },
+    env: { single: { HF_HUB_OFFLINE: '1', VLLM_ATTENTION_BACKEND: 'FLASHINFER' } },
+    rps: 12,
+    default_groups: 1,
+    default_replicas: { inference: 1 },
+    default_kv_backend: 'nixl',
+    default_routing: 'prefix-cache'
+  },
+  'qwen2.5-7b.vllm.910b4': {
+    template_id: 'qwen2.5-7b.vllm.910b4',
+    template_name: '7B 昇腾单机部署模板 · 910B4',
+    version: 1,
+    model: 'qwen2.5-7b-instruct',
+    engine: 'vllm',
+    platform_scope: ['910B4'],
+    weight_source: 'pvc',
+    mount_path: '/models/Qwen2.5-7B-Instruct',
+    dtype: 'bf16',
+    scene: 'balanced',
+    spec_decode: 'off',
+    hicache: 'off',
+    default_shape: 'off',
+    args: { single: { '--max-model-len': 32768, '--gpu-memory-utilization': 0.90, '--max-num-seqs': 128 } },
+    resource: { single: { platform_id: '910B4-64G', gpu_count: 1, tp_options: [1], cpu_per_gpu: 8, memory_gi_per_gpu: 40 } },
+    env: { single: { HF_HUB_OFFLINE: '1', VLLM_WORKER_MULTIPROC_METHOD: 'spawn' } },
+    rps: 10,
+    default_groups: 1,
+    default_replicas: { inference: 1 },
+    default_kv_backend: 'nixl',
+    default_routing: 'least-kv-cache'
+  }
+};
+/* 模板参数用 vLLM 的写法书写，换引擎时按别名取到对应 flag 的值 */
+const FLAG_ALIAS = {
+  '--max-model-len': ['--max-model-len', '--context-length', '--max_seq_len'],
+  '--gpu-memory-utilization': ['--gpu-memory-utilization', '--mem-fraction-static', '--kv_cache_free_gpu_memory_fraction'],
+  '--max-num-seqs': ['--max-num-seqs', '--max-running-requests', '--max_batch_size'],
+  '--max-num-batched-tokens': ['--max-num-batched-tokens', '--max-prefill-tokens', '--max_num_tokens'],
+  '--dtype': ['--dtype']
+};
+let TPL = null, TPL_SHAPE = '', TPL_WARN = [];
+/* 取模板中该角色、该参数的覆盖值；未声明则用页面默认 */
+function targ(role, flag, dft) {
+  if (!TPL || !TPL.args) return dft;
+  const key = role === 'inference' ? 'single' : (role === 'prefill' ? 'pd_prefill' : 'pd_decode');
+  const m = TPL.args[key] || {};
+  const names = FLAG_ALIAS[flag] || [flag];
+  for (let i = 0; i < names.length; i++) if (m[names[i]] !== undefined && m[names[i]] !== '') return m[names[i]];
+  return dft;
+}
+
+const ROLES = {
+  inference:{pool:'poolS',gpu:'gpu',tp:'tp',rep:'rep',cpu:'cpu',mem:'mem',sys:'sysDisk',img:'image',imgAddr:'imageAddr',imgUser:'imgUser',imgPass:'imgPass',mount:'mount',model:'modelPath',port:'port',cmd:'cmd',state:'cmdB',
+    hc:'hc',hcPath:'hcPath',hcDelay:'hcDelay',hcPeriod:'hcPeriod',hcTimeout:'hcTimeout',hcFail:'hcFail'},
+  prefill:{pool:'poolP',gpu:'gpuP',tp:'tpP',rep:'repP',cpu:'cpuP',mem:'memP',sys:'sysDiskP',img:'imageP',imgAddr:'imageAddrP',imgUser:'imgUserP',imgPass:'imgPassP',mount:'mountP',model:'modelPathP',port:'portP',cmd:'cmdP',state:'cmdPB',
+    hc:'hcP',hcPath:'hcPathP',hcDelay:'hcDelayP',hcPeriod:'hcPeriodP',hcTimeout:'hcTimeoutP',hcFail:'hcFailP'},
+  decode:{pool:'poolD',gpu:'gpuD',tp:'tpD',rep:'repD',cpu:'cpuD',mem:'memD',sys:'sysDiskD',img:'imageD',imgAddr:'imageAddrD',imgUser:'imgUserD',imgPass:'imgPassD',mount:'mountD',model:'modelPathD',port:'portD',cmd:'cmdD',state:'cmdDB',
+    hc:'hcD',hcPath:'hcPathD',hcDelay:'hcDelayD',hcPeriod:'hcPeriodD',hcTimeout:'hcTimeoutD',hcFail:'hcFailD'}
+};
+
+let edited={inference:false,prefill:false,decode:false}, step=1, lastPlat='', tabRole='prefill';
+/* 模型路径默认随挂载根目录和模板联动；直接编辑模型路径后保留用户值，重新应用模板时恢复联动 */
+let MODEL_PATH_EDIT={inference:false,prefill:false,decode:false};
+/* 环境变量由页面维护：ENVS 存各角色当前 key/value，ENV_EDIT 标记用户是否手动改过（改过就不再被模板/默认值覆盖） */
+let ENVS={inference:[],prefill:[],decode:[]};
+let ENV_EDIT={inference:false,prefill:false,decode:false};
+/* 健康检查：每个角色一套开关 + 存活/就绪/启动三类探针 */
+let HC={}, HC_EDIT={inference:false,prefill:false,decode:false}, HC_VIEW='inference', HCD=null;
+const HC_KINDS=[['liveness','存活探针','进程是否存活，失败即重启容器'],
+                ['readiness','就绪探针','是否可接收流量，未就绪从 Service 摘除'],
+                ['startup','启动探针','启动慢的场景探活，成功前不执行存活/就绪检查']];
+function defProbe(kind){
+  if(kind==='startup')return {on:false,path:'/health',port:'',delay:0,period:10,timeout:5,success:1,fail:30};
+  return {on:true,path:'/health',port:'',delay:300,period:10,timeout:5,success:1,fail:3};
+}
+/* 健康检查默认开启 */
+function defHC(){return {on:true,liveness:defProbe('liveness'),readiness:defProbe('readiness'),startup:defProbe('startup')};}
+function seedHC(role){if(!HC[role])HC[role]=defHC();}
+function v(id){const e=document.getElementById(id);return e?e.value:''}
+function radio(name){const e=document.querySelector('input[name='+name+']:checked');return e?e.value:''}
+let PD_ON=false;
+function togglePd(){PD_ON=!PD_ON;render()}
+/* 滚动更新开关与更多配置展开/收起 */
+/* 滚动更新：打开即生效并弹窗编辑；行内提供修改配置与预览，取消则回滚打开动作 */
+let ROLL_ON=false,ROLL_DRAFT=null,ROLL_WAS_ON=null;
+function toggleRoll(){
+  if(ROLL_ON){ROLL_ON=false;render()}
+  else openRollDlg();
+}
+function openRollDlg(){
+  ROLL_WAS_ON=ROLL_ON;
+  ROLL_DRAFT={s:num('updSurge',1),su:v('updSurgeU')||'n',u:num('updUnavail',0),uu:v('updUnavailU')||'n'};
+  ROLL_ON=true;
+  render();
+  document.getElementById('maskRoll').classList.add('open');
+}
+function cancelRollDlg(){
+  if(ROLL_DRAFT){
+    document.getElementById('updSurge').value=ROLL_DRAFT.s;
+    document.getElementById('updSurgeU').value=ROLL_DRAFT.su;
+    document.getElementById('updUnavail').value=ROLL_DRAFT.u;
+    document.getElementById('updUnavailU').value=ROLL_DRAFT.uu;
+  }
+  if(ROLL_WAS_ON===false)ROLL_ON=false;
+  document.getElementById('maskRoll').classList.remove('open');
+  ROLL_DRAFT=null;ROLL_WAS_ON=null;render();
+}
+function saveRollDlg(){
+  document.getElementById('maskRoll').classList.remove('open');
+  ROLL_DRAFT=null;ROLL_WAS_ON=null;render();
+}
+function toggleMoreCfg(){
+  const body=document.getElementById('moreCfgBody');
+  if(!body)return;
+  const collapsed=body.classList.toggle('hide');
+  document.querySelector('.more-toggle').textContent=collapsed?'展开更多配置 ▾':'收起更多配置 ▴';
+}
+function shape(){return PD_ON?'static':'off'}
+function isPD(){return shape()!=='off'}
+function isDyn(){return false}
+function activeRoles(){return isPD()?['prefill','decode']:['inference']}
+function mountMode(){return true}
+function show(id,on){const e=document.getElementById(id);if(e)e.classList.toggle('hide',!on)}
+function num(id,d){const n=parseInt(v(id),10);return isNaN(n)?d:n}
+function plat(){return PLATFORMS[platKey()]||PLATFORMS['B300']}
+/* 第一步「适配平台」是唯一入参：平台定引擎/节点/资源键，平台内的卡型号随平台固定 */
+function platKey(){return PLATFORMS[v('platform')]?v('platform'):Object.keys(PLATFORMS)[0]}
+function platList(){return Object.keys(PLATFORMS).map(k=>({v:k,label:PLATFORMS[k].label}))}
+/* 卡型号 → 所属平台（模板 resource.platform_id 写的是卡型号，仍可反查平台） */
+function cardOwner(card){
+  const want=String(card||'').toUpperCase();
+  if(!want)return '';
+  for(const pk of Object.keys(PLATFORMS)){
+    const g=PLATFORMS[pk].gpus||{};
+    if(Object.keys(g).some(k=>k.toUpperCase()===want))return pk;
+  }
+  return '';
+}
+/* 当前实际使用的加速卡型号：PD 时把两侧都带上（异构才可能不同） */
+function accelSpecOf(){
+  const list=activeRoles().map(r=>rc(r,'gpu')).filter(Boolean);
+  return [...new Set(list)].join(' | ');
+}
+function modelOf(){return allModels()[v('algName')]||MODELS.qwen72}
+function rc(role,key){return v(ROLES[role][key])}
+/* 挂载路径是容器内模型存储根目录；启动命令实际读取的完整权重目录由挂载路径自动推导 */
+function mountPath(role){
+  const raw=(rc(role||'inference','mount')||'/models').trim(),clean=raw.replace(/\/+$/,'');
+  return clean||'/';
+}
+function modelDirName(){
+  const configured=(useTpl&&TPL&&TPL.mount_path)?TPL.mount_path:modelOf().mount;
+  return String(configured).replace(/\/+$/,'').split('/').pop()||modelOf().name;
+}
+function defaultModelPath(role){
+  const root=mountPath(role||'inference');return (root==='/'?'':root)+'/'+modelDirName();
+}
+function modelWithinMount(model,root){
+  const p=String(model||'').trim().replace(/\/+$/,'')||'/';
+  const r=String(root||'').trim().replace(/\/+$/,'')||'/';
+  return r==='/'?p.charAt(0)==='/':(p===r||p.indexOf(r+'/')===0);
+}
+/* 模型路径不再单独暴露：由挂载路径 + 模型目录自动推导 */
+/* 模型路径不再单独暴露：由挂载路径 + 模型目录自动推导 */
+function modelArg(role){
+  const m=modelOf();if(!mountMode())return m.repo;
+  return defaultModelPath(role||'inference');
+}
+/* ============ 运行镜像：预置镜像 / 自定义镜像 ============ */
+const IMG_MODE={inference:'preset',prefill:'preset',decode:'preset'};
+const IMG_SEL={inference:{preset:'',custom:''},prefill:{preset:'',custom:''},decode:{preset:'',custom:''}};
+let IMG_PRESET=[],IMG_PICK=null;
+const IMG_USER_LIST=[
+  {name:'qwen-serving',id:'image-user-001',uri:'user-registry.example.com/llm/qwen-serving:1.2.0',tags:['GPU','自定义']},
+  {name:'dsr1-distill',id:'image-user-002',uri:'user-registry.example.com/llm/dsr1-distill:0.9.1',tags:['自定义']},
+  {name:'vllm-patch-pd',id:'image-user-003',uri:'user-registry.example.com/vllm/vllm-patch:0.8.2-pd',tags:['GPU','企业版']}
+];
+function imageOf(role){
+  return ((IMG_SEL[role]||{})[IMG_MODE[role]])||'';
+}
+function setImgMode(role,m){
+  IMG_MODE[role]=m;
+  syncImgModeUI(role);
+  render();
+}
+/* 分段选择器状态 + 选择框/地址区显隐 + 选择框文案 */
+function syncImgModeUI(role){
+  const bar=document.querySelector('[data-img-role="'+role+'"]');
+  if(!bar)return;
+  bar.querySelectorAll('.seg').forEach(s=>s.classList.toggle('on',s.dataset.imgMode===IMG_MODE[role]));
+  const chip=document.getElementById('imgSrcChip-'+role);
+  if(chip){
+    const preset=IMG_MODE[role]==='preset';
+    chip.textContent=preset?'星河镜像仓库':'AI 资产';
+    chip.title=preset?'预置镜像 · 星河纳管的镜像仓库已上架镜像列表':'自定义镜像 · AI 资产纳管的用户注册镜像';
+  }
+  /* 回显当前镜像：版本切换会换掉预置镜像候选，回显保证运行时变化在页面上可见 */
+  const lab=document.getElementById('imgLabel-'+role);
+  if(lab){
+    const uri=imageOf(role);
+    const found=(IMG_MODE[role]==='preset'?IMG_PRESET:IMG_USER_LIST).find(x=>x.uri===uri);
+    if(uri){lab.className='';lab.textContent=found?found.name:uri}
+    else{lab.className='ph';lab.textContent='请选择'+(IMG_MODE[role]==='preset'?'预置':'自定义')+'镜像'}
+  }
+}
+/* 镜像选择弹窗：支持按 名称 / ID / URI 搜索 */
+function openImgPicker(role){
+  IMG_PICK={role:role,mode:IMG_MODE[role],sel:((IMG_SEL[role]||{})[IMG_MODE[role]])||''};
+  document.getElementById('imgSearch').value='';
+  document.getElementById('imgPickTitle').textContent=IMG_MODE[role]==='preset'?'选择预置镜像':'选择自定义镜像';
+  renderImgList();
+  document.getElementById('maskImg').classList.add('open');
+}
+function renderImgList(){
+  if(!IMG_PICK)return;
+  const q=(v('imgSearch')||'').trim().toLowerCase();
+  const data=(IMG_PICK.mode==='preset'?IMG_PRESET:IMG_USER_LIST)
+    .filter(x=>!q||[x.name,x.id,x.uri].join(' ').toLowerCase().indexOf(q)>=0);
+  document.getElementById('imgList').innerHTML=data.length?data.map(x=>
+    '<div class="img-item'+(IMG_PICK.sel===x.uri?' on':'')+'" onclick="pickImg(\''+encodeURIComponent(x.uri)+'\')">'+
+    '<div class="img-item-hd"><b>'+escTag(x.name)+'</b><span class="img-tags">'+
+    x.tags.map(t=>'<span class="img-tag">'+escTag(t)+'</span>').join('')+'</span></div>'+
+    '<div class="img-item-id">'+escTag(x.id)+'</div>'+
+    '<div class="img-item-uri">'+escTag(x.uri)+'</div></div>').join('')
+    :'<div class="img-empty">未找到匹配的镜像</div>';
+}
+function pickImg(uri){if(!IMG_PICK)return;IMG_PICK.sel=decodeURIComponent(uri);renderImgList()}
+function saveImgPicker(){
+  if(!IMG_PICK)return;
+  const r=IMG_PICK.role,mode=IMG_PICK.mode,uri=IMG_PICK.sel;
+  IMG_SEL[r][mode]=uri;
+  const list=mode==='preset'?IMG_PRESET:IMG_USER_LIST;
+  const found=list.find(x=>x.uri===uri);
+  const lab=document.getElementById('imgLabel-'+r);
+  if(lab){
+    if(uri){lab.className='';lab.textContent=found?found.name:uri}
+    else{lab.className='ph';lab.textContent='请选择'+(mode==='preset'?'预置':'自定义')+'镜像'}
+  }
+  cancelImgPicker();
+  syncImgModeUI(r);
+  render();
+}
+function cancelImgPicker(){document.getElementById('maskImg').classList.remove('open');IMG_PICK=null}
+function resetImgSearch(){document.getElementById('imgSearch').value='';renderImgList()}
+function roleReplicas(role){
+  if(!isDyn())return num(ROLES[role].rep,1);
+  const id=role==='prefill'?'minP':'minD';
+  return Math.max(1,num(id,1));
+}
+function roleRange(role){
+  return role==='prefill'?[num('minP',1),num('maxP',4)]:[num('minD',2),num('maxD',8)];
+}
+function rolePort(role){const p=parseInt(rc(role,'port'),10);return (p>0&&p<65536)?p:8000}
+function chk(id){const e=document.getElementById(id);return !!(e&&e.checked)}
+/* 健康检查：存活 / 就绪 / 启动 三类探针，各自独立配置；端口默认跟随容器端口，成功阈值按 K8s 语义固定/可调 */
+function makeProbe(p,port){
+  if(!p||!p.on)return null;
+  const path=(String(p.path||'/health').trim())||'/health';
+  const ppv=parseInt(p.port,10);
+  const pp=(ppv>0&&ppv<65536)?ppv:port;
+  return {
+    httpGet:{path:path,port:pp},
+    initialDelaySeconds:Math.max(0,parseInt(p.delay,10)||0),
+    periodSeconds:Math.max(1,parseInt(p.period,10)||10),
+    timeoutSeconds:Math.max(1,parseInt(p.timeout,10)||5),
+    successThreshold:Math.max(1,parseInt(p.success,10)||1),
+    failureThreshold:Math.max(1,parseInt(p.fail,10)||3)
+  };
+}
+function probeSpec(role,port){
+  const hc=HC[role];
+  if(!hc||hc.on===false)return {};
+  const out={};
+  const live=makeProbe(hc.liveness,port);if(live)out.livenessProbe=live;
+  const ready=makeProbe(hc.readiness,port);if(ready)out.readinessProbe=ready;
+  const start=makeProbe(hc.startup,port);if(start)out.startupProbe=start;
+  return out;
+}
+/* 健康检查状态同步与摘要 */
+function syncHC(){activeRoles().forEach(seedHC);}
+function roleLabel(role){return role==='inference'?'服务容器':(role==='prefill'?'Prefill':'Decode');}
+function hcSummaryText(hc){
+  if(!hc||hc.on===false)return '已关闭';
+  const on=HC_KINDS.filter(k=>hc[k[0]]&&hc[k[0]].on).map(k=>k[1].replace('探针',''));
+  return on.length?('已启用：'+on.join(' / ')):'未启用任何探针';
+}
+function renderHcRows(){
+  activeRoles().forEach(role=>{
+    const hc=HC[role]||defHC(),on=hc.on!==false;
+    const sw=document.getElementById('hcSw-'+role);if(sw)sw.classList.toggle('on',on);
+    const el=document.getElementById('hcSum-'+role);if(el)el.textContent=hcSummaryText(hc);
+    const cfg=document.getElementById('hcCfg-'+role);if(cfg)cfg.disabled=!on;
+  });
+}
+function toggleHC(role){
+  seedHC(role);HC[role].on=HC[role].on===false;HC_EDIT[role]=true;render();
+}
+/* 配置弹窗：存活 / 就绪 / 启动 三张卡 */
+function hcField(label,id,type,val,attrs){
+  return '<div class="sf"><label>'+label+'</label><input type="'+type+'" id="'+id+'" value="'+escAttr(val)+'"'+(type==='number'?' min="0"':'')+(attrs||'')+'></div>';
+}
+function hcCard(kind,label,desc){
+  const p=HCD[kind]||defProbe(kind);
+  /* 成功阈值：Kubernetes 规定存活 / 启动探针只能为 1，仅就绪探针可调 */
+  const succ=kind==='readiness'
+    ? hcField('成功阈值','hc-'+kind+'-success','number',p.success||1,' min="1"')
+    : '<div class="sf"><label>成功阈值</label><input type="number" value="1" disabled title="Kubernetes 规定存活 / 启动探针的成功阈值固定为 1"></div>';
+  return '<div class="scard'+(p.on?'':' off')+'" id="card-'+kind+'">'+
+    '<div class="scard-hd"><div><div class="scard-t">'+label+'</div><div class="scard-d">'+desc+'</div></div>'+
+      '<div class="right"><div class="sw'+(p.on?' on':'')+'" id="sw-'+kind+'" onclick="toggleHcProbe(\''+kind+'\')"><i></i></div>'+
+        '<span class="badge-'+(p.on?'on':'off')+'" id="badge-'+kind+'">'+(p.on?'启用':'关闭')+'</span></div></div>'+
+    '<div class="scard-bd">'+
+      hcField('检查路径','hc-'+kind+'-path','text',p.path)+
+      hcField('端口号','hc-'+kind+'-port','number',p.port||'')+
+      hcField('初始延迟（秒）','hc-'+kind+'-delay','number',p.delay)+
+      hcField('间隔（秒）','hc-'+kind+'-period','number',p.period)+
+      hcField('超时（秒）','hc-'+kind+'-timeout','number',p.timeout)+
+      succ+
+      hcField('失败阈值','hc-'+kind+'-fail','number',p.fail)+
+    '</div></div>';
+}
+function toggleHcProbe(kind){
+  HCD[kind].on=!HCD[kind].on;
+  const on=HCD[kind].on;
+  const sw=document.getElementById('sw-'+kind);if(sw)sw.classList.toggle('on',on);
+  const bd=document.getElementById('badge-'+kind);if(bd){bd.textContent=on?'启用':'关闭';bd.className='badge-'+(on?'on':'off')}
+  const card=document.getElementById('card-'+kind);if(card)card.classList.toggle('off',!on);
+}
+function openHc(role){
+  HC_VIEW=role;seedHC(role);
+  HCD=JSON.parse(JSON.stringify(HC[role]));
+  /* 端口号默认带出容器端口，可按探针单独覆盖 */
+  HC_KINDS.forEach(k=>{const p=HCD[k[0]];if(!p.port)p.port=String(rolePort(role))});
+  document.getElementById('hcTitle').textContent='健康检查 · '+roleLabel(role);
+  document.getElementById('hcBody').innerHTML=HC_KINDS.map(k=>hcCard(k[0],k[1],k[2])).join('');
+  document.getElementById('hcHint').textContent='分别配置存活、就绪、启动探针；仅启用的探针会写入容器配置。';
+  document.getElementById('maskHc').classList.add('open');
+}
+function closeHc(){HCD=null;document.getElementById('maskHc').classList.remove('open')}
+function saveHc(){
+  const role=HC_VIEW;
+  HC_KINDS.forEach(k=>{
+    const kind=k[0],p=HCD[kind]||defProbe(kind);
+    const g=id=>document.getElementById('hc-'+kind+'-'+id);
+    if(g('path'))p.path=g('path').value;
+    if(g('port'))p.port=g('port').value;
+    if(g('delay'))p.delay=parseInt(g('delay').value,10)||0;
+    if(g('period'))p.period=parseInt(g('period').value,10)||10;
+    if(g('timeout'))p.timeout=parseInt(g('timeout').value,10)||5;
+    if(g('success'))p.success=parseInt(g('success').value,10)||1;
+    if(g('fail'))p.fail=parseInt(g('fail').value,10)||3;
+    HCD[kind]=p;
+  });
+  HC[role]=HCD;HC_EDIT[role]=true;HCD=null;
+  document.getElementById('maskHc').classList.remove('open');
+  render();
+}
+function rolePool(role){return rc(role,'pool')}
+/* PD 分组固定为 1：页面不提供该字段，StormService spec.replicas 恒为 1，容量由 Prefill / Decode 各自的副本数决定 */
+function groupCount(){return 1}
+/* 资源信息 / 容器配置 的 tab 共用一个选中角色，切一处两处同步 */
+function setTab(role){tabRole=role;syncTabs();render()}
+function syncTabs(){
+  const pd=isPD(),r=pd?tabRole:'inference';
+  ['tabs-res','tabs-cmd'].forEach(id=>{
+    const t=document.getElementById(id);
+    if(t)[...t.children].forEach(c=>c.classList.toggle('on',c.dataset.role===r));
+  });
+  ['prefill','decode'].forEach(x=>{
+    show('pane-res-'+x,pd&&x===r);
+    show('pane-cmd-'+x,pd&&x===r);
+  });
+}
+
+function fillSelect(id,items){
+  const sel=document.getElementById(id);
+  if(!sel)return;
+  const old=sel.value;
+  sel.innerHTML='';
+  items.forEach(p=>{const o=document.createElement('option');o.value=p[0];o.textContent=p[1];sel.appendChild(o)});
+  sel.value=items.some(p=>p[0]===old)?old:items[0][0];
+}
+/* 推理中心 → 部署集群 两级联动；集群/中心决定资源池候选 */
+function syncClusters(){
+  const P=plat(),centerSel=document.getElementById('center'),nodeSel=document.getElementById('node');
+  if(!centerSel||!nodeSel)return;
+  const center=centerSel.value;
+  const c=P.centers.find(x=>x.name===center);
+  const clusters=c?c.clusters.map(n=>[n,n]):[];
+  fillSelect('node',clusters);
+  syncPools();
+}
+/* 资源池候选：优先用选中推理中心自己的池，没有时回落平台默认池 */
+function syncPools(){
+  const P=plat(),c=P.centers.find(x=>x.name===v('center'));
+  const pools=(c&&c.pools&&c.pools.length)?c.pools:P.pools;
+  ['poolS','poolP','poolD'].forEach(id=>fillSelect(id,pools.map(p=>[p,p])));
+}
+/* 推理引擎：按钮平铺，真实取值存 #engine（hidden），下游 v('engine') 照旧可用 */
+function renderEngOpts(list){
+  const box=document.getElementById('engOpts'),hid=document.getElementById('engine');
+  if(!box||!hid)return;
+  const items=(list&&list.length?list:Object.keys(ENGS)).map(k=>({v:k,t:(ENGS[k]||{}).label||k}));
+  const old=hid.value;
+  hid.value=items.some(x=>x.v===old)?old:items[0].v;
+  box.innerHTML=optBtns(items,hid.value,'setEngine');
+  if(hid.value!==old)refreshImages();
+}
+function setEngine(v){
+  const hid=document.getElementById('engine');
+  if(!hid)return;
+  const same=hid.value===v;
+  hid.value=v;
+  setSeg('engOpts',v);
+  if(same)return;
+  refreshImages();
+  render();
+}
+/* 预置镜像候选随引擎/平台变化，供镜像选择弹窗使用；未选或已选镜像不在候选内时默认带出第一个 */
+function refreshImages(){
+  /* 预置镜像后缀以所选模型版本的架构为准（CANN 版本走 -ascend 运行时镜像），未选版本时回落平台架构 */
+  const E=ENGS[v('engine')]||ENGS.vllm,suf=activeArch()==='cann'?'-ascend':'';
+  /* 镜像名带引擎版本与运行时后缀，便于直接对比版本差异 */
+  IMG_PRESET=E.vers.map((x,i)=>({name:E.label+' '+x+suf,id:'image-preset-'+E.label.toLowerCase()+'-00'+(i+1),uri:E.image(x)+suf,tags:['GPU','预置']}));
+  ['inference','prefill','decode'].forEach(r=>{
+    if(IMG_MODE[r]==='preset'&&(!IMG_SEL[r].preset||IMG_PRESET.every(x=>x.uri!==IMG_SEL[r].preset)))
+      IMG_SEL[r].preset=IMG_PRESET[0]?IMG_PRESET[0].uri:'';
+  });
+}
+function syncOptions(){
+  const P=plat(), key=v('platform');
+  if(key!==lastPlat){
+    lastPlat=key;
+    renderEngOpts(P.engines);
+    syncPools();
+    const gpuKeys=gpuKeysOf(P);
+    const gpus=gpuKeys.map(k=>[k,k+' · '+P.gpus[k]]);
+    ['gpu','gpuP','gpuD'].forEach(id=>fillSelect(id,gpus));
+    const centers=P.centers.map(c=>[c.name,c.name]);
+    fillSelect('center',centers);
+    syncClusters();
+    document.getElementById('gpuP').value=gpuKeys[0];
+    document.getElementById('gpuD').value=gpuKeys[0];
+    refreshImages();
+    /* 平台变了 → 模板候选跟着变；当前模板不再适用时自动切到该平台下的首个模板 */
+    syncTplForSpec();
+  }
+}
+/* 模板下拉只列当前平台适用的模板（platform_scope 命中当前平台） */
+function tplIdsFor(pk){
+  const s=String(pk||'').toUpperCase();
+  return Object.keys(TEMPLATES).filter(id=>{
+    const sc=(TEMPLATES[id].platform_scope||[]).map(x=>String(x).toUpperCase());
+    if(!sc.length||sc.indexOf('*')>=0)return true;
+    return sc.some(x=>x===s);
+  });
+}
+/* 部署模板名称统一为「场景 / 卡型号 / 推理引擎 / PD形态」四段式，卡型号取该模板资源里的平台卡型 */
+const SCENE_LABEL={'low':'低延迟','balanced':'均衡'};
+const TPL_SHAPE_LABEL={off:'PD一体',static:'静态PD',dynamic:'动态PD'};
+function templateDisplayName(t){
+  if(!t)return '';
+  const scene=SCENE_LABEL[t.scene]||t.scene||'—';
+  const card=(t.resource&&(t.resource.single&&t.resource.single.platform_id||
+                        t.resource.pd_prefill&&t.resource.pd_prefill.platform_id||
+                        t.resource.pd_decode&&t.resource.pd_decode.platform_id))||'—';
+  const eng=(ENGS[t.engine]||{}).label||t.engine||'—';
+  const shape=TPL_SHAPE_LABEL[t.default_shape]||TPL_SHAPE_LABEL.off;
+  return scene+' / '+card+' / '+eng+' / '+shape;
+}
+function fillTplSelect(){
+  const sel=document.getElementById('tpl');
+  if(!sel)return [];
+  const ids=tplIdsFor(platKey()), old=sel.value;
+  if(!ids.length){
+    sel.innerHTML='<option value="">（当前平台暂无可用部署模版）</option>';
+    sel.value='';
+    return ids;
+  }
+  sel.innerHTML=ids.map(id=>{
+    const t=TEMPLATES[id];
+    return '<option value="'+id+'">'+templateDisplayName(t)+' · v'+t.version+'</option>';
+  }).join('');
+  sel.value=ids.indexOf(old)>=0?old:ids[0];
+  return ids;
+}
+function syncTplForSpec(){
+  /* 模版部署已下线（一期仅自定义部署），平台切换时只刷新资源区卡型与集群/资源池候选 */
+  syncClusters();
+  syncGpuOpts();
+}
+/* 页面资源区卡型：取当前平台卡型号；
+   模版若把某一侧指到平台外的卡型号（异构），把模板用到的那几款补进候选，避免被 select 抹掉 */
+function gpuKeysOf(P){
+  const out=Object.keys(P.gpus||{});
+  if(useTpl&&TPL){
+    ['single','pd_prefill','pd_decode'].forEach(k=>{
+      const g=rolePlat(TPL,k);
+      if(g&&out.indexOf(g)<0)out.push(g);
+    });
+  }
+  return out;
+}
+function syncGpuOpts(){
+  const P=plat(),list=gpuKeysOf(P).map(k=>[k,k+' · '+P.gpus[k]]);
+  ['gpu','gpuP','gpuD'].forEach(id=>fillSelect(id,list));
+}
+
+/* ============ 单页模式 ============ */
+function gotoStep(n){
+  /* 始终单页：step1 已并入基础信息，直接展示 step2 */
+  step=2;
+  show('step2',true);
+  show('btnNext',false);show('btnPrev',false);
+  const isUpdate=typeof DEPLOY_MODE!=='undefined'&&DEPLOY_MODE==='update';
+  show('btnDeploy',!isUpdate);show('btnUpdate',isUpdate);
+  render();
+}
+function nextStep(){gotoStep(2)}
+function cancelDeploy(){if(confirm('放弃本次部署并返回模型服务列表？'))location.href='模型服务列表.html'}
+function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
+function doDeploy(){toast(DEPLOY_MODE==='update'?'原型演示：已提交服务更新，不执行真实操作':'原型演示：已提交部署请求，不执行真实操作')}
+function togglePanel(id){
+  const h=document.querySelector('#'+id+' h3'),b=document.querySelector('#'+id+' .body');
+  const open=!b.classList.contains('hide');
+  b.classList.toggle('hide',open);
+  h.textContent=(open?'▸ ':'▾ ')+h.textContent.slice(2);
+}
+document.querySelectorAll('#anchor div').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('#anchor div').forEach(x=>x.classList.remove('on'));
+    el.classList.add('on');
+    const t=document.getElementById(el.dataset.t);
+    if(t){const b=t.querySelector('.body');if(b)b.classList.remove('hide');t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+/* ============ YAML 序列化 ============ */
+function q(s){
+  if(s==='')return '""';
+  if(s.indexOf('"')>=0&&s.indexOf("'")<0)return "'"+s+"'";
+  if(/^(true|false|null|yes|no|on|off|~)$/i.test(s))return JSON.stringify(s);
+  if(/^[-+]?[\d.]+([eE][-+]?\d+)?$/.test(s))return JSON.stringify(s);
+  if(/^[&*!|>%@`{}\[\],#]/.test(s))return JSON.stringify(s);
+  if(s.indexOf(': ')>=0||s.indexOf(' #')>=0)return JSON.stringify(s);
+  if(s!==s.trim())return JSON.stringify(s);
+  return s;
+}
+function dump(x,ind){
+  const p='  '.repeat(ind);let out=[];
+  if(x===null||x===undefined)return [p+'null'];
+  if(typeof x!=='object'){
+    if(typeof x==='string'&&x.indexOf('\n')>=0){out.push(p+'|');x.split('\n').forEach(l=>out.push('  '.repeat(ind+1)+l));return out}
+    return [p+(typeof x==='string'?q(x):String(x))];
+  }
+  if(Array.isArray(x)){
+    if(!x.length)return [p+'[]'];
+    x.forEach(it=>{
+      const sub=dump(it,ind+1);
+      if(it!==null&&typeof it==='object'){sub[0]=p+'- '+sub[0].slice((ind+1)*2);out=out.concat(sub)}
+      else{out.push(p+'- '+sub[0].slice((ind+1)*2));if(sub.length>1)out=out.concat(sub.slice(1))}
+    });
+    return out;
+  }
+  Object.keys(x).forEach(k=>{
+    const val=x[k];
+    if(val!==null&&typeof val==='object'&&!(Array.isArray(val)&&!val.length)){out.push(p+k+':');out=out.concat(dump(val,ind+1))}
+    else{const l=dump(val,ind+1);out.push(p+k+': '+l[0].slice((ind+1)*2));if(l.length>1)out=out.concat(l.slice(1))}
+  });
+  return out;
+}
+
+/* ============ 调度策略 ============ */
+/* 链路自上而下匹配，未命中下沉；最后一层（负载均衡）必选 */
+const SCHED = {sa:true, force:false, pc:true};
+/* LLM 智能路由：从平台 Router 服务中选取，弹窗支持搜索 */
+const SMART_ROUTES=[
+  {id:'test_common_router',label:'test_common_router'},
+  {id:'cost_opt_router',label:'cost_opt_router'},
+  {id:'quality_opt_router',label:'quality_opt_router'},
+  {id:'latency_opt_router',label:'latency_opt_router'}
+];
+let SMART_ROUTE_ON=true,ROUTE_SEL='test_common_router',ROUTE_PICK=null;
+function openRoutePicker(){
+  ROUTE_PICK={sel:ROUTE_SEL};
+  document.getElementById('routeSearch').value='';
+  renderRouteList();
+  document.getElementById('maskRoute').classList.add('open');
+}
+function renderRouteList(){
+  if(!ROUTE_PICK)return;
+  const q=(v('routeSearch')||'').trim().toLowerCase();
+  const data=SMART_ROUTES.filter(r=>!q||[r.label,r.id].join(' ').toLowerCase().indexOf(q)>=0);
+  document.getElementById('routeList').innerHTML=data.length?data.map(r=>
+    '<div class="img-item'+(ROUTE_PICK.sel===r.id?' on':'')+'" onclick="pickRoute(\''+r.id+'\')">'+
+    '<div class="img-item-hd"><b>'+escTag(r.label)+'</b></div>'+
+    '<div class="img-item-id">'+escTag(r.id)+'</div></div>').join(''):'<div class="img-empty">未找到匹配的 Router 服务</div>';
+}
+function pickRoute(id){if(ROUTE_PICK){ROUTE_PICK.sel=id;renderRouteList()}}
+function saveRoutePicker(){
+  if(!ROUTE_PICK)return;
+  ROUTE_SEL=ROUTE_PICK.sel;
+  const lab=document.getElementById('routeLabel');if(lab)lab.textContent=ROUTE_SEL;
+  cancelRoutePicker();render();
+}
+function cancelRoutePicker(){document.getElementById('maskRoute').classList.remove('open');ROUTE_PICK=null}
+function resetRouteSearch(){document.getElementById('routeSearch').value='';renderRouteList()}
+/* Prefill / Decode 是两个独立入口，弹窗同一套容器，按视图只渲染本侧卡片 */
+let SCHED_VIEW = 'prefill';
+function fnum(id,d){const n=parseFloat(v(id));return isNaN(n)?d:n}
+function toggleSched(k){SCHED[k]=!SCHED[k];syncSchedUI()}
+
+/* Soft = 允许按负载突破亲和；Strict = 严格亲和不看负载，故 Strict 下软最大负载比无意义 */
+function syncSaMode(){
+  const strict=(v('saMode')||'Soft')==='Strict';
+  const el=document.getElementById('saSoftRatio');
+  if(el)el.disabled=strict;
+}
+/* aibrix-0.8.0 无 least-token 枚举，下发时映射为 least-kv-cache；候选固定 3 项 */
+const LB_LABEL={'least-token':'最少 token','least-request':'最小请求','random':'随机'};
+function mapAlgo(a){return a==='least-token'?'least-kv-cache':a}
+/* PD 两侧：P 沿用非 PD 的三层链路，D 只有负载类三选一 */
+const PD_MAP={'least-token':'token_load','least-request':'least_request','random':'load_balancing'};
+function decodeChoice(){return v('dLB')||'least-token'}
+function decodePolicy(){return PD_MAP[decodeChoice()]||'load_balancing'}
+/* P 侧 aibrix 只认 prefix_cache / least_request / conductor / token_load / hybrid_cache_load，
+   没有 session-affinity；会话亲和由平台网关在请求入口保持，不参与 P 打分 */
+function prefillPolicy(){
+  if(SCHED.pc)return 'prefix_cache';
+  return PD_MAP[v('lbAlgo')||'least-token']||'token_load';
+}
+function schedChain(){
+  const c=[];
+  if(SCHED.sa)c.push({key:'会话亲和',routing:'session-affinity'});
+  if(SCHED.pc)c.push({key:'前缀缓存',routing:'prefix-cache'});
+  const lb=v('lbAlgo')||'least-token';
+  c.push({key:LB_LABEL[lb]||lb,routing:mapAlgo(lb)});
+  return c;
+}
+function schedParams(){
+  const p={};
+  if(SCHED.sa){const md=v('saMode')||'Soft';
+    p.sessionAware={mode:md,header:v('saHeader')||'session-id',
+      ttlSeconds:num('saTtl',259200),maxEntries:num('saMaxEntries',10000000),
+      forceSessionId:!!SCHED.force};
+    /* Strict 不按负载突破，不下发软最大负载比 */
+    if(md==='Soft')p.sessionAware.softMaxLoadRatio=fnum('saSoftRatio',1.5);}
+  if(SCHED.pc)p.prefixCache={loadToleranceFactor:fnum('pcTolerance',0.3),
+    waitingRequestThreshold:num('pcWait',2),hitRateThreshold:fnum('pcHitRate',0.5)};
+  p.loadBalance={algorithm:v('lbAlgo')||'least-token',routingStrategy:mapAlgo(v('lbAlgo')||'least-token')};
+  return p;
+}
+function syncSchedUI(){
+  const pd=isPD(),dec=SCHED_VIEW==='decode';
+  [['sa','card-sa','sw-sa','badge-sa'],['pc','card-pc','sw-pc','badge-pc']].forEach(([k,card,sw,badge])=>{
+    const on=!!SCHED[k];
+    document.getElementById(sw).classList.toggle('on',on);
+    document.getElementById(card).classList.toggle('off',!on);
+    const b=document.getElementById(badge);
+    b.textContent=on?'生效中':'未启用';
+    b.className=on?'badge-on':'badge-off';
+  });
+  document.getElementById('sw-force').classList.toggle('on',!!SCHED.force);
+  /* 两个入口各自只展示本侧卡片：Prefill 三层链 / Decode 单层负载 */
+  ['card-sa','card-pc','card-lb'].forEach(id=>show(id,!dec));
+  show('card-pdp',dec&&pd);
+  ['side-sa','side-pc','side-lb'].forEach(id=>show(id,pd&&!dec));
+  document.getElementById('schedTitle').textContent=dec?'Decode 调度策略':(pd?'Prefill 调度策略':'调度策略');
+  document.getElementById('chainLabel').textContent=pd?'Prefill 调度策略':'调度策略';
+  syncSaMode();
+  const dc=decodeChoice();
+  /* Decode 侧 aibrix 只有 4 个打分枚举，没有 random：选随机等于回落 load_balancing，
+     且 pd 是排他策略，平台网关无法介入 P/D 选点，所以不能承诺"由平台网关执行" */
+  const dNote=document.getElementById('dNote');
+  dNote.textContent=
+    dc==='least-token'
+      ? ''
+      : dc==='least-request'
+        ? '下发 decodeScorePolicy=least_request：统计含尚未进入指标的 pending 请求'
+        : 'aibrix Decode 只有 load_balancing / least_request / conductor / token_load 四个打分，无 random；选随机实际回落 load_balancing，页面原值仅作记录';
+  dNote.style.display=dNote.textContent?'':'none';
+  const algo=v('lbAlgo')||'least-token';
+  const lbNote=document.getElementById('lbNote');
+  lbNote.textContent=
+    algo==='least-token'
+      ? ''
+      : algo==='random'
+        ? 'random 是 aibrix 原生算法（random.go），不看负载，仅在无状态、请求耗时均匀的场景使用'
+        : '下发 least-request，与 aibrix 枚举一致';
+  lbNote.style.display=lbNote.textContent?'':'none';
+  renderChain();
+  /* LLM 智能路由：开关 + 开启后展开「路由选择」「路由策略配置」两行 */
+
+}
+function renderChain(){
+  const c=schedChain(),pd=isPD();
+  const chain=c.map(x=>x.key).join(' <b>→</b> ');
+  /* 链直接展示，不再加"网关链"前缀 */
+  document.getElementById('chainEcho').innerHTML=chain;
+  const dc=decodeChoice();
+  document.getElementById('pdPolEcho').innerHTML=(LB_LABEL[dc]||dc);
+  show('pdPolRow',pd);
+}
+function schedHintText(){
+  if(SCHED_VIEW==='decode')return 'Decode 侧只有一层负载均衡，与 Prefill 策略分开保存、分开下发。';
+  return '策略按序号自上而下匹配，未命中下沉到下一层；最后一层必选。'+
+    (isPD()?' Decode 侧的策略在「Decode 调度策略」里单独配置。':'');
+}
+function openSched(which){
+  SCHED_VIEW=(which==='decode'&&isPD())?'decode':'prefill';
+  syncSchedUI();
+  const h=document.getElementById('schedHint');
+  h.textContent=schedHintText();
+  h.style.color='#8a90a2';
+  document.getElementById('maskSched').classList.add('open');
+}
+function closeSched(){document.getElementById('maskSched').classList.remove('open')}
+/* view: prefill / decode / all（all 用于部署前总校验，两侧都查） */
+function schedErrors(view){
+  const mode=view||SCHED_VIEW,e=[];
+  if(mode!=='decode'){
+    if(SCHED.sa){
+      if(!(v('saHeader')||'').trim())e.push('会话 Header 不能为空');
+      if(num('saTtl',0)<1)e.push('会话 TTL 需大于 0');
+      if(num('saMaxEntries',0)<1)e.push('最大条目数需大于 0');
+      if((v('saMode')||'Soft')==='Soft'&&fnum('saSoftRatio',0)<1)e.push('软最大负载比需不小于 1（仅 Soft 模式生效）');
+    }
+    if(SCHED.pc){
+      if(fnum('pcTolerance',-1)<0||fnum('pcTolerance',-1)>1)e.push('负载容忍因子需在 0–1');
+      if(fnum('pcHitRate',-1)<0||fnum('pcHitRate',-1)>1)e.push('命中率阈值需在 0–1');
+      if(num('pcWait',-1)<0)e.push('等待请求阈值不能为负');
+    }
+    if(!v('lbAlgo'))e.push((isPD()?'Prefill ':'')+'负载均衡算法为必选项');
+  }
+  if((mode==='decode'||mode==='all')&&isPD()&&!v('dLB'))e.push('Decode 调度策略为必选项');
+  return e;
+}
+function saveSched(){
+  const e=schedErrors();
+  const h=document.getElementById('schedHint');
+  if(e.length){h.textContent='校验未通过：'+e.join('；');h.style.color='#b03232';return}
+  h.textContent=schedHintText();
+  h.style.color='#8a90a2';
+  closeSched();render();
+}
+
+/* ============ 启动命令 ============ */
+/* KV 角色由 connector + 角色决定：Mooncake 必须生产/消费分离，Nixl 两侧同为 kv_both */
+/* 比例类参数统一两位小数，避免 0.90 被 JSON 解析成 0.9 后显示不一致 */
+function fmtRatio(x){const n=parseFloat(x);return isNaN(n)?String(x):n.toFixed(2)}
+function kvCfgOf(backend,role){
+  if(backend==='mooncake')return JSON.stringify({kv_connector:'MooncakeConnectorV1',kv_role:role==='prefill'?'kv_producer':'kv_consumer'});
+  return JSON.stringify({kv_connector:'NixlConnector',kv_role:'kv_both'});
+}
+function kvConfig(role){return kvCfgOf(v('kv')||'nixl',role)}
+/* 续行符由这里统一加：末行不加，下一行是注释时也不加 */
+function joinCmd(L){
+  return L.map((x,i)=>{
+    const nxt=L[i+1];
+    return (!nxt||/^\s*#/.test(nxt))?x:x+' \\';
+  }).join('\n');
+}
+/* 只吃 ctx 的纯拼装函数：页面命令与模板预览共用，避免两处各写一套 flag */
+function composeCmd(c){
+  const eng=ENGS[c.eng]?c.eng:'vllm',E=ENGS[eng],L=[],ex=c.extras||[];
+  if(eng==='vllm'){
+    L.push(E.bin+' '+c.model);
+    L.push('  --served-model-name '+c.served);
+    L.push('  --tensor-parallel-size '+c.tp);
+    L.push('  --port '+c.port);
+    L.push('  --max-model-len '+c.ctxLen);
+    L.push('  --dtype '+c.dtype);
+    /* PD 分离时 P/D 调优参数按角色取不同默认值，不能共用一套 */
+    L.push('  --gpu-memory-utilization '+c.gmu);
+    L.push('  --max-num-seqs '+c.seqs);
+    L.push('  --max-num-batched-tokens '+c.batched);
+    ex.forEach(x=>L.push(x));
+    if(c.pd)L.push("  --kv-transfer-config '"+c.kvCfg+"'");else L.push('  --enable-prefix-caching');
+  }else{
+    L.push(E.bin);
+    L.push('  --model-path '+c.model);
+    L.push('  --served-model-name '+c.served);
+    L.push('  --tp-size '+c.tp);
+    L.push('  --port '+c.port);
+    L.push('  --context-length '+c.ctxLen);
+    L.push('  --mem-fraction-static '+c.gmu);
+    L.push('  --max-running-requests '+c.seqs);
+    L.push('  --max-prefill-tokens '+c.batched);
+    ex.forEach(x=>L.push(x));
+    /* 模式词必须等于本角色，P 写 prefill、D 写 decode */
+    if(c.pd){
+      L.push('  --disaggregation-mode '+(c.role==='prefill'?'prefill':'decode'));
+      L.push('  --disaggregation-transfer-backend '+(c.kv==='mooncake'?'mooncake':'nixl'));
+      L.push('  --disaggregation-bootstrap-port 8998');
+    }
+
+  }
+  return joinCmd(L);
+}
+/* 模板里开启的推测解码 / KVCache 按引擎展开成启动参数，未开启则为空 */
+function extrasOf(t){
+  if(!t)return[];
+  const eng=t.engine||v('engine'),out=[];
+  if(t.spec_decode&&t.spec_decode!=='off'){
+    if(eng==='sglang'){
+      out.push('  --speculative-algorithm '+(t.spec_decode==='eagle'?'EAGLE':'DRAFT'));
+      if(t.spec_decode==='eagle')
+        out.push('  --speculative-num-steps 3','  --speculative-eagle-topk 4','  --speculative-num-draft-tokens 8');
+      else out.push('  --speculative-draft-model-path '+(t.draft_model||'/models/draft'));
+    }else if(eng==='vllm'){
+      out.push('  --speculative-model '+(t.draft_model||'/models/draft'),'  --num-speculative-tokens 3');
+    }
+  }
+  if(t.hicache&&t.hicache!=='off'&&eng==='sglang'){
+    out.push('  --enable-hierarchical-cache','  --hicache-ratio 1.5','  --hicache-write-policy write_through',
+             '  --hicache-mem-layout layer_first','  --hicache-io-backend kernel');
+    if(t.hicache==='l1l2l3')
+      out.push('  --hicache-storage-backend file','  --hicache-storage-path /kv-cache/hicache');
+  }
+  return out;
+}
+function tplExtras(){return extrasOf(TPL)}
+/* 页面命令的 ctx：全部取自页面字段，模板参数优先 */
+function cmdCtx(role){
+  const eng=v('engine'),pd=isPD();
+  /* batched 的默认值按引擎不同：vLLM 8192、SGLang 2048，PD 的 P 侧统一 16384 */
+  const bDft=(pd&&role==='prefill')?16384:(eng==='sglang'?2048:8192);
+  return {eng,role,pd,model:modelArg(role),served:v('served'),tp:rc(role,'tp'),port:rolePort(role),
+    kv:v('kv')||'nixl',kvCfg:kvConfig(role),
+    ctxLen:targ(role,'--max-model-len',32768),dtype:targ(role,'--dtype','bf16'),
+    gmu:fmtRatio(targ(role,'--gpu-memory-utilization',pd&&role==='prefill'?0.85:0.90)),
+    seqs:targ(role,'--max-num-seqs',pd&&role==='prefill'?64:256),
+    batched:targ(role,'--max-num-batched-tokens',bDft),
+    extras:tplExtras()};
+}
+function defaultCommand(role){return composeCmd(cmdCtx(role))}
+function syncCommand(role){
+  if(edited[role])return;
+  const el=document.getElementById(ROLES[role].cmd),d=defaultCommand(role);
+  if(el.value!==d)el.value=d;
+}
+function resetCommand(role){edited[role]=false;document.getElementById(ROLES[role].cmd).value=defaultCommand(role);render()}
+function renderCommand(role){return rc(role,'cmd').replace(/\{\{ROLE\}\}/g,role)}
+function tokenize(cmd){
+  const lines=cmd.split('\n'),chunks=[];let buf='';
+  lines.forEach(raw=>{
+    const t=raw.trim();
+    if(!t||t.charAt(0)==='#')return;
+    const cont=/\\$/.test(t);
+    buf+=(buf?' ':'')+(cont?t.slice(0,-1).trim():t);
+    if(!cont){chunks.push(buf);buf=''}
+  });
+  if(buf)chunks.push(buf);
+  const s=chunks.join(' '),out=[];let cur='',qt=null;
+  for(let i=0;i<s.length;i++){
+    const c=s.charAt(i);
+    if(qt){if(c===qt)qt=null;else cur+=c}
+    else if(c==='"'||c==="'")qt=c;
+    else if(/\s/.test(c)){if(cur){out.push(cur);cur=''}}
+    else cur+=c;
+  }
+  if(cur)out.push(cur);
+  return out;
+}
+function commandSpec(role){
+  const t=tokenize(renderCommand(role));
+  const bin=(ENGS[v('engine')]||ENGS.vllm).bin.split(' ');
+  const isBin=bin.every((w,i)=>t[i]===w);
+  const head=isBin?bin:[t[0]||bin[0]];
+  return {command:head,args:t.slice(head.length)};
+}
+
+/* ============ StormService 组装 ============ */
+/* 模板 env 与 args/resource 同构：single / pd_prefill / pd_decode 三份全量 */
+function envKeyOf(role){return role==='inference'?'single':(role==='prefill'?'pd_prefill':'pd_decode')}
+/* 平台 + 模板派生的默认环境变量（编辑器初始值来源） */
+function defaultEnv(role){
+  const m=new Map(),put=(k,val)=>m.set(k,String(val)),pd=isPD();
+  if(mountMode()){put('HF_HOME',mountPath(role));put('TRANSFORMERS_OFFLINE','1')}
+  if(pd&&(v('kv')||'nixl')==='nixl'){
+    // 只保留 NIXL PD 必需的侧信道变量，其余样板变量按需再手动添加
+    put('VLLM_NIXL_SIDE_CHANNEL_HOST','0.0.0.0');
+    put('VLLM_NIXL_SIDE_CHANNEL_PORT','5558');
+  }
+  /* 模板 env 按角色取那一份，同名时覆盖平台默认值（模板是这一组合的既定事实） */
+  const over=(TPL&&TPL.env&&TPL.env[envKeyOf(role)])||{};
+  Object.keys(over).forEach(k=>put(k,over[k]));
+  return [...m].map(([name,value])=>({name,value}));
+}
+/* 用户未手动改过时，环境变量跟随默认值自动刷新；改过则保留用户维护的内容 */
+function syncEnv(){activeRoles().forEach(r=>{if(!ENV_EDIT[r])ENVS[r]=defaultEnv(r)})}
+function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderEnvList(role){
+  const box=document.getElementById('envList-'+role);
+  if(!box)return;
+  const rows=ENVS[role]||[];
+  box.innerHTML=rows.length?rows.map((r,i)=>
+    '<div class="envrow">'+
+      '<input class="ek" value="'+escAttr(r.name)+'" placeholder="KEY" oninput="updEnv(\''+role+'\','+i+',\'name\',this.value)">'+
+      '<input class="ev" value="'+escAttr(r.value)+'" placeholder="value" oninput="updEnv(\''+role+'\','+i+',\'value\',this.value)">'+
+      '<button type="button" class="del" onclick="delEnv(\''+role+'\','+i+')">删除</button>'+
+    '</div>').join(''):'<div class="envempty">暂无环境变量，点击「+ 添加」新增</div>';
+}
+function updEnv(role,i,key,val){
+  ENV_EDIT[role]=true;
+  if(!ENVS[role])ENVS[role]=[];
+  if(ENVS[role][i])ENVS[role][i][key]=val;
+}
+function addEnv(role){
+  ENV_EDIT[role]=true;
+  (ENVS[role]=ENVS[role]||[]).push({name:'',value:''});
+  renderEnvList(role);
+}
+function delEnv(role,i){
+  ENV_EDIT[role]=true;
+  if(ENVS[role])ENVS[role].splice(i,1);
+  renderEnvList(role);
+}
+/* 组装 YAML 时用编辑器里的内容（忽略空 key） */
+function buildEnv(role){
+  return (ENVS[role]||[]).filter(x=>x&&String(x.name||'').trim())
+    .map(x=>({name:String(x.name).trim(),value:String(x.value==null?'':x.value)}));
+}
+function buildNodeSelector(role){
+  const P=plat(),s={'platform.aibrix.ai/accelerator':P.labelKey};
+  const gpu=rc(role,'gpu');
+  if(P.prodKey&&P.gpus[gpu])s[P.prodKey]=P.gpus[gpu];
+  if(v('node'))s['kubernetes.io/hostname']=v('node');
+  return s;
+}
+function buildVolumes(){
+  const vs=[{name:'shm',emptyDir:{medium:'Memory',sizeLimit:Math.max(0,num('shmSize',16))+'Gi'}}];
+  if(mountMode())vs.push({name:'models',persistentVolumeClaim:{claimName:'models-pvc'}});
+  if(isPD()&&v('kv')==='shfs')vs.push({name:'kv-cache',persistentVolumeClaim:{claimName:'kv-cache-pvc'}});
+  return vs;
+}
+function buildMounts(role){
+  const ms=[{name:'shm',mountPath:'/dev/shm'}];
+  if(mountMode())ms.push({name:'models',mountPath:mountPath(role)});
+  if(isPD()&&v('kv')==='shfs')ms.push({name:'kv-cache',mountPath:'/shared/kv_cache'});
+  return ms;
+}
+function buildRole(role){
+  const tp=parseInt(rc(role,'tp'),10)||1,P=plat();
+  const port=rolePort(role);
+  const lim={memory:Math.max(1,num(ROLES[role].mem,216))+'Gi',cpu:Math.max(1,num(ROLES[role].cpu,32))};
+  if(P.resKey)lim[P.resKey]=tp;
+  /* 模型身份标签只能落在 Pod 模板层：StormService 层不会下发到 Pod */
+  const lbl={'model.aibrix.ai/name':v('served'),
+             'model.aibrix.ai/engine':v('engine'),
+             'model.aibrix.ai/port':String(port),
+             'model.aibrix.ai/metric-port':String(port)};
+  if(isPD())lbl['model.aibrix.ai/kv-connector-type']=v('kv')||'nixl';
+  return {
+    name:role,replicas:roleReplicas(role),stateful:true,
+    template:{
+      metadata:{
+        labels:lbl,
+        annotations:{'model.aibrix.ai/config':JSON.stringify(buildConfig()),
+                     'maas.platform/resource-pool':rolePool(role),
+                     'maas.platform/system-disk':Math.max(0,num(ROLES[role].sys,30))+'Gi',
+                     'maas.platform/scheduling-chain':schedChain().map(x=>x.key).join(' > '),
+                     'maas.platform/scheduling-params':JSON.stringify(schedParams())}
+      },
+      spec:{
+        nodeSelector:buildNodeSelector(role),
+        containers:[{
+          name:'llm-engine',image:imageOf(role),...commandSpec(role),
+          env:buildEnv(role),ports:[{containerPort:port}],
+          resources:{limits:lim},
+          ...probeSpec(role,port),
+          volumeMounts:buildMounts(role)
+        }],
+        volumes:buildVolumes()
+      }
+    }
+  };
+}
+function buildConfig(){
+  /* 网关只接受单个 routingStrategy：取调度链首个命中层，完整链路写平台注解 */
+  const primary=schedChain()[0].routing;
+  if(!isPD())return {defaultProfile:'default',profiles:{default:{routingStrategy:primary}}};
+  return {
+    defaultProfile:'pd',lockedRoutingStrategy:'pd',
+    profiles:{pd:{routingStrategy:'pd',
+      routingConfig:{prefillScorePolicy:prefillPolicy(),decodeScorePolicy:decodePolicy()}}}
+  };
+}
+function buildCR(){
+  const app=v('name'),P=plat(),m=modelOf(),mvo=modelVerObj(v('algName'),MODEL_VER[v('algName')]);
+  /* 滚动更新：开启才下发参数，关闭交由平台默认策略 */
+  const upd=ROLL_ON?(function(){
+    const sv=Math.max(0,num('updSurge',1)),uv=Math.max(0,num('updUnavail',0));
+    return {type:'RollingUpdate',
+            maxSurge:(v('updSurgeU')||'n')==='p'?sv+'%':sv,
+            maxUnavailable:(v('updUnavailU')||'n')==='p'?uv+'%':uv};
+  })():null;
+  return {
+    apiVersion:'orchestration.aibrix.ai/v1alpha1',kind:'StormService',
+    metadata:{
+      name:app,
+      labels:Object.assign({app:app,
+              'maas.platform/managed-by':'maas-control-plane',
+              'maas.platform/platform':platKey()},SVC_TAGS.reduce((o,t)=>{o[t.k]=t.v;return o},{})),
+      annotations:{
+        'maas.platform/algorithm':m.name,
+        ...(mvo?{'maas.platform/model-version':mvo.ver,
+                 'maas.platform/model-runtime':mvo.runtime+' · '+((ENGS[mvo.engine]||{}).label||mvo.engine)+(mvo.engineVer?' '+mvo.engineVer:'')}:{}),
+        'maas.platform/accel-spec':accelSpecOf(),
+        'maas.platform/project':v('project'),
+        'maas.platform/resource-pool':activeRoles().map(rolePool).filter((x,i,a)=>a.indexOf(x)===i).join(' | '),
+        'maas.platform/pd-mode':shape(),
+        'maas.platform/topology':TOPT,
+        ...(v('svcDesc').trim()?{'maas.platform/description':v('svcDesc').trim()}:{}),
+        /* 自定义部署不写模板来源，避免事后被误认为由模板生成 */
+        ...(useTpl&&TPL?{'maas.platform/template-id':TPL.template_id,
+                 'maas.platform/template-version':String(TPL.version)}:{})
+      }
+    },
+    spec:{
+      /* 分组固定为 1：静态 PD 单组由 P/D 副本数决定容量，动态 PD 必须 Pooled + replicas=1 */
+      replicas:1,
+      mode:isDyn()?'Pooled':'Replica',
+      stateful:true,
+      selector:{matchLabels:{app:app}},
+      ...(upd?{updateStrategy:upd}:{}),
+      revisionHistoryLimit:10,
+      template:{metadata:{labels:{app:app}},spec:{roles:activeRoles().map(buildRole)}}
+    }
+  };
+}
+
+/* ============ 校验 ============ */
+function allErrors(){
+  const e=[],m=modelOf(),raw=rc('inference','cmd');
+  if(useTpl&&!v('tpl'))e.push('平台 '+plat().label+' 下没有可用部署模版，请改用自定义部署');
+  if(!/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/.test(v('name')))e.push('服务名称不符合 DNS-1123');
+  activeRoles().forEach(role=>{
+    const cmd=renderCommand(role),tp=parseInt(rc(role,'tp'),10)||1,modelPath=modelArg(role),mount=rc(role,'mount').trim();
+    const praw=parseInt(rc(role,'port'),10);
+    if(!(praw>0&&praw<65536))e.push(role+' 端口号需在 1–65535');
+    if(!imageOf(role))e.push(role+' 运行镜像不能为空');
+    if(!mount)e.push(role+' 挂载路径不能为空');
+    else{
+      if(mount.charAt(0)!=='/')e.push(role+' 挂载路径需以 / 开头');
+      if(/\s/.test(mount))e.push(role+' 挂载路径不能包含空白字符');
+    }
+    if(num(ROLES[role].cpu,0)<1)e.push(role+' CPU 必须大于 0');
+    if(num(ROLES[role].mem,0)<1)e.push(role+' 内存必须大于 0');
+    const hc=HC[role];
+    if(hc&&hc.on!==false){
+      HC_KINDS.forEach(k=>{
+        const p=hc[k[0]];if(!p||!p.on)return;
+        const lbl=k[1];
+        const hp=String(p.path||'').trim();
+        if(!hp)e.push(role+' '+lbl+'检查路径不能为空');
+        else if(hp.charAt(0)!=='/')e.push(role+' '+lbl+'检查路径需以 / 开头');
+        const pport=String(p.port||'').trim(),ppv=parseInt(pport,10);
+        if(pport!==''&&!(ppv>0&&ppv<65536))e.push(role+' '+lbl+'端口号需在 1–65535');
+        if(parseInt(p.period,10)<1||parseInt(p.timeout,10)<1||parseInt(p.fail,10)<1)
+          e.push(role+' '+lbl+'间隔/超时/失败阈值需为正整数');
+        if(parseInt(p.success,10)<1)e.push(role+' '+lbl+'成功阈值需为正整数');
+        if(parseInt(p.timeout,10)>parseInt(p.period,10))
+          e.push(role+' '+lbl+'超时不应大于间隔');
+      });
+    }
+    if(!rc(role,'cmd').trim())e.push(role+' 启动命令不能为空');
+    if(m.heads%tp!==0)e.push(role+' 的 TP='+tp+' 不能整除 attention heads='+m.heads);
+    if(cmd.indexOf(modelPath)<0)e.push(role+' 的 --model 未指向 '+modelPath);
+    const ctxM=cmd.match(/--(?:max-model-len|context-length|max_seq_len)\s+(\d+)/);
+    if(ctxM&&parseInt(ctxM[1],10)>m.ctx)e.push(role+' 的上下文 '+ctxM[1]+' 超过模型上限 '+m.ctx);
+    const tpM=cmd.match(/--(?:tensor-parallel-size|tp-size|tp_size)\s+(\d+)/);
+    if(tpM&&parseInt(tpM[1],10)!==tp)e.push(role+' 命令中 TP='+tpM[1]+' 与资源规格 TP='+tp+' 不一致');
+    const portM=cmd.match(/--port\s+(\d+)/);
+    if(portM&&parseInt(portM[1],10)!==praw)e.push(role+' 命令中 --port '+portM[1]+' 与端口号 '+praw+' 不一致');
+    /* PD 时命令必须带本角色的语义参数（命令为空由上面的空值检查单独报） */
+    if(isPD()&&cmd.trim()){
+      const dm=cmd.match(/--disaggregation-mode\s+(\S+)/);
+      if(v('engine')==='sglang'&&(!dm||dm[1]!==role))e.push(role+' 命令中 --disaggregation-mode 应为 '+role);
+      if(v('engine')==='vllm'&&v('kv')==='mooncake'){
+        const want=role==='prefill'?'kv_producer':'kv_consumer';
+        if(cmd.indexOf('"kv_role":"'+want+'"')<0)e.push(role+' 命令中 kv_role 应为 '+want);
+      }
+    }
+  });
+  if(isPD()){
+    const cp=renderCommand('prefill'),cd=renderCommand('decode');
+    if(cp.trim()&&cp.trim()===cd.trim()&&(v('engine')==='sglang'||v('kv')==='mooncake'))
+      e.push('Prefill 与 Decode 的启动命令不能完全相同：该引擎/后端需要按角色区分参数');
+  }
+  if(isDyn()){
+    if(num('minP',0)>num('maxP',0))e.push('Prefill 弹性下限大于上限');
+    if(num('minD',0)>num('maxD',0))e.push('Decode 弹性下限大于上限');
+  }
+  if(!raw.trim()&&!isPD())e.push('启动命令不能为空');
+  schedErrors('all').forEach(x=>e.push(x));
+  return e;
+}
+
+/* ============ 资源详情 ============ */
+function roleCards(role){return (parseInt(rc(role,'tp'),10)||1)*roleReplicas(role)*groupCount()}
+/* 资源详情顶部的算式：副本数 × 资源池 + 单副本资源（CPU / 内存 / 加速卡） */
+function resFormulaHtml(){
+  const P=plat();
+  return activeRoles().map(r=>{
+    const rep=roleReplicas(r),pool=rolePool(r)||'未选资源池';
+    const cpu=Math.max(1,num(ROLES[r].cpu,32)),mem=Math.max(1,num(ROLES[r].mem,216));
+    const tp=parseInt(rc(r,'tp'),10)||1,gpu=P.gpus[rc(r,'gpu')]||rc(r,'gpu')||'加速卡';
+    const tag=isPD()?'<span class="rrole">'+(r==='prefill'?'Prefill':'Decode')+'</span>':'';
+    return '<div class="resfx">'+tag+
+      '<span><b class="rrep">'+rep+'</b> 副本</span><span class="rtimes">×</span>'+
+      '<span class="rpool">'+pool+'</span><span class="rdot">·</span>'+
+      '<span>'+cpu+' C</span><span class="rdot">·</span><span>'+mem+' Gi</span><span class="rdot">·</span>'+
+      '<span>'+tp+' 卡 '+gpu+'</span></div>';
+  }).join('');
+}
+function renderPool(){
+  const P=plat(),roles=activeRoles();
+  document.getElementById('resFormula').innerHTML=resFormulaHtml();
+  let cards=0,mem=0,cpu=0;
+  const byGpu={};
+  roles.forEach(r=>{
+    const c=roleCards(r);
+    cards+=c;
+    mem+=Math.max(1,num(ROLES[r].mem,216))*roleReplicas(r)*groupCount();
+    cpu+=Math.max(1,num(ROLES[r].cpu,32))*roleReplicas(r)*groupCount();
+    const g=rc(r,'gpu');byGpu[g]=(byGpu[g]||0)+c;
+  });
+  let h='';
+  [{t:'memory（3700GiB）',cap:3700,used:1050,need:mem,unit:'GiB'},
+   {t:'cpu（1320 个）',cap:1320,used:610,need:cpu,unit:'核'}].forEach(r=>{
+    const u=Math.min(100,r.used/r.cap*100),n=Math.min(100-u,r.need/r.cap*100);
+    h+='<div class="res-row"><div class="res-head"><span>'+r.t+'</span><span>'+(u+n).toFixed(2)+'%</span></div>'+
+       '<div class="res-bar"><i class="used" style="width:'+u+'%"></i><i class="new" style="width:'+n+'%"></i></div>'+
+       '<div class="res-foot"><span>已消耗 '+r.used+' · 本次申请 '+r.need+' '+r.unit+'</span><span>剩余 '+Math.max(0,r.cap-r.used-r.need)+' '+r.unit+'</span></div></div>';
+  });
+  h+='<div class="res-head"><span>加速卡（80 卡）</span></div>';
+  Object.keys(byGpu).forEach(g=>{
+    const cap=8,used=2,need=byGpu[g];
+    const u=Math.min(100,used/cap*100),n=Math.min(100-u,need/cap*100);
+    h+='<div class="res-row"><div class="res-head"><span>▾ '+P.gpus[g]+'（'+cap+' 卡）<span class="badge">未虚拟化</span></span><span>'+(u+n).toFixed(0)+'%</span></div>'+
+       '<div class="res-bar"><i class="used" style="width:'+u+'%"></i><i class="new" style="width:'+n+'%"></i></div>'+
+       '<div class="res-foot"><span>已消耗 '+used+' · 本次申请 '+need+' 卡</span><span>剩余 '+Math.max(0,cap-used-need)+' 卡</span></div></div>';
+  });
+  document.getElementById('resDetail').innerHTML=h;
+}
+
+/* ============ 部署模板应用 ============ */
+function ensureOpt(sel,val){
+  if(!sel||val===''||val===undefined||val===null)return;
+  const s=String(val);
+  if(![...sel.options].some(o=>o.value===s)){
+    const o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);
+  }
+}
+/* 模板里的模型标识按参数量匹配现有模型目录，避免因命名差异（qwen3 / Qwen2.5）匹配不到 */
+function mapModel(name){
+  const s=String(name||'').toLowerCase();
+  const mb=s.match(/(\d+(?:\.\d+)?)\s*b/);
+  if(mb){
+    const n=parseFloat(mb[1]);
+    const hit=Object.keys(MODELS).find(k=>MODELS[k].b===n);
+    if(hit)return {v:hit,warn:''};
+  }
+  const hit2=Object.keys(MODELS).find(k=>s.indexOf(MODELS[k].name.toLowerCase())>=0);
+  return hit2?{v:hit2,warn:''}:{v:'',warn:'模板模型 '+name+' 不在模型目录中'};
+}
+/* 卡型按前缀匹配（H200 ↔ H200-141G）；没有该卡型时回落并在摘要里说明 */
+function mapGpu(want){
+  const keys=Object.keys(plat().gpus||{});
+  if(!keys.length)return {v:'',warn:''};
+  if(keys.indexOf(want)>=0)return {v:want,warn:''};
+  const prefix=String(want||'').replace(/-\d+[GT]$/,'');
+  const hit=keys.find(k=>k.indexOf(prefix)===0||k.split('-')[0]===prefix);
+  if(hit)return {v:hit,warn:''};
+  return {v:keys[0],warn:'模板卡型 '+want+' 当前平台无货，已回落 '+keys[0]};
+}
+function setRadio(name,val){
+  const r=document.querySelector('input[name='+name+'][value='+val+']');
+  if(r)r.checked=true;return !!r;
+}
+function setDeployMode(mode){
+  const r=document.querySelector('input[name=dm][value='+mode+']');
+  if(r)r.checked=true;
+  const on=document.getElementById('mc-'+mode),off=document.getElementById('mc-'+(mode==='mount'?'image':'mount'));
+  if(on)on.classList.add('on');
+  if(off)off.classList.remove('on');
+}
+/* 单角色资源：卡型 → 卡数 → CPU/内存（模板给的是每卡基准，需乘卡数） */
+function applyRoleRes(t,key,role,warn){
+  const r=(t.resource||{})[key];
+  if(!r||!ROLES[role])return '';
+  const g=mapGpu(r.platform_id);
+  if(g.warn)warn.push(role+'：'+g.warn);
+  const gpuSel=document.getElementById(ROLES[role].gpu);
+  ensureOpt(gpuSel,g.v);if(gpuSel&&g.v)gpuSel.value=g.v;
+  const n=Math.max(1,parseInt(r.gpu_count,10)||1);
+  const tpSel=document.getElementById(ROLES[role].tp);
+  ensureOpt(tpSel,n);if(tpSel)tpSel.value=String(n);
+  /* tp_options 若不含推荐卡数，说明模板允许的档位与推荐值不一致，提示但不阻断 */
+  const opts=(r.tp_options||[]).map(String);
+  let cpu=0,mem=0;
+  if(r.cpu_per_gpu){cpu=Math.ceil(n*parseFloat(r.cpu_per_gpu));document.getElementById(ROLES[role].cpu).value=cpu}
+  if(r.memory_gi_per_gpu){mem=Math.ceil(n*parseFloat(r.memory_gi_per_gpu));document.getElementById(ROLES[role].mem).value=mem}
+  return (g.v||'-')+' ×'+n+' 卡 · CPU '+cpu+' · 内存 '+mem+'Gi';
+}
+function applyRouting(rt){
+  const s=String(rt||'');
+  SCHED.sa=/session-affinity/.test(s);
+  SCHED.pc=/prefix-cache/.test(s);
+  const lb=/least-request/.test(s)?'least-request':(/random/.test(s)?'random':'least-token');
+  ['lbAlgo','dLB'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&[...el.options].some(o=>o.value===lb))el.value=lb;
+  });
+}
+function applyTemplate(){
+  const id=v('tpl');
+  /* 无可用模板时给出提示并禁用编辑入口，避免打开一个不属于当前卡型号的模板 */
+  const empty=document.getElementById('tplEmpty');if(empty)empty.classList.toggle('hide',!useTpl||!!id);
+  const btn=document.getElementById('tplEditBtn');if(btn)btn.disabled=!id;
+  if(!id||!TEMPLATES[id]){TPL=null;TPL_WARN=[];syncGpuOpts();render();return}
+  /* 重新选中模板视为回到该模板的原始定义，丢弃上一次的编辑 */
+  TPL_EDIT[id]=false;
+  document.getElementById('tplFlag').classList.add('hide');
+  applyTemplateObj(TEMPLATES[id]);
+}
+/* 把一份模板对象铺到页面上：模板库里的原始对象、弹窗编辑后的对象都走这里 */
+function applyTemplateObj(t){
+  const warn=[];
+  TPL=t;
+  TOPT=t.multi_node?'multi-node':'single-node';
+
+  /* 1) 平台已由第一步选定，模板只校验适用范围，不回写页面选择 */
+  const scopes=(t.platform_scope||[]).map(x=>String(x).toUpperCase());
+  if(scopes.length&&scopes.indexOf('*')<0&&scopes.indexOf(platKey().toUpperCase())<0)
+    warn.push('模板适用平台 '+t.platform_scope.join(' / ')+' 不含当前平台 '+plat().label);
+  syncOptions();
+  /* 平台没变时 syncOptions 不重跑，资源区卡型仍需按新模板刷一次 */
+  syncGpuOpts();
+
+  /* 2) 引擎 */
+  const engList=(plat().engines||Object.keys(ENGS));
+  if(engList.indexOf(t.engine)>=0){
+    document.getElementById('engine').value=t.engine;
+    setSeg('engOpts',t.engine);
+  }else warn.push('模板引擎 '+t.engine+' 不在 '+plat().label+' 可选范围');
+  refreshImages();
+
+  /* 3) 模型：模板只给模型标识，版本按模板引擎与当前平台架构匹配，避免跨架构误选 */
+  const mo=mapModel(t.model);
+  if(mo.v){
+    document.getElementById('algName').value=mo.v;
+    const vs=modelVersOf(mo.v);
+    const hit=vs.find(x=>x.arch===plat().acc&&x.engine===t.engine)||vs.find(x=>x.arch===plat().acc)||vs[0];
+    MODEL_VER[mo.v]=hit?hit.ver:'';
+    syncModelPickUI();
+    /* 版本决定镜像运行时后缀，模型段之后重算一次预置镜像候选 */
+    refreshImages();
+  }else warn.push(mo.warn);
+
+  /* 4) 权重装载方式：pvc / hostpath → 挂载文件，image → 镜像文件 */
+  const mount=(t.weight_source||'pvc')!=='image';
+  setDeployMode(mount?'mount':'image');
+
+  /* 5) 部署形态 */
+  const shapeVal=['off','static','dynamic'].indexOf(t.default_shape)>=0?t.default_shape:'off';
+  setRadio('shape',shapeVal);
+  const pd=shapeVal!=='off';
+
+  /* 6) 资源（按形态取 single 或 pd_prefill/pd_decode） */
+  if(pd){
+    applyRoleRes(t,'pd_prefill','prefill',warn);
+    applyRoleRes(t,'pd_decode','decode',warn);
+  }else{
+    applyRoleRes(t,'single','inference',warn);
+  }
+
+  /* 7) 副本：default_replicas 的键直接对应角色名（PD 分组固定为 1，不再从模板读） */
+  const rep=t.default_replicas||{},repOf=r=>(rep[r]!==undefined?rep[r]:rep['pd_'+r]);
+  if(pd){
+    if(repOf('prefill')){document.getElementById('repP').value=repOf('prefill');document.getElementById('minP').value=repOf('prefill')}
+    if(repOf('decode')){document.getElementById('repD').value=repOf('decode');document.getElementById('minD').value=repOf('decode')}
+  }else if(rep.inference){
+    document.getElementById('rep').value=rep.inference;
+  }
+
+  /* 8) KV 后端：高级设置已移除，KV 传输后端固定为 nixl，不再回写控件 */
+
+  /* 9) 调度策略默认值 */
+  applyRouting(t.default_routing);
+
+  /* 10) 命令与环境变量按模板参数重算（模板的 args/env 优先级高于页面默认） */
+  edited={inference:false,prefill:false,decode:false};
+  MODEL_PATH_EDIT={inference:false,prefill:false,decode:false};
+  ENV_EDIT={inference:false,prefill:false,decode:false};
+
+  TPL_WARN=warn;TPL_SHAPE=shapeVal;
+  render();
+}
+/* 形态被手动切换时，把模板里对应那一套资源重新填回去，避免出现“P/D 资源套在非 PD 上”。
+   自定义部署下不接管资源，用户改过什么就保留什么 */
+function syncTplShape(){
+  if(!useTpl||!TPL)return;
+  const s=shape();
+  if(TPL_SHAPE===s)return;
+  TPL_SHAPE=s;
+  const rep=TPL.default_replicas||{},repOf=r=>(rep[r]!==undefined?rep[r]:rep['pd_'+r]);
+  if(s==='off'){
+    applyRoleRes(TPL,'single','inference',[]);
+    if(rep.inference)document.getElementById('rep').value=rep.inference;
+  }else{
+    applyRoleRes(TPL,'pd_prefill','prefill',[]);
+    applyRoleRes(TPL,'pd_decode','decode',[]);
+    if(repOf('prefill')){document.getElementById('repP').value=repOf('prefill');document.getElementById('minP').value=repOf('prefill')}
+    if(repOf('decode')){document.getElementById('repD').value=repOf('decode');document.getElementById('minD').value=repOf('decode')}
+  }
+  /* 资源变了，命令里的 TP/端口要重算，未手动编辑过的命令应刷新 */
+  edited={inference:false,prefill:false,decode:false};
+  ENV_EDIT={inference:false,prefill:false,decode:false};
+}
+
+/* ============ 部署模板：模式切换 / 预览编辑 ============ */
+let useTpl=false, TD=null, TOPT='single-node';
+const TPL_EDIT={};
+/* 部署场景 → 三个档位参数：低延迟收紧并发与显存占用换更稳的 TTFT，均衡放大吞吐 */
+const SCENE_ARG={
+  low:{single:{'--gpu-memory-utilization':0.85,'--max-num-seqs':128,'--max-num-batched-tokens':8192},
+       pre:{'--gpu-memory-utilization':0.85,'--max-num-seqs':64,'--max-num-batched-tokens':16384},
+       dec:{'--gpu-memory-utilization':0.90,'--max-num-seqs':128,'--max-num-batched-tokens':4096}},
+  balanced:{single:{'--gpu-memory-utilization':0.90,'--max-num-seqs':256,'--max-num-batched-tokens':8192},
+       pre:{'--gpu-memory-utilization':0.90,'--max-num-seqs':128,'--max-num-batched-tokens':16384},
+       dec:{'--gpu-memory-utilization':0.90,'--max-num-seqs':256,'--max-num-batched-tokens':8192}}
+};
+function cfgMode(){const r=document.querySelector('input[name=cmode]:checked');return r?r.value:'tpl'}
+function setCfgMode(){
+  useTpl=cfgMode()==='tpl';
+  show('tplRow',useTpl);
+  if(!useTpl)show('tplEmpty',false);
+  /* 模板部署的引擎由模板决定；自定义部署才需要在这里选引擎 */
+  show('engRow',!useTpl);
+  /* 模板部署时 PD 形态由模板的 default_shape 决定，不允许在页面上改 */
+  syncPdLock();
+  /* 从模板切到自定义时保留已带出的字段，只是不再写 template-id 注解 */
+  if(useTpl){syncTplForSpec();render()}else{syncGpuOpts();render()}
+}
+/* 模版部署 → PD 分离单选置灰，避免页面与模板形态打架 */
+function syncPdLock(){
+  const lock=useTpl;
+  document.querySelectorAll('input[name=shape]').forEach(r=>{
+    r.disabled=lock;
+    const l=r.closest('label');
+    if(l)l.classList.toggle('dis',lock);
+  });
+  const tip=document.getElementById('shapeLockTip');
+  if(tip)tip.classList.toggle('hide',!lock);
+}
+/* 模板里的 platform_id 可能是卡型（H200）也可能是平台（B300），统一收敛成当前平台下的卡型键 */
+function rolePlat(t,key){
+  const r=(t.resource||{})[key]||(t.resource||{}).single||{};
+  const want=String(r.platform_id||'');
+  const keys=Object.keys(plat().gpus||{});
+  if(!keys.length)return '';
+  const prefix=want.replace(/-\d+[GT]$/,'');
+  return keys.find(k=>k===want)||keys.find(k=>k.indexOf(prefix)===0||k.split('-')[0]===prefix)||keys[0];
+}
+function gpuLabel(k){return (plat().gpus||{})[k]||k||'—'}
+/* 打开/重置弹窗时把模板卡型收敛到当前平台的卡型号；模板指向平台外的卡型号时回落并提示 */
+function tdGpuOf(tpl){
+  const cards=Object.keys(plat().gpus||{}),note=[];
+  const pick=(key,label)=>{
+    const raw=rolePlat(tpl,key),v=(raw&&cards.indexOf(raw)>=0)?raw:(cards[0]||raw||'');
+    if(raw&&raw!==v)note.push('模板'+label+'卡型 '+gpuLabel(raw)+' 不属于平台 '+platKey()+'，已回落 '+gpuLabel(v));
+    return v;
+  };
+  const gpuS=pick('single',''),gpuP=pick('pd_prefill',' Prefill 侧'),gpuD=pick('pd_decode',' Decode 侧');
+  return {gpuS,gpuP,gpuD,note};
+}
+function openTpl(){
+  const id=v('tpl'),base=TEMPLATES[id];
+  /* 下拉已指向别的模板时以模板库为准，避免把上一个模板的编辑状态带过来 */
+  const cur=(TPL&&(!id||TPL.template_id===id))?TPL:(base||TPL);
+  if(!cur)return;
+  const gp=tdGpuOf(cur);
+  TD={id:v('tpl'),base:JSON.parse(JSON.stringify(base)),
+      engine:cur.engine||'vllm',
+      shape:cur.default_shape==='dynamic'?'dynamic':(cur.default_shape==='off'?'off':'static'),
+      scene:cur.scene||'balanced',sceneOrig:base.scene||'balanced',
+      spec:cur.spec_decode||'off',hcache:cur.hicache||'off',
+      gpuNote:gp.note,
+      gpuS:gp.gpuS,gpuP:gp.gpuP,gpuD:gp.gpuD};
+  fillTd();
+  document.getElementById('maskTpl').classList.add('open');
+}
+function closeTpl(){TD=null;document.getElementById('maskTpl').classList.remove('open')}
+/* 只读项展示：由所选部署模板决定，编辑页不可改 */
+const SHAPE_LABEL={off:'不开启',static:'静态 PD',dynamic:'动态 PD'};
+function roChip(text){return '<span class="rochip">'+(text||'—')+'</span>'}
+function fillTd(){
+  document.getElementById('tdEngine').innerHTML=roChip((ENGS[TD.engine]||{}).label||TD.engine);
+  document.getElementById('tdShape').innerHTML=roChip(SHAPE_LABEL[TD.shape]||TD.shape);
+  document.getElementById('tdScene').innerHTML=roChip(SCENE_LABEL[TD.scene]||TD.scene);
+  setSeg('tdSpec',TD.spec);setSeg('tdHicache',TD.hcache);
+  renderTdGpu();renderTdPreview();
+}
+/* 横铺选项组的按钮生成：cur 命中即高亮 */
+function optBtns(list,cur,fn){
+  return list.map(x=>'<button type="button" data-v="'+x.v+'"'+(x.v===cur?' class="on"':'')+
+    ' onclick="'+fn+'(\''+x.v+'\')">'+x.t+'</button>').join('');
+}
+function setSeg(id,val){
+  const box=document.getElementById(id);
+  if(box)[...box.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.v===val));
+}
+function setTdShape(v){TD.shape=v;setSeg('tdShape',v);renderTdGpu();renderTdPreview()}
+function setTdScene(v){TD.scene=v;setSeg('tdScene',v);renderTdPreview()}
+function setTdEngine(v){TD.engine=v;setSeg('tdEngine',v);renderTdPreview()}
+function setTdSpec(v){TD.spec=v;setSeg('tdSpec',v);renderTdPreview()}
+function setTdHicache(v){TD.hcache=v;setSeg('tdHicache',v);renderTdPreview()}
+/* 卡型号只读：由第一步「适配平台」决定，模版不承担卡型选择；
+   同平台内 P/D 卡型号一致时只显示一枚，不同则如实显示两枚，不改写、不合并 */
+function renderTdGpu(){
+  const box=document.getElementById('tplGpuBox');
+  if(!box)return;
+  const cards=Object.keys(plat().gpus||{}),used=[];
+  const add=(k,lbl)=>{if(k&&used.every(x=>x.k!==k))used.push({k:k,lbl:lbl})};
+  if(TD.shape!=='off'){add(TD.gpuP,'Prefill');add(TD.gpuD,'Decode')}
+  else add(TD.gpuS,'');
+  if(!used.length)cards.forEach(k=>add(k,''));
+  box.innerHTML='<div class="gchips">'+used.map(x=>
+      '<span class="gchip'+(cards.indexOf(x.k)>=0?' on':'')+'">'+gpuLabel(x.k)+(x.lbl?'<em>'+x.lbl+'</em>':'')+'</span>'
+    ).join('')+'</div>'+
+    '<span class="q" title="卡型号由第一步「适配平台」决定，模版内不可更改；出现两枚表示该模版 Prefill / Decode 用了不同卡型">?</span>';
+}
+/* 草稿 → 模板对象：补齐未启用的那一侧，场景参数覆盖到三份 args 上 */
+function tdToTemplate(){
+  const t=JSON.parse(JSON.stringify(TD.base));
+  t.engine=TD.engine;t.scene=TD.scene;t.spec_decode=TD.spec;t.hicache=TD.hcache;
+  t.multi_node=false;
+  t.default_shape=(TD.shape==='static'||TD.shape==='dynamic')?TD.shape:'off';
+  /* 适用范围按平台记：模版可跨平台发布，P/D 卡型号仍按角色各存一份 */
+  t.platform_scope=[...new Set([TD.gpuS,TD.gpuP,TD.gpuD].filter(Boolean).map(cardOwner).filter(Boolean))];
+  if(!t.platform_scope.length)t.platform_scope=[platKey()];
+  const R=t.resource=t.resource||{};
+  if(!R.single)R.single=Object.assign({},R.pd_prefill||R.pd_decode||{});
+  if(!R.pd_prefill)R.pd_prefill=Object.assign({},R.single);
+  if(!R.pd_decode)R.pd_decode=Object.assign({},R.single);
+  R.single.platform_id=TD.gpuS;R.pd_prefill.platform_id=TD.gpuP;R.pd_decode.platform_id=TD.gpuD;
+  const A=t.args=t.args||{};
+  if(!A.single)A.single=Object.assign({},A.pd_prefill||{});
+  if(!A.pd_prefill)A.pd_prefill=Object.assign({},A.single);
+  if(!A.pd_decode)A.pd_decode=Object.assign({},A.single);
+  const S=SCENE_ARG[TD.scene]||SCENE_ARG.balanced;
+  /* 只有用户真的切了场景才覆盖模板原有参数，否则打开弹窗不做修改就会改掉模板里的调优值 */
+  if(TD.scene!==TD.sceneOrig){
+    A.single=Object.assign({},A.single,S.single);
+    A.pd_prefill=Object.assign({},A.pd_prefill,S.pre);
+    A.pd_decode=Object.assign({},A.pd_decode,S.dec);
+  }
+  /* env 与 args/resource 同构，同样补齐三份；缺失角色沿用 single */
+  if(t.env&&typeof t.env.single!=='object'&&typeof t.env.pd_prefill!=='object')t.env={single:t.env};
+  const E=t.env=t.env||{};
+  if(!E.single)E.single=Object.assign({},E.pd_prefill||E.pd_decode||{});
+  if(!E.pd_prefill)E.pd_prefill=Object.assign({},E.single);
+  if(!E.pd_decode)E.pd_decode=Object.assign({},E.single);
+  if(TD.spec==='draft'&&!t.draft_model)t.draft_model='/models/draft-model';
+  return t;
+}
+/* 预览用的 ctx：全部取自草稿，不碰页面状态 */
+function tdCtx(t,role){
+  const pd=t.default_shape!=='off';
+  const key=role==='inference'?'single':(role==='prefill'?'pd_prefill':'pd_decode');
+  const res=(t.resource&&t.resource[key])||(t.resource&&t.resource.single)||{};
+  const tp=(res.tp_options&&res.tp_options[0])||res.gpu_count||8;
+  const m=(t.args&&t.args[key])||{};
+  const pick=(flag,dft)=>{
+    const names=FLAG_ALIAS[flag]||[flag];
+    for(let i=0;i<names.length;i++){const x=m[names[i]];if(x!==undefined&&x!=='')return x}
+    return dft;
+  };
+  const eng=t.engine,bDft=(pd&&role==='prefill')?16384:(eng==='sglang'?2048:8192);
+  return {eng,role,pd,model:t.mount_path||'/<model>',served:v('served')||'model',tp,
+    port:8000,
+    kv:t.default_kv_backend||'nixl',kvCfg:kvCfgOf(t.default_kv_backend||'nixl',role),
+    ctxLen:pick('--max-model-len',32768),dtype:t.dtype||'bf16',
+    gmu:fmtRatio(pick('--gpu-memory-utilization',pd&&role==='prefill'?0.85:0.90)),
+    seqs:pick('--max-num-seqs',pd&&role==='prefill'?64:256),
+    batched:pick('--max-num-batched-tokens',bDft),
+    extras:extrasOf(t)};
+}
+function specId(gpu,n,side){
+  return String(gpu||'gpu').toLowerCase().replace(/-/g,'.')+'.'+n+'x'+(side?'.'+side:'');
+}
+function renderTdPreview(){
+  const t=tdToTemplate(),pd=t.default_shape!=='off';
+  const roles=pd?['prefill','decode']:['inference'];
+  document.getElementById('tplCmd').textContent=roles.map(r=>{
+    const head=pd?('# '+(r==='prefill'?'Prefill 侧':'Decode 侧')+'\n'):'';
+    return head+composeCmd(tdCtx(t,r));
+  }).join('\n\n');
+  document.getElementById('tplSpec').innerHTML=roles.map(r=>{
+    const key=r==='inference'?'single':(r==='prefill'?'pd_prefill':'pd_decode');
+    const res=(t.resource||{})[key]||{};
+    const n=parseInt(res.gpu_count,10)||0;
+    const cpu=Math.ceil(n*(parseFloat(res.cpu_per_gpu)||0));
+    const mem=Math.ceil(n*(parseFloat(res.memory_gi_per_gpu)||0));
+    const roleTag=pd?(r==='prefill'?'Prefill · ':'Decode · '):'';
+    return '<div class="chip">'+roleTag+'单副本 <b>'+n+' 卡 · '+cpu+' C · '+mem+' Gi · '+(t.rps||0)+' RPS</b></div>';
+  }).join('');
+  const h=[];
+  const raw=TEMPLATES[TD.id]||{};
+  if(pd&&!(raw.resource||{}).pd_prefill)h.push('该模板未定义 PD 资源，已按单角色资源复制');
+  if(pd&&!(TD.base.env||{}).pd_prefill)h.push('该模板未定义 P/D 环境变量，已按单角色 env 复制');
+  if(TD.shape==='dynamic')h.push('动态 PD：P/D 副本由平台 PodAutoscaler 弹性伸缩');
+  if(TD.hcache!=='off'&&TD.engine==='vllm')h.push('vLLM 无 --hicache：L1+L2 用 OffloadingConnector（CPU tier），+L3 用 TieringOffloadingSpec/LMCache；与 PD 共用 --kv-transfer-config，需 MultiConnector');
+  if(pd&&TD.gpuP!==TD.gpuD)
+    h.push('该模版为异构 PD（Prefill '+gpuLabel(TD.gpuP)+' / Decode '+gpuLabel(TD.gpuD)+'），两侧卡型由模版各自定义');
+  (TD.gpuNote||[]).forEach(n=>h.push(n));
+  document.getElementById('tplHint').textContent=h.join('；');
+}
+function saveTd(){
+  const id=TD.id,t=tdToTemplate();
+  TOPT=t.multi_node?'multi-node':'single-node';
+  TD=null;
+  document.getElementById('maskTpl').classList.remove('open');
+  TPL_EDIT[id]=true;
+  document.getElementById('tplFlag').classList.remove('hide');
+  applyTemplateObj(t);
+}
+function resetTd(){
+  const base=TEMPLATES[TD.id];
+  if(!base)return;
+  TD.base=JSON.parse(JSON.stringify(base));
+  TD.engine=base.engine;
+  TD.shape=base.default_shape==='dynamic'?'dynamic':(base.default_shape==='off'?'off':'static');
+  TD.scene=base.scene||'balanced';TD.sceneOrig=base.scene||'balanced';
+  TD.spec=base.spec_decode||'off';TD.hcache=base.hicache||'off';
+  const gp=tdGpuOf(base);
+  TD.gpuS=gp.gpuS;TD.gpuP=gp.gpuP;TD.gpuD=gp.gpuD;
+  TD.gpuNote=gp.note;
+  fillTd();
+}
+function copyTd(){
+  const txt=document.getElementById('tplCmd').textContent;
+  const done=()=>{document.getElementById('tplHint').textContent='命令已复制'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
+  else{
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(err){}
+    ta.remove();done();
+  }
+}
+
+/* ============ 渲染 ============ */
+function render(){
+  syncOptions();refreshImages();
+  syncTplShape();syncPdLock();
+  renderTagShow();
+  /* 对外模型名跟随所选模型，不单独暴露输入 */
+  const sv=document.getElementById('served');if(sv)sv.value=modelOf().name;
+  const sw=document.getElementById('swPd');if(sw)sw.classList.toggle('on',PD_ON);
+  const rs=document.getElementById('swRoll');if(rs)rs.classList.toggle('on',ROLL_ON);
+  show('rollTools',ROLL_ON);
+  const pS=document.getElementById('popSurge'),pU=document.getElementById('popUnavail');
+  if(pS)pS.textContent=Math.max(0,num('updSurge',1))+((v('updSurgeU')||'n')==='p'?'%':' 个');
+  if(pU)pU.textContent=Math.max(0,num('updUnavail',0))+((v('updUnavailU')||'n')==='p'?'%':' 个');
+  activeRoles().forEach(syncImgModeUI);
+  const P=plat(),pd=isPD(),dyn=isDyn();
+
+  show('cfg-single',!pd);show('cfg-pd',pd);
+  show('cmd-single',!pd);show('cmd-pd',pd);
+  syncTabs();
+  syncSchedUI();
+
+  /* 基础信息只保留模板带出时的回落告警，正常情况不显示任何说明条 */
+  const bw=document.getElementById('baseWarn');
+  if(useTpl&&TPL&&TPL_WARN.length){bw.className='okbar';bw.innerHTML='⚠ '+TPL_WARN.join('；')}
+  else{bw.className='okbar hide';bw.innerHTML=''}
+  if(!pd)document.getElementById('cmdB').textContent=edited.inference?'已手动编辑':'平台默认命令';
+  if(pd){
+    document.getElementById('cmdPB').textContent=edited.prefill?'已手动编辑':'平台默认命令';
+    document.getElementById('cmdDB').textContent=edited.decode?'已手动编辑':'平台默认命令';
+  }
+
+  /* 模型路径由挂载路径自动推导，命令、摘要和 YAML 使用同一份完整路径 */
+  activeRoles().forEach(syncCommand);
+  /* 环境变量：未手动改过的角色按平台/模板默认值刷新，再渲染编辑器 */
+  syncEnv();
+  activeRoles().forEach(renderEnvList);
+  /* 健康检查：同步各角色探针状态并刷新开关/摘要 */
+  syncHC();
+  renderHcRows();
+  renderPool();
+
+  const errs=allErrors();
+  const total=activeRoles().reduce((a,r)=>a+roleCards(r),0);
+  const summary='适配平台 '+P.label+'（'+accelSpecOf()+'）  |  节点 '+v('center')+' / '+v('node')+'  |  模型 '+modelArg(activeRoles()[0])+
+  '  |  加速器合计 '+total+' 卡  |  '+({off:'PD 不开启',static:'静态 PD'})[shape()]+
+    (ROUTE_SEL?'  |  智能路由 '+ROUTE_SEL:'')+
+    '  |  roles '+activeRoles().length+'  |  镜像 '+imageOf(activeRoles()[0]);
+
+  let y=(ROUTE_SEL)?'# LLM 智能路由：'+ROUTE_SEL+'\n':'';
+  y+='# namespace 由平台按所选部署集群自动归属，页面不暴露\n'+
+    (isPD()
+      ? '# Prefill 调度链：'+schedChain().map(x=>x.key).join(' > ')+' → prefillScorePolicy='+prefillPolicy()+'\n'+
+        '# Decode 调度策略：'+(LB_LABEL[decodeChoice()]||decodeChoice())+' → decodeScorePolicy='+decodePolicy()+'\n'+
+        '# （PD 形态 routingStrategy 恒为 pd；链其余层由平台网关按 maas.platform/scheduling-params 生效）\n'
+      : '# 调度链：'+schedChain().map(x=>x.key).join(' > ')+
+        '（aibrix 网关只执行链首 routingStrategy，其余层由平台网关按 maas.platform/scheduling-params 生效）\n')+
+    dump(buildCR(),0).join('\n');
+  if(dyn){
+    y+='\n\n# 弹性策略（平台侧独立 PodAutoscaler，非 StormService 字段）';
+    activeRoles().forEach(r=>{
+      const rg=roleRange(r);
+      y+='\n# '+r+': '+rg[0]+'–'+rg[1]+' 副本，按'+(r==='prefill'?'等待队列长度':'KV Cache 使用率')+'扩容';
+    });
+  }
+  return y;
+}
+
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+  el.addEventListener('input',()=>{
+    ['inference','prefill','decode'].forEach(r=>{
+      if(el.id===ROLES[r].cmd)edited[r]=true;
+      if(el.id===ROLES[r].model)MODEL_PATH_EDIT[r]=true;
+      if(el.id===ROLES[r].mount)MODEL_PATH_EDIT[r]=false;
+    });
+    render();
+  });
+  el.addEventListener('change',render);
+});
+fillSelect('platform',platList().map(p=>[p.v,p.label]));
+setModelSrc();
+/* ============ 克隆 / 更新 意图：与全新部署区分 ============ */
+const deployQuery=new URLSearchParams(location.search);
+const DEPLOY_MODE=deployQuery.has('update')?'update':(deployQuery.has('clone')?'clone':'create');
+const INTENT_NAME=deployQuery.get('update')||deployQuery.get('clone')||'';
+/* 列表页演示服务的标签口径：克隆 / 更新时回显到服务标签 */
+const CLONE_TAGS={
+  'qwen25-72b-instruct':['生产','LLM'],
+  'deepseek-v3-chat':['生产'],
+  'qwen25-32b-instruct':['测试'],
+  'glm-45-air':['灰度'],
+  'llama31-70b-instruct':['归档'],
+  'qwen25-7b-instruct':['开发'],
+  'inference-router':['网关'],
+  'qwen25-72b-pd':['PD分离'],
+  'deepseek-v3-pd':['PD分离'],
+  'qwen25-32b-pd':['PD分离'],
+  'llama31-70b-pd':['PD分离'],
+  'shared-kvcache-service':['缓存']
+};
+/* 冻结字段：只置灰禁用，不再逐字段加说明文案 */
+function freezeField(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.classList.add('froze');el.disabled=true;
+  const row=el.closest('.f');if(row)row.classList.add('frozen');
+}
+function applyDeployMode(){
+  if(DEPLOY_MODE==='clone'){
+    /* 克隆：继承原服务配置，但服务名称必须换新，默认加 clone 后缀 */
+    document.title='克隆服务 · 星辰MaaS平台';
+    document.getElementById('crumbAction').textContent='克隆服务';
+    document.getElementById('pageTitle').textContent='克隆模型在线服务';
+    const nameEl=document.getElementById('name');
+    nameEl.value=(nameEl.value||INTENT_NAME).replace(/-clone(-\d+)?$/,'')+'-clone';
+    /* 模型身份继承不可改；推理中心与部署集群可重新选择（克隆可落到别的中心） */
+    freezeField('algName');
+  }else if(DEPLOY_MODE==='update'){
+    /* 更新：模型与节点（服务身份）不可改，其余资源配置可调 */
+    document.title='更新服务 · 星辰MaaS平台';
+    document.getElementById('crumbAction').textContent='更新服务';
+    document.getElementById('pageTitle').textContent='更新模型在线服务';
+    freezeField('name');
+    freezeField('algName');
+    freezeField('platform');
+    freezeField('center');
+    freezeField('node');
+    document.getElementById('name').readOnly=true;
+    /* 更新模式回显源服务名（默认值为空，不预填演示名） */
+    document.getElementById('name').value=INTENT_NAME;
+  }
+  /* 克隆 / 更新：回显源服务已有标签（值留空，可继续编辑） */
+  if(INTENT_NAME&&CLONE_TAGS[INTENT_NAME])SVC_TAGS=CLONE_TAGS[INTENT_NAME].map(t=>({k:t,v:''}));
+  render();
+}
+applyDeployMode();
+gotoStep(2);
+/* LLM 智能路由下拉填充演示路由 */
+
+</script>
+</body>
+</html>

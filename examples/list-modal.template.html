@@ -47,7 +47,7 @@
             </tbody>
             <tbody id="projects-rows" hidden>
               <tr data-members="lin">
-                <td><div class="biz-name">北岸演示站</div><div class="hint biz-member-summary"></div></td><td><span class="tag green" data-status="active">进行中</span></td>
+                <td><div class="biz-name">北岸演示站</div><div class="hint biz-member-summary"></div></td><td><span class="tag blue" data-status="active">进行中</span></td>
                 <td><button class="btn link" type="button" id="edit-north" data-modal-open="edit-project">编辑</button></td>
               </tr>
               <tr data-members="chen qiao">
@@ -383,7 +383,7 @@
       const tag = editingRow.querySelector('.tag');
       tag.dataset.status = draft.status;
       tag.textContent = statusInput.selectedOptions[0].textContent;
-      tag.classList.toggle('green', draft.status === 'active');
+      tag.classList.toggle('blue', draft.status === 'active');
       tag.classList.toggle('gray', draft.status === 'paused');
       editingRow.dataset.members = draft.members;
       renderMemberSummary(editingRow);

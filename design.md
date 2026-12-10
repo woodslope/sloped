@@ -1,6 +1,6 @@
 # design.md — 组件库设计规范（AI 生成页面的权威源）
 
-> 版本 v1.7.10（2026-12-08）｜ 配套实现：《组件库设计规范.html》（同目录）｜ 复用模式：**快照模式**
+> 版本 v1.7.12（2026-12-09）｜ 配套实现：《组件库设计规范.html》（同目录）｜ 复用模式：**快照模式**
 
 本文件与《组件库设计规范.html》是同一份规范的两个视图：本文件供 AI 阅读与检索，组件库 HTML 是视觉实现与人工验收场。**两者冲突时以组件库 HTML 的 `[DESIGN-TOKENS]` / `[COMPONENTS-CSS]` 标记区实现为准，并把差异视为需要修复同步的 BUG。**
 
@@ -56,6 +56,8 @@
 
 **不直观先改设计，不加说明**。替代顺序：信息层级 → 分组 → 列名/字段标签 → 默认值 → 占位符 → 即时校验 → 状态色 → Tooltip / 示例 / 展开区。降级到文字时，每区块常驻辅助说明 ≤1 句，且不得与标题、字段标签、按钮文案重复。
 
+**反馈放在哪里**：字段值不对，错误紧跟该字段；只影响某一区块的风险或状态用 Alert；整个任务的结果或当前无法继续的原因用 Result。没有可执行的下一步，就不放按钮。
+
 **空态与异常态**只写「发生了什么 + 下一步做什么」，不解释原因和原理。
 
 **设计理由与实现备注**写在交付说明里，不得进入页面 DOM（含 HTML 注释与隐藏元素）。
@@ -82,7 +84,8 @@
 - [ ] 圆角、间距、阴影、字号、字重全部使用对应 token
 - [ ] 所有 class 仅来自 §4 注册表，或以 `.biz-` 开头的本页业务类
 - [ ] 业务样式未覆盖/复用组件类名（.biz-* 与组件类零交集）
-- [ ] 表格状态列用 `.tag` 语义色，操作列用 `.btn link`
+- [ ] 同一业务状态跨页用同一配色；状态文字在灰度下也能理解。普通导航用默认 `.text-link`，表格行内动作使用 `.btn link`，不让动作颜色替代结果状态
+- [ ] 可复制模板不带静态悬停、按下、聚焦样本或 `#panel-*` 画廊跳转；真实样例用实际控件和真实交互呈现状态
 - [ ] ≥4 列宽数据表外包 `.table-wrap`（v1.6.6：横向滚动只发生在表格上，卡片标题与说明不跟着位移）
 - [ ] 文件零外部依赖（无 CDN、无外链字体图片），双击可开
 - [ ] 随机删掉页面上半数说明性文字后，核心任务仍可完成；删了就走不下去的，回去改 UI 而不是补文案
@@ -135,7 +138,7 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 3. 按钮、标签和输入控件用 2px（`--radius-sm`），菜单和对话框用 4px（`--radius-md`），普通卡片用 8px（`--radius-lg`）。
 4. 默认控件高 32px；按钮 `sm/md/lg` 分别为 24/32/36px，对应设计稿的迷你/中/大。大号输入框为 36px。
 5. 字号以 12/14/16 三档为主，字重 400/500/600，避免 700 泛用
-6. 状态标签用浅底与深语义文字（`*-light` 底 + `*-text` 字），不只靠颜色传达状态。
+6. 状态标签用浅底与深语义文字（`*-light` 底 + `*-text` 字），「进行中」用蓝、「已完成」用绿、「已暂停」用灰，需关注用橙，失败用红。危险操作成功后仍用成功反馈，不沿用操作的危险色。
 7. 输入控件默认灰底，悬停加深；聚焦切白底并显示描边。保留键盘焦点环和错误文案。
 8. 微交互约 150ms；禁用控件不响应悬停。
 
@@ -290,7 +293,7 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
   <div class="block">
     <div class="row" style="justify-content:space-between;margin-bottom:var(--sp-4)">
       <div class="input-wrap">
-        <span class="prefix">🔍</span>
+        <span class="prefix icon-svg arco-icon sm" data-arco-icon="search" aria-hidden="true"></span>
         <input type="text" class="input" placeholder="搜索项目">
       </div>
       <button class="btn md primary">新建项目</button>
@@ -364,21 +367,21 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 | 行排布 | `.row` | flex 横排、居中、自动换行，gap 12px；两端对齐叠 `.flex-between`；需要其他间距时在 `.biz-*` 里覆盖 gap，勿写行内 `gap` |
 | 列排布 | `.col` | flex 纵排，gap 16px |
 | 正文 / 辅助文字 | `.text-body` / `.hint` | 默认正文 14px；样例名称用正文档，不当小节标题。变量、规格值等辅助信息用 12px/400 三级文字色；只写用户需要的口径/后果，不写功能讲解。 |
-| 图标底座 | `.icon` | 30px 浅灰底圆角块，放 emoji/字符；尺寸可内联覆盖 |
+| 图标底座 | `.icon` | 30px 浅灰底圆角块，功能图标内嵌 SVG；尺寸可内联覆盖 |
 | 代码块 | `.code-wrap > .code-copy-btn + .code` | 展示 HTML 模板/命令时使用；内嵌代码须转义 `&lt;` `&gt;` |
 
 ### 4.2 通用组件
 
 | 组件 | 类名 API | 模板 | 关键禁忌 |
 |---|---|---|---|
-| 按钮 Button | `.btn` + 尺寸 `sm/md/lg` + 类型 `primary/default/secondary/danger/outline/outline.danger/dashed/link` + 修饰 `block/group/icon-only/loading` | #panel-btn | primary 每屏 1 个；danger 需二次确认；表格行内用 `sm link`；default 为灰底，secondary 为浅蓝底，outline 为主色描边，危险描边走 `.outline.danger`；`.icon-only` 须 aria-label；`.loading` 在业务处理开始前同步加上，结束后在 `finally` 中移除；组件拦截加载期间的重复激活（包括提交按钮的表单事件），不改变焦点；业务仍须防并发请求。variants: size ∈ {sm(24),md(32),lg(36)} × type ∈ {primary,default,secondary,danger,outline,outline.danger,dashed,link} × state ∈ {default,hover,active,focus-visible,disabled,loading} × modifier ∈ {block,group,icon-only}；`disabled` 与 `.loading` 不叠加；画廊用中尺寸静态对照 8 种类型 × 6 种状态，另演示三个尺寸的可用/禁用及图标按钮的禁用/加载，实际使用复制「结构模板」；a11y: icon-only 须 aria-label，focus-visible 柔光环；加载时自动同步 `aria-busy` / `aria-disabled` |
+| 按钮 Button | `.btn` + 尺寸 `sm/md/lg` + 类型 `primary/default/secondary/danger/outline/outline.danger/dashed/link` + 修饰 `block/group/icon-only/loading` | #panel-btn | primary 每屏 1 个；danger 需二次确认；表格行内用 `sm link`；default 为灰底，secondary 为浅蓝底，outline 为主色描边，危险描边走 `.outline.danger`；`.icon-only` 须 aria-label；`.loading` 在业务处理开始前同步加上，结束后在 `finally` 中移除；组件拦截加载期间的重复激活（包括提交按钮的表单事件），不改变焦点；业务仍须防并发请求。variants: size ∈ {sm(24),md(32),lg(36)} × type ∈ {primary,default,secondary,danger,outline,outline.danger,dashed,link} × state ∈ {default,hover,active,focus-visible,disabled,loading} × modifier ∈ {block,group,icon-only}；`disabled` 与 `.loading` 不叠加；画廊用中尺寸静态对照 8 种类型 × 5 种状态（不单列键盘聚焦），另演示三个尺寸的可用/禁用及图标按钮的禁用/加载，实际使用复制「结构模板」；a11y: icon-only 须 aria-label，focus-visible 柔光环；加载时自动同步 `aria-busy` / `aria-disabled` |
 | 标签 Tag | `.tag` + `blue/green/orange/red/gray/purple/cyan/magenta`；`.solid/.bordered/.closable/.checkable` | #panel-tag | 浅底、实心、描边保留同一语义色；实心与描边不叠加，选中样式交由 `.checked` 控制，不给 `.checkable` 叠 `.solid`。variants: tone ∈ {blue,green,orange,red,gray,purple,cyan,magenta} × style ∈ {soft,solid,bordered}；mode ∈ {static,closable,checkable}；可选标签的选中值与可用性独立，关闭按钮也可独立禁用。a11y: 优先原生 `button type="button"`，`.tag-close` 必须有动作名称，`.checkable` 同步 `aria-pressed`；使用 `disabled` 阻止激活，兼容已用 `aria-disabled` 的旧标记 |
-| 徽标 Badge | `.badge-wrap > .icon + .badge-count` / `.badge-dot` / `.badge-status(.success/.warning/.danger/.info)` | #panel-badge | 调用方提供展示值：0 按产品需要省略角标或显式显示，超过 99 传入 `99+`；同一位置只选一种角标。variants: kind ∈ {count,text,dot,status}；status-color ∈ {success,warning,danger,info} 只对应状态点。a11y: 用文字或可访问名称表达数量或状态，不仅靠颜色 |
+| 徽标 Badge | `.badge-wrap > .icon + .badge-count` / `.badge-dot` / `.badge-status(.success/.warning/.danger/.info)` | #panel-badge | 示例在 `.icon` 底座内嵌 `.icon-svg`；调用方提供展示值：0 按产品需要省略角标或显式显示，超过 99 传入 `99+`；同一位置只选一种角标。variants: kind ∈ {count,text,dot,status}；status-color ∈ {success,warning,danger,info} 只对应状态点。a11y: 用文字或可访问名称表达数量或状态，不仅靠颜色 |
 | 开关 Switch | `.switch`(`.on`) + 尺寸 `.sm/.lg`；禁用 `:disabled` | #panel-switch | 交互已全局内置，禁止加内联 onclick；必须 `type="button"`；sm 36×20、默认 44×22、lg 52×28。variants: size ∈ {sm,md,lg} × value ∈ {on,off} × availability ∈ {enabled,disabled}；原生 `disabled` 保留开关值且禁止切换。a11y: `role="switch"`，用 `aria-label` / `aria-labelledby` 提供稳定名称，初始 `aria-checked` 与 `.on` 一致，交互时自动同步 |
-| 图标 Icon | `.icon-svg`（`.sm/.lg/.xl/.spin`）+ `.arco-icon[data-arco-icon]`；已有内联 SVG 写法仍兼容 | #panel-icon | 优先按面板名称引用 16 个内嵌 Arco 图标；颜色随父级。画廊可搜索并复制原始 SVG（原稿颜色不随项目 token 变化）；生成页用 `.arco-icon`，不引入在线资源。variants: size ∈ {sm,md,lg,xl} × mode ∈ {static,spin}；a11y: 装饰图标加 `aria-hidden="true"`，纯图标按钮必须有可访问名称 |
+| 图标 Icon | `.icon-svg`（`.sm/.lg/.xl/.spin`）+ `.arco-icon[data-arco-icon]`；已有内联 SVG 写法仍兼容 | #panel-icon | 优先按面板名称引用 16 个内嵌 Arco 图标；颜色随父级。画廊可搜索并复制原始 SVG（原稿颜色不随项目 token 变化）；生成页的功能图标使用 SVG，不用 Emoji。优先复用 `.arco-icon`，未收录的用内联 `.icon-svg`；不引入在线资源。variants: size ∈ {sm,md,lg,xl} × mode ∈ {static,spin}；a11y: 装饰图标加 `aria-hidden="true"`，纯图标按钮必须有可访问名称 |
 | 排版文本 Typography | `.text-display/h1/h2/title/body/caption` + `.text-secondary/tertiary/strong/link/ellipsis/code/mark/delete/sup/sub` | #panel-text | 正文优先用这些类，禁止随手 inline 字号；`text-ellipsis` 需配宽度；code 用等宽字体浅底，mark 用 warning-light 底，delete 删除线，sup/sub 上下标。variants: role ∈ {display,h1,h2,title,body,caption} × modifier ∈ {secondary,tertiary,strong,link,ellipsis,code,mark,delete,sup,sub}；a11y: 纯样式无语义，链接须可键盘聚焦 |
 | 文本收起 EllipsisExpand | `.ellipsis-expand` + `.ellipsis-expand-content` + `.ellipsis-expand-btn`；`.suffix` 后缀式，`.expanded` 展开 | #panel-ellipsis | 默认 3 行，用 `--ellipsis-lines` 覆盖。后缀式仅在折叠且溢出时把按钮放在行尾，展开后按钮回到正文下方；`data-more` / `data-less` 配文案。variants: mode ∈ {default,suffix} × state ∈ {no-overflow,collapsed,expanded}；无溢出时隐藏按钮并复位展开状态。a11y: 使用原生按钮，`aria-expanded` 由 JS 同步 |
-| 链接 Link | `.text-link` + `.success/.warning/.danger` | #panel-link | 导航使用原生 `a[href]`，动作使用 Button。variants: tone ∈ {default,success,warning,danger} × state ∈ {default,hover,active,focus-visible,disabled}；交互时保留语义色，禁用统一为弱色。a11y: 禁用时不渲染 `href`，加 `role="link"` 和 `aria-disabled="true"`，不进入 Tab 顺序，不仅靠颜色传达结果 |
+| 链接 Link | `.text-link` | #panel-link | 导航用默认色的原生 `a[href]`，动作使用 Button。成功、警告、失败用独立标签或提示文字，`.success/.warning/.danger` 仅为旧链接保留兼容。variants: state ∈ {default,hover,active,focus-visible,disabled}；a11y: 禁用时不渲染 `href`，加 `role="link"` 和 `aria-disabled="true"`，不进入 Tab 顺序；必要时写明不可用原因 |
 
 > **锚定浮层**（Dropdown / Popover / Popconfirm / TreeSelect）：在触发按钮上用 `data-placement="top|bottom|top-start|top-end|bottom-start|bottom-end"` 指定优先位置；空间不足时自动上下翻转、限制宽高。支持原生 Popover 的浏览器中，浮层置于顶层，不受滚动容器裁切。打开、关闭及 ARIA 属性由组件统一维护，不要自行切 `.open`。
 
@@ -395,8 +398,8 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 | 日期选择 DatePicker | `.date-input`（input[type=date]） | #panel-date | 范围用两个 .date-input + 「至」。variants: mode ∈ {single, range(两个控件 + 「至」)} × state ∈ {default, hover, focus, invalid}；a11y: 原生 input[type=date] 键盘可达，范围模式两个控件各配 label |
 | 上传 Upload | `.upload` + `.upload-list` > `.upload-item` | #panel-upload | 真实上传由业务 JS 接入，此组件为展示态。variants: state ∈ {empty(dropzone), hover, with-list} × item ∈ {file, removing}；a11y: 触发区须键盘可达（button 或 role=button），移除按钮带 aria-label；真实上传由业务 JS 接入，本组件仅展示态 |
 | 滑动条 Slider | `.slider`（input[type=range]）；带值 `.slider-wrap > .slider + .slider-value` | #panel-slider | 拖动同步交互内置（进度走 `--val` 变量），勿另写 JS；禁用用原生 disabled。variants: state ∈ {default, hover, active, focus-visible, disabled} × display ∈ {bare, with-value(.slider-wrap)} × value ∈ {--val 驱动}；a11y: 原生 range 支持 ←→/Home/End 键盘调节，focus-visible 柔光环，禁用用原生 disabled |
-| 级联选择 Cascader | `.cascader` + `.cascader-trigger` + `.cascader-value(.placeholder)` + `.cascader-panel > .cascader-menu[data-level] > li > .cascader-option(.has-child/.active)` | #panel-cascader | 子级选项必须带 `data-parent` 关联父级；开合、逐级展开与路径回填交互内置。variants: state ∈ {closed, open, placeholder, filled} × option ∈ {leaf, has-child, active} × level ∈ {1,2,3…（data-level）}；a11y: 触发器 button 键盘可达、focus-visible 柔光环，↑↓/Home/End 遍历与 Esc 收起按 §0.4，子级须 data-parent 关联 |
-| 穿梭框 Transfer | `.transfer > .transfer-panel×2 + .transfer-actions > .transfer-btn[data-op]`；条目 `.checkbox.transfer-item`；计数 `.transfer-count` | #panel-transfer | 面板 DOM 顺序即源/目标；穿梭移动与按钮禁用联动交互内置。variants: panel ∈ {source, target} × item ∈ {unchecked, checked} × action ∈ {enabled, disabled(无勾选)}；a11y: 条目用原生 checkbox 键盘可达，方向按钮带 aria-label 且 disabled 与勾选联动 |
+| 级联选择 Cascader | `.cascader` + `.cascader-trigger` + `.cascader-value(.placeholder)` + `.cascader-panel > .cascader-menu[data-level] > li > .cascader-option(.has-child/.active)` | #panel-cascader | 子级选项必须带 `data-parent` 关联父级；开合、逐级展开与路径回填交互内置；菜单列随可用宽度收窄，避免末级超出屏幕。variants: state ∈ {closed, open, placeholder, filled} × option ∈ {leaf, has-child, active} × level ∈ {1,2,3…（data-level）}；a11y: 触发器 button 键盘可达、focus-visible 柔光环，↑↓/Home/End 遍历与 Esc 收起按 §0.4，子级须 data-parent 关联 |
+| 穿梭框 Transfer | `.transfer > .transfer-panel×2 + .transfer-actions > .transfer-btn[data-op]`；条目 `.checkbox.transfer-item`；计数 `.transfer-count` | #panel-transfer | 面板 DOM 顺序即源/目标；左右等高，穿梭移动与按钮禁用联动交互内置。variants: panel ∈ {source, target} × item ∈ {unchecked, checked} × action ∈ {enabled, disabled(无勾选)}；a11y: 条目用原生 checkbox 键盘可达，方向按钮带 aria-label 且 disabled 与勾选联动 |
 | 评分 Rate | `.rate[data-value] > .rate-star[data-star]`；禁用 `.rate.disabled` | #panel-rate | 星色固定走 `--rating` 禁止改色；点选与 hover 预览交互内置，禁止加内联 onclick。variants: state ∈ {default, hover-preview, active, disabled} × value ∈ {0..5（data-value）}；a11y: 星按钮须 type=button + aria-label，disabled 时禁点选，focus-visible 柔光环，星色固定走 --rating |
 | 时间选择 TimePicker | `.time-input`（input[type=time]） | #panel-time | 原生时间输入美化，轻量方案；:hover/:focus/:disabled 内置；浮层面板版留待真实需求。variants: 单一尺寸 32px；a11y: 原生 input 键盘可达 |
 | 自动完成 AutoComplete | `.autocomplete` + `.autocomplete-input` + `.autocomplete-list > .autocomplete-item[data-value]` | #panel-autocomplete | 聚焦/输入展开、↑↓ 遍历、Enter/点击回填、ESC/外点收起交互内置；data-value 为回填值。variants: 单一尺寸；a11y: ↑↓/Enter/ESC 键盘遍历，aria-activedescendant 由 active 类反映 |
@@ -409,9 +412,9 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 
 | 组件 | 类名 API | 模板 | 关键禁忌 |
 |---|---|---|---|
-| 卡片 Card | `.card > .card-title + .card-body`；浮起 `.card.elevated` | #panel-card | 标题 16px/600，正文 14px/次级色。需浮起感叠 `.elevated`（--shadow-2），不用 --shadow-3+。variants: elevation ∈ {default(无阴影), raised(.elevated → --shadow-2)} × content ∈ {title+body, body-only}；a11y: 纯容器无语义，标题用 heading 元素，勿叠加 --shadow-3+ |
+| 卡片 Card | `.card > .card-title + .card-body`；浮起 `.card.elevated` | #panel-card | 标题 16px/600，正文 14px/次级色。标题按所在层级用 heading；纯正文不用空标题，长名称可换行。需浮起感叠 `.elevated`（--shadow-2），不用 --shadow-3+。variants: elevation ∈ {default(无阴影), raised(.elevated → --shadow-2)} × content ∈ {title+body, body-only}；a11y: 纯容器无语义，标题用 heading 元素，勿叠加 --shadow-3+ |
 | 表格 Table | `.table-wrap > .table > thead/th + tbody/td` | #panel-table | 14px 正文、灰底表头；状态列嵌 .tag，操作列放 .btn sm link；宽表外包 `.table-wrap`（v1.6.6：滚动不带动卡片标题）；>6 列考虑拆分。variants: column ∈ {≤6, >6 建议拆分} × sort ∈ {none, ascending, descending} × row ∈ {default, hover} × cell ∈ {text, .tag 状态, .btn sm link 操作}；a11y: 表头用 th 语义，排序列 aria-sort 由 JS 同步，状态列颜色须配文字 |
-| 空状态 Empty | `.empty-state > .empty-state-icon + .empty-state-title` | #panel-empty | 图标 40px、主文案 16px；只有存在下一步动作时才带引导按钮，否则降为「图标 + 文案」或纯文案单行。variants: content ∈ {icon+文案+引导按钮, icon+文案, 纯文案}；a11y: 装饰图标 aria-hidden，引导按钮键盘可达，主文案一句说清后果 |
+| 空状态 Empty | `.empty-state > .empty-state-icon + .empty-state-title` | #panel-empty | `.empty-state-icon` 内嵌 `.icon-svg` 时为 40px；主文案 16px。只有存在下一步动作时才带引导按钮，否则降为「图标 + 文案」或纯文案单行。variants: content ∈ {icon+文案+引导按钮, icon+文案, 纯文案}；a11y: 装饰图标 aria-hidden，引导按钮键盘可达，主文案一句说清后果 |
 | 描述列表 Descriptions | `.descriptions`（grid 3 列，2 列叠 `.cols-2`）+ `.descriptions-item > .descriptions-label + .descriptions-value` | #panel-descriptions | 2 列叠 `.cols-2`，勿内联 grid-template-columns 覆盖；value 可嵌 .tag。variants: cols ∈ {3(默认), 2(.cols-2), 1（≤900/≤600px 断点降级）} × value ∈ {text, .tag}；a11y: label/value 成对，建议 dl/dt/dd 语义；.descriptions-item 须 min-width:0 防窄屏撑列 |
 | 时间线 Timeline | `.timeline > .timeline-item(.primary/.success/.danger)` + `.timeline-node(.timeline-dot + .timeline-tail)` + `.timeline-content` | #panel-timeline | 末项尾线自动隐藏；圆点语义色仅表状态。variants: status ∈ {default, primary, success, danger} × position ∈ {middle, last(尾线自动隐藏)}；a11y: 建议 ol/li 语义，圆点语义色仅表状态、必须配文字说明 |
 | 头像 Avatar | `.avatar`（尺寸 `.sm/.md/.lg`，语义 `.success/.warning/.danger`）+ `img`；组 `.avatar-group` | #panel-avatar | 文字头像取单字；组内叠放自动负边距。variants: size ∈ {sm, md, lg} × tone ∈ {default, success, warning, danger} × content ∈ {text(单字), image} × layout ∈ {single, group}；a11y: img 须 alt，文字头像带 aria-label，组内叠放为纯视觉 |
@@ -431,7 +434,7 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 
 | 组件 | 类名 API | 模板 | 关键禁忌 |
 |---|---|---|---|
-| 步骤条 Steps | `.steps` + `.steps-item.done/.active` + `.steps-node(.steps-dot + .steps-line)` + `.steps-label` | #panel-steps | 流程 ≤5 步；done 的 dot 放对勾 SVG，active/未完成放序号；末项不写 `.steps-line`。variants: state ∈ {done, active, pending} × position ∈ {first, middle, last(不写 .steps-line)} × count ∈ {≤5}；a11y: 建议 ol/li 语义，当前步 aria-current=step（§4.0），done 的 dot 放对勾 SVG |
+| 步骤条 Steps | `.steps` + `.steps-item.done/.active/.danger` + `.steps-node(.steps-dot + .steps-line)` + `.steps-label` | #panel-steps | 流程 ≤5 步；完成用对勾 SVG，驳回用 `.danger` 和原因文字，当前/未开始用序号；末项不写 `.steps-line`。variants: state ∈ {done, active, pending, danger} × position ∈ {first, middle, last(不写 .steps-line)} × count ∈ {≤5}；a11y: 建议 ol/li 语义，仅当前步加 `aria-current="step"`，结束后移除 |
 | 菜单 Menu | `.menu &gt; .menu-item(.active/.disabled)` + `.menu-group-title` | #panel-menu | 选中切换交互内置；一级平铺，不做嵌套子菜单。variants: state ∈ {default, active, disabled} × grouping ∈ {flat, grouped}；a11y: 选中项 aria-current，disabled 项不可聚焦，一级平铺不做嵌套子菜单 |
 | 面包屑 Breadcrumb | `.breadcrumb &gt; .breadcrumb-item`（中间项包 a，末项纯文本） | #panel-breadcrumb | 分隔符由 CSS 自动渲染，禁止手写「/」；末项为当前页不加链接。variants: item ∈ {link(中间项), current(末级纯文本)} × length ∈ {short, long(自动换行)}；a11y: 用 nav + ol 语义，分隔符由 CSS 生成不读作内容，末项当前页不加链接 |
 | 标签页 Tabs | `.tabs &gt; .tabs-nav &gt; .tabs-tab[data-tab](.active)` + `.tabs-panel[data-tab-panel](.active)` | #panel-tabs | data-tab 与 data-tab-panel 严格对应；切换交互内置，勿另写 JS。variants: state ∈ {active, inactive} × binding ∈ {data-tab ↔ data-tab-panel 严格对应}；a11y: tab 用原生 button，建议 role=tablist/tab + aria-selected（§4.0），方向键切换，切换交互内置勿另写 |
@@ -457,15 +460,15 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 
 | 组件 | 类名 API | 模板 | 关键禁忌 |
 |---|---|---|---|
-| 警告提示 Alert | `.alert` + 变体 `.success/.warning/.danger` + `.alert-icon/.alert-body/.alert-title/.alert-content` + `.alert-close` | #panel-alert | 色彩即语义，禁止自造配色；关闭交互内置。variants: tone ∈ {info(默认), success, warning, danger} × closable ∈ {static, closable}；a11y: 色彩即语义且必须配文字，关闭按钮带 aria-label，重要提示按需 role=alert/status |
-| 进度条 Progress | 线形 `.progress[data-percent]` + `.progress-track > .progress-inner` + `.progress-percent`；环形 `.progress-circle[data-percent]`（SVG 双 circle） | #panel-progress | 进度由 data-percent 驱动，JS 初始化，勿手写 width/dashoffset。variants: shape ∈ {line, circle} × tone ∈ {default, success, warning, danger} × value ∈ {0..100（data-percent）}；a11y: 进度值须文字可读（.progress-percent），环形建议 role=progressbar，勿手写 width/dashoffset |
-| 加载 Spin | `.spin`（尺寸 `.sm/.lg`）+ `.spin-wrap` | #panel-spin | 旋转由 CSS keyframes 驱动，勿另写 JS。variants: size ∈ {sm, md(默认 20px), lg} × mode ∈ {bare, with-text(.spin-wrap)}；a11y: 装饰性 aria-hidden，配「加载中」文字说明，prefers-reduced-motion 已内置降级 |
-| 骨架屏 Skeleton | `.skeleton-line`（宽度 `.w-sm/.w-md`）`.skeleton-avatar` `.skeleton-rect` `.skeleton-row` | #panel-skeleton | 仅作加载占位，完成后替换为真实内容。variants: shape ∈ {line, avatar, rect, row} × line-width ∈ {default, w-sm, w-md}；a11y: 容器 aria-busy=true、内部 aria-hidden，加载完成必须替换为真实内容 |
-| 结果页 Result | `.result`（`.success/.danger/.info/.warning`）+ `.result-icon/.result-title/.result-desc/.result-actions` | #panel-result | 信息态告知进度或下一步，警告态说明风险或限制，勿误用错误态；保留旧 `.result` 不加修饰类时的信息色。variants: tone ∈ {success,danger,info,warning} × actions ∈ {primary,primary+secondary,none}；a11y: 装饰图标隐藏，文字说清状态和下一步，操作键盘可达 |
+| 警告提示 Alert | `.alert` + 变体 `.success/.warning/.danger` + `.alert-icon/.alert-body/.alert-title/.alert-content` + `.alert-close` | #panel-alert | 仍影响操作的风险常驻，不放关闭按钮；可忽略的信息才提供有动作名称的关闭按钮。装饰图标对读屏隐藏，关闭交互内置。variants: tone ∈ {info(默认), success, warning, danger} × closable ∈ {static, closable}；a11y: 色彩即语义且必须配文字，关闭按钮带 aria-label，重要提示按需 role=alert/status |
+| 进度条 Progress | 线形 `.progress[data-percent]` + `.progress-track > .progress-inner` + `.progress-percent`；环形 `.progress-circle[data-percent]`（SVG 双 circle） | #panel-progress | 进度由 data-percent 驱动，JS 初始化，勿手写 width/dashoffset。成功、延迟、失败配可见文字，不只换颜色。variants: shape ∈ {line, circle} × tone ∈ {default, success, warning, danger} × value ∈ {0..100（data-percent）}；a11y: 进度值显示在 `.progress-percent`；`role="progressbar"` 关联状态文字，JS 同步 `aria-valuenow` |
+| 加载 Spin | `.spin`（尺寸 `.sm/.lg`）+ `.spin-wrap` | #panel-spin | 单独指示加载时由 `.spin-wrap[role=status]` 的可见文字表达状态；按钮已有文字时转圈只作装饰，不另加播报区。`.btn.loading` 自带转圈，不要叠加。variants: size ∈ {sm, md(默认 20px), lg} × mode ∈ {bare, with-text(.spin-wrap)}；a11y: 装饰性 aria-hidden，配「加载中」文字说明，prefers-reduced-motion 已内置降级 |
+| 骨架屏 Skeleton | `.skeleton-line`（宽度 `.w-sm/.w-md`）`.skeleton-avatar` `.skeleton-rect` `.skeleton-row` | #panel-skeleton | `aria-busy` 放在可命名的内容区，不放在装饰子树。成功、空态和失败都由调用页隐藏占位、显示实际反馈，最后解除忙碌；面板给出成功回调，不在公共 JS 中发请求。variants: shape ∈ {line, avatar, rect, row} × line-width ∈ {default, w-sm, w-md}；a11y: 容器 aria-busy=true、内部 aria-hidden，加载完成必须替换为真实内容 |
+| 结果页 Result | `.result`（`.success/.danger/.info/.warning`）+ `.result-icon/.result-title/.result-desc/.result-actions` | #panel-result | 信息态告知进度或下一步，警告态说明风险或限制，勿误用错误态；只有能导航、提交或展开明细的真实动作才放入 `.result-actions`，否则省略整个操作区。保留旧 `.result` 不加修饰类时的信息色。variants: tone ∈ {success,danger,info,warning} × actions ∈ {primary,primary+secondary,none}；a11y: 装饰图标隐藏，文字说清状态和下一步，操作键盘可达 |
 | 全局提示 Message | 触发 `[data-toast="类型::文案"]`；挂载 `.message-host > .message-item` | #panel-message | 深底白字，文案要短；2.5s 自动消失（JS 内置），禁止手动搭挂载点另写逻辑。variants: tone ∈ {success, info, warning, danger} × state ∈ {enter, visible, out(2.5s 自动)}；a11y: 深底白字文案要短，role=status，禁止手动搭挂载点另写逻辑 |
 | 通知 Notification | 触发 `[data-notice="类型::标题::内容"]`；`.notice-host > .notice-item > .notice-icon + .notice-body + .notice-close` | #panel-notification | 右上角常驻，重要信息才用。variants: tone ∈ {info(默认), success, warning, danger} × state ∈ {enter, visible, out}；a11y: 右上角常驻仅重要信息才用，关闭按钮带 aria-label，勿与 Message 叠加同屏 |
-| 对话框 Modal | `[data-modal-open="id"]` + `.modal-mask[data-mask="id"]` + `.modal#id` + `.modal-header/.modal-title/.modal-body/.modal-footer` + `[data-modal-close]` | #panel-modal | 默认宽 520px，标题居中，页头和页脚有分隔线；删除需二次确认；ESC/遮罩/按钮关闭均内置；打开后只对浮层与遮罩之外的背景启用 inert（浮层可留在页面内容内），滚动锁按宽度补偿滚动条。variants: state ∈ {closed, open} × action ∈ {default, danger(删除类二次确认)} × close ∈ {Esc, 遮罩, 按钮}；a11y: aria-modal + aria-labelledby，打开时焦点进入、Tab 循环，浮层与遮罩之外的背景 inert，关闭后焦点返回触发器 |
-| 抽屉 Drawer | `[data-drawer-open="id"]` + `.drawer-mask[data-mask="id"]` + `.drawer#id` + `.drawer-header/.drawer-body/.drawer-footer` + `[data-drawer-close]` | #panel-drawer | 大体量内容用抽屉不用对话框；ESC/遮罩/按钮关闭均内置；开合期间背景 inert，与 Modal 同锁机制。variants: state ∈ {closed, open} × close ∈ {Esc, 遮罩, 按钮} × content ∈ {大体量详情/复杂表单/列表筛选}；a11y: 与 Modal 同锁机制（背景 inert + 滚动锁），打开时焦点进入、Tab 循环，关闭后焦点返回实际触发器 |
+| 对话框 Modal | `[data-modal-open="id"]` + `.modal-mask[data-mask="id"]` + `.modal#id` + `.modal-header/.modal-title/.modal-body/.modal-footer` + `[data-modal-close]` | #panel-modal | 默认宽 520px，标题居中，页头和页脚有分隔线；删除需二次确认。只读提示用有名称的关闭按钮；关层不是业务提交，编辑弹窗待保存成功后再关闭。ESC/遮罩/按钮关闭均内置；打开后只对浮层与遮罩之外的背景启用 inert（浮层可留在页面内容内），滚动锁按宽度补偿滚动条。variants: state ∈ {closed, open} × action ∈ {default, danger(删除、放弃修改等二次确认)} × close ∈ {Esc, 遮罩, 按钮}；a11y: aria-modal + aria-labelledby，打开时焦点进入、Tab 循环，浮层与遮罩之外的背景 inert，关闭后焦点返回触发器 |
+| 抽屉 Drawer | `[data-drawer-open="id"]` + `.drawer-mask[data-mask="id"]` + `.drawer#id` + `.drawer-header/.drawer-body/.drawer-footer` + `[data-drawer-close]` | #panel-drawer | 大体量内容用抽屉不用对话框；只读详情不设保存按钮，关闭不触发成功提示；ESC/遮罩/按钮关闭均内置；开合期间背景 inert，与 Modal 同锁机制。variants: state ∈ {closed, open} × close ∈ {Esc, 遮罩, 按钮} × content ∈ {大体量详情/复杂表单/列表筛选}；a11y: 与 Modal 同锁机制（背景 inert + 滚动锁），打开时焦点进入、Tab 循环，关闭后焦点返回实际触发器 |
 | 气泡确认 Popconfirm | `.popconfirm` + 原生按钮 `[data-popconfirm]` + `.popconfirm-bubble > .popconfirm-title + .popconfirm-actions` + `[data-popconfirm-close]`；取消按钮加 `[data-popconfirm-cancel]` | #panel-popconfirm | 轻量确认用它，复杂表单或高风险操作用 Modal；默认向上居中，空间不足时换向。variants: state ∈ {closed,open} × action ∈ {confirm,cancel}；a11y: 打开先聚焦取消；Esc、确认和取消关闭并返回触发器 |
 
 **关闭前拦截（可选）**：Modal/Drawer 在处理关闭按钮、遮罩或 Esc 时，会在当前浮层上发出 `overlay-before-close`。在浮层元素本身监听并同步调用 `event.preventDefault()`，可保留浮层、滚动锁和背景限制。`event.detail.trigger` 为按钮、遮罩元素或 `null`（Esc）。无需拦截的浮层不监听，仍按原方式关闭。
@@ -576,6 +579,8 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 | v1.7.9 | 2026-12-07 | **统一页面文字层级**：区分页面标题、区块标题、小节 / 卡片标题、正文 / 样例名称与辅助信息；折叠 API 降为次要入口。画廊改用对应的标题标签，并校准边框、圆角、阴影、间距等演示的标注。 | 共用文字样式随快照生效，类名、变量和交互不变；存量快照不回写。 |
 | v1.7.9 修复 | 2026-12-07 | **开关状态对照**：三个尺寸均展示开启、关闭、开启且禁用、关闭且禁用；交互演示自动同步 `aria-checked`。 | 开关控件的样式和类名不变；有开关角色的组件随新快照获得状态同步。 |
 | v1.7.10 | 2026-12-07 | **通用组件状态补齐**：补按钮尺寸与禁用、标签语义色与样式的组合及交互禁用、徽标边界、图标尺寸与动效、排版层级与辅助色、文本收起的无溢出和展开、链接各语义的交互和禁用。保留开关四态对照。 | 标签、文本收起与链接的实际修复随新快照生效；既有类名不变，存量快照不回写。 |
+| v1.7.11 | 2026-12-09 | **可直接复制的反馈与卡片模板**：Alert 区分常驻与可关闭，Spin 区分独立状态与装饰，Skeleton 分离忙碌区与占位，Result 四种结果均有实际内容，Card 提供普通、浮起与纯正文。 | 独立快照回归覆盖键盘、读屏语义和两条业务流程；卡片和时间线长文本可断行。类名与公共交互不变，存量页不回写。 |
+| v1.7.12 | 2026-12-09 | **弹窗与抽屉可复制模板**：关闭图标改用已有的离线图标，补全真实标题、内容和非提交按钮。只读操作不产生保存结果；危险操作演示使用真正的本地草稿还原。 | 1440px / 390px 独立快照验证双入口、双向 Tab、Esc 及页脚关闭后的焦点归还。快照三区与公共 API 不变，存量页面不回写。 |
 
 > 维护提醒：改 token 值（var 引用不变）为安全变更，存量页面下次重新生成时自然更新；新增类为安全变更；**删除或改名组件类为破坏性变更**，必须在本表登记并标注影响，同时将原类标记 deprecated 至少一个版本期。
 

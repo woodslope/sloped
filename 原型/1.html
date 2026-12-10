@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>模型服务列表 · 星辰MaaS平台</title>
+<style>
+:root{--primary:#1664ff;--primary-hover:#0952d6;--ink:#0f1e33;--text:#1f2d3d;--secondary:#5b6b80;--muted:#8a94a6;--bg:#f4f7fb;--card:#fff;--border:#dbe4ef;--line:#e8edf3;--success:#16a34a;--warning:#d97706;--danger:#d54941;--accent-light:#e8f0fe}
+*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;color:var(--text);background:var(--bg);font:12px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,a,select,input{outline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid rgba(22,100,255,.35)}a{color:var(--primary);text-decoration:none;cursor:pointer}a:hover{color:var(--primary-hover)}button{cursor:pointer}.icon{width:16px;height:16px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.icon-sm{width:14px;height:14px}.topbar{height:52px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:24px;position:relative;z-index:20}.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:650;color:var(--ink);white-space:nowrap}.brand-mark{width:27px;height:27px;border-radius:6px;background:linear-gradient(145deg,#0f1e33,#1664ff);display:grid;place-items:center;color:#fff}.brand-mark svg{width:18px;height:18px}.brand-edition{font-size:10px;font-weight:500;color:var(--secondary);border-left:1px solid var(--border);padding-left:9px}.prototype{font-size:10px;line-height:18px;padding:0 6px;color:var(--primary);background:var(--accent-light);border:1px solid #c9d6f3;border-radius:3px}.topnav{display:flex;align-self:stretch;gap:24px}.topnav a{display:flex;align-items:center;color:var(--secondary);font-size:13px;position:relative}.topnav a.active{color:var(--primary);font-weight:600}.topnav a.active:after{content:"";height:2px;background:var(--primary);position:absolute;left:0;right:0;bottom:0}.global-search{height:30px;max-width:360px;flex:1;margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 10px;background:#f5f7fa;border:1px solid #edf0f4;border-radius:4px;color:var(--muted)}.global-search input{width:100%;border:0;background:transparent;color:var(--text);outline:0}.top-actions{display:flex;align-items:center;gap:16px;color:var(--secondary);white-space:nowrap}.top-actions>a{color:var(--secondary)}.user{display:flex;align-items:center;gap:8px;border-left:1px solid var(--border);padding-left:16px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:var(--primary);font-weight:650}.user-text{line-height:1.25;color:var(--text)}.user-text small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.page{padding:0 20px 24px;min-width:1180px}.breadcrumb{height:42px;display:flex;align-items:center;color:var(--muted);gap:8px}.breadcrumb a{color:var(--secondary)}.breadcrumb .sep{color:#b2bac6}.page-title-row{display:flex;align-items:center;justify-content:space-between;margin:4px 0 18px}.title-line{display:flex;align-items:baseline;gap:16px}.heading{font-size:22px;line-height:1.35;color:var(--ink);margin:0;font-weight:650;letter-spacing:-.2px}.heading span{font-size:13px;color:var(--secondary);font-weight:400;margin-left:5px}.paragraph{margin:6px 0 0;color:var(--secondary);font-size:12px}.help-link{display:flex;align-items:center;gap:5px;white-space:nowrap}.main-tabs{height:43px;background:#fff;border:1px solid var(--border);border-bottom:0;display:flex;padding:0 16px;gap:28px;border-radius:4px 4px 0 0}.main-tab{border:0;background:transparent;padding:0 2px;color:var(--secondary);position:relative;font-size:13px}.main-tab:hover{color:var(--primary)}.main-tab.active{color:var(--primary);font-weight:600}.main-tab.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--primary)}.card{background:var(--card);border:1px solid var(--border);border-radius:4px}.list-card{border-radius:0 0 4px 4px;position:relative}.toolbar{min-height:56px;padding:11px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.btn{height:30px;padding:0 13px;border:1px solid #cfd8e5;background:#fff;color:#354156;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.btn:hover{color:var(--primary);border-color:var(--primary)}.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-hover);color:#fff}.btn:disabled{background:#f4f6f8;color:#abb3bf;border-color:#e2e7ed;cursor:not-allowed}.btn-text{border:0;background:transparent;padding:0;color:var(--primary);height:auto;display:inline}.btn-text:hover{border:0}.select,.search-input{height:30px;border:1px solid #cfd8e5;background:#fff;border-radius:3px;color:#3c4657;padding:0 9px}.select{min-width:84px}.search-wrap{position:relative;width:230px}.search-wrap .icon{position:absolute;left:9px;top:7px;color:var(--muted)}.search-input{width:100%;padding-left:31px}.search-input:focus,.select:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(22,100,255,.08);outline:0}.switch-label{display:flex;align-items:center;gap:7px;color:var(--secondary);margin-left:4px;cursor:pointer;white-space:nowrap}.switch-label input{position:absolute;opacity:0;pointer-events:none}.switch{width:30px;height:16px;border-radius:9px;background:#c6cdd7;position:relative;transition:.15s}.switch:after{content:"";position:absolute;width:12px;height:12px;left:2px;top:2px;border-radius:50%;background:#fff;transition:.15s}.switch-label input:checked+.switch{background:var(--primary)}.switch-label input:checked+.switch:after{left:16px}.toolbar-spacer{flex:1}.tool-group{display:flex;align-items:center;gap:4px;position:relative}.icon-btn{width:30px;height:30px;border:0;background:transparent;color:#657086;display:inline-grid;place-items:center;border-radius:3px;padding:0}.icon-btn:hover{background:#eef4ff;color:var(--primary)}.refresh-label{font-size:11px;color:var(--muted);margin-left:-3px}.popover{display:none;position:absolute;right:0;top:36px;width:190px;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 6px 24px rgba(15,30,51,.12);padding:10px 12px;z-index:15}.popover.open{display:block}.popover-title{font-weight:600;margin-bottom:8px;color:var(--ink)}.column-option{display:flex;align-items:center;gap:7px;padding:4px 0;color:var(--secondary)}.table-region{overflow:auto;width:100%}.table{border-collapse:collapse;width:100%;min-width:1480px;table-layout:fixed;font-size:12px}.table th{height:42px;background:#f7f9fc;color:#4b5565;font-weight:500;text-align:left;padding:0 10px;border-bottom:1px solid var(--border);white-space:nowrap}.table td{height:68px;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;color:#3d4756}.table tbody tr:hover{background:#f7faff}.table .check-col{width:40px;text-align:center}.table .name-col{width:230px}.table .status-col{width:105px}.table .version-col{width:62px}.table .quick-col{width:110px}.table .running-col{width:110px}.table .node-col{width:150px}
+.table .owner-col{width:160px}.table .time-col{width:130px}.table .tags-col{width:80px}.table .action-col{width:240px}.table input[type=checkbox]{accent-color:var(--primary)}.th-content{display:flex;align-items:center;gap:4px}.sort-button{border:0;background:transparent;padding:0;color:#99a3b2;display:inline-grid;place-items:center}.sort-button.active{color:var(--primary)}.filter-label{position:relative;display:inline-grid;place-items:center;color:#8c96a5;width:20px;height:22px;cursor:pointer}.filter-label select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.service-name{display:flex;align-items:center;gap:6px;min-width:0}.service-name a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.warning-mark{color:var(--warning);width:14px;height:14px}.sub-text{font-size:11px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.status-dot{width:7px;height:7px;border-radius:50%;background:currentColor}.status-running{color:var(--success)}.status-stopped{color:#8b95a3}.status-deploying{color:var(--primary)}.version{color:var(--primary)}.quick-actions{display:flex;gap:6px}.quick-actions a{width:25px;height:25px;border:1px solid #e0e5ec;border-radius:3px;display:grid;place-items:center;color:#647084}.quick-actions a:hover{border-color:var(--primary);background:#f2f7ff}.run-count{font-variant-numeric:tabular-nums;margin-bottom:5px}.run-count.good{color:var(--success)}.run-count.warn{color:var(--warning)}.run-count.off{color:#8b95a3}.run-track{height:4px;background:#edf0f4;width:76px;border-radius:2px;overflow:hidden}.run-track i{display:block;height:100%;background:currentColor;border-radius:2px}.role-note{display:block;font-size:10px;color:var(--muted);line-height:1.7;margin-top:8px}.time-value{color:#4c5665;white-space:nowrap}.time-value span{display:block}.tag-icon{color:#8e98a7}.tag-pill{display:inline-block;margin-top:6px;padding:0 5px;line-height:17px;background:#f0f4fa;border:1px solid #e1e7ef;border-radius:3px;color:#647084;font-size:10px}.table-search-input{min-width:0}.row-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 1px;line-height:22px}.row-actions a{padding:0 7px;border-right:1px solid #e1e6ed}.row-actions a:first-child{padding-left:0}.row-actions a:nth-child(4){border-right:0}.row-actions a:last-child{border:0}.row-actions .danger{color:#c64747}
+  .row-actions .op-disabled{padding:0 7px;border-right:1px solid #e1e6ed;color:var(--muted);cursor:not-allowed}.table-footer{min-height:52px;padding:10px 14px;display:flex;align-items:center;gap:9px;background:#fff}.table-footer .select{height:28px}.pagination{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--secondary)}.page-btn{width:28px;height:28px;border:1px solid #d4dce7;background:#fff;color:#596578;border-radius:3px;display:grid;place-items:center}.page-btn.current{border-color:var(--primary);color:var(--primary)}.page-btn:disabled{color:#c0c7d1;background:#f7f8fa;cursor:not-allowed}.empty{padding:50px;text-align:center;color:var(--muted)}.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-8px);padding:10px 16px;background:#fff;border:1px solid var(--border);border-left:3px solid var(--primary);box-shadow:0 6px 24px rgba(15,30,51,.14);border-radius:4px;color:var(--text);opacity:0;visibility:hidden;transition:.18s;z-index:100;max-width:80vw}.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.demo-note{color:var(--muted);font-size:11px;margin-left:4px}.list{padding-left:18px}.callout{padding:12px;background:var(--accent-light);border-left:3px solid var(--primary)}
+@media(max-width:1000px){.topnav,.global-search{display:none}.topbar{gap:12px;padding:0 14px}.top-actions{margin-left:auto}.page{padding-left:12px;padding-right:12px}.title-line{display:block}.paragraph{max-width:700px}}
+@media(max-width:620px){.top-actions>a,.user-text,.brand-edition{display:none}.user{padding-left:8px}.brand{font-size:14px}.main-tabs{gap:18px;overflow:hidden}.toolbar{flex-wrap:wrap}.toolbar-spacer{display:none}.tool-group{margin-left:auto}.search-wrap{width:200px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}.topbar,.toolbar,.table-footer,.main-tabs,.toast{display:none}.page{min-width:0;padding:0}.table{min-width:0;font-size:9px}.table-region{overflow:visible}}
+
+  /* 星辰 MaaS 顶部通栏：统一品牌区与用户信息区 */
+  .topbar{height:64px;padding:0 16px;gap:0;background:#fff;border-bottom:1px solid #eef1f5}
+  .brand{gap:24px;font-weight:500;line-height:1}
+  .brand-company{display:flex;align-items:center;gap:8px}
+  .brand-company-name{font-size:16px;font-weight:500;color:#165dff;letter-spacing:.01em}
+  .brand-mark{width:28px;height:28px;border-radius:0;background:none;color:inherit}
+  .brand-mark svg{display:block;width:28px;height:28px}
+  .brand-title{font-size:20px;font-weight:700;color:#1e3a8a;letter-spacing:.01em}
+  .topnav,.global-search,.top-spacer{display:none!important}
+  .top-actions{margin-left:auto;gap:0}
+  .top-actions>a{display:none!important}
+  .user{gap:8px;border-left:0;padding-left:0;color:#333}
+  .user-text{font-size:14px;line-height:1;color:#333;white-space:nowrap}
+  .user-text small{display:none}
+  .user-more{margin-left:4px;color:#666;font-size:20px;line-height:1}
+  @media(max-width:620px){.topbar{padding:0 12px}.brand{gap:12px}.brand-company-name{display:none}.brand-title{font-size:17px}.user-more{margin-left:0}}
+
+  /* 调用信息右侧抽屉 */
+  .quick-actions button{width:25px;height:25px;padding:0;border:1px solid #e0e5ec;border-radius:3px;display:grid;place-items:center;color:#647084;background:#fff}
+  .quick-actions button:hover{border-color:var(--primary);background:#f2f7ff;color:var(--primary)}
+  .invoke-mask{position:fixed;inset:0;background:rgba(15,23,42,.42);opacity:0;transition:opacity .22s ease;z-index:80}
+  .invoke-mask.open{opacity:1}
+  .invoke-drawer{position:fixed;top:0;right:0;width:50vw;min-width:520px;max-width:760px;height:100vh;background:#fff;box-shadow:-8px 0 28px rgba(15,23,42,.16);transform:translateX(100%);transition:transform .22s ease;z-index:90;display:flex;flex-direction:column}
+  .invoke-drawer.open{transform:translateX(0)}
+  .invoke-drawer-header{height:56px;flex:none;padding:0 24px;border-bottom:1px solid #e5e6eb;display:flex;align-items:center;justify-content:space-between}
+  .invoke-drawer-header h2{margin:0;color:#1d2129;font-size:16px;font-weight:600;line-height:1.5}
+  .invoke-close{width:32px;height:32px;padding:0;border:0;border-radius:3px;background:transparent;color:#4e5969;display:grid;place-items:center}
+  .invoke-close:hover{background:#f2f3f5;color:#1d2129}
+  .invoke-drawer-body{padding:24px;overflow-y:auto}
+  .invoke-field{margin-bottom:22px}
+  .invoke-field:last-child{margin-bottom:0}
+  .invoke-field>label{display:block;margin-bottom:8px;color:#4e5969;font-size:13px;line-height:20px}
+  .invoke-control{height:36px;border:1px solid #d9dee7;border-radius:2px;background:#fff;display:flex;align-items:center;transition:border-color .15s}
+  .invoke-control:focus-within{border-color:var(--primary);box-shadow:0 0 0 2px rgba(22,100,255,.08)}
+  .invoke-control input{min-width:0;flex:1;height:100%;padding:0 12px;border:0;background:transparent;color:#4e5969;font:13px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+  .invoke-control input:focus{outline:0}
+  .invoke-copy{width:38px;height:34px;flex:none;padding:0;border:0;border-left:1px solid #e5e8ef;background:transparent;color:#86909c;display:grid;place-items:center}
+  .invoke-copy:hover{color:var(--primary);background:#f2f7ff}
+  body.drawer-open{overflow:hidden}
+  /* 版本信息抽屉：表格与操作链接 */
+  .ver-link{cursor:pointer}
+  .ver-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .ver-table th{background:#f5f7fa;color:#4e5969;font-weight:500;text-align:left;padding:9px 10px;border-bottom:1px solid #e5e6eb;white-space:nowrap}
+  .ver-table td{padding:12px 10px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+  .ver-table .ver-v{font-weight:600;color:#1d2129;white-space:nowrap}
+  .ver-time{white-space:nowrap;color:#4e5969}
+  .ver-dept{color:#1d2129}
+  .ver-table .sub-text{margin-top:2px}
+  .ver-pencil{background:none;border:none;color:#8a94a6;cursor:pointer;padding:2px}
+  .ver-pencil:hover{color:#1664ff}
+  .ver-ops a{color:#1664ff;cursor:pointer;margin-right:10px;white-space:nowrap}
+  .ver-ops a:hover{text-decoration:underline}
+  .ver-cur{color:#a4adbb;font-size:12px;margin-right:10px}
+  /* 部署配置 / 版本对比弹窗（位于抽屉之上） */
+  .ver-modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:26px}
+  .ver-modal-mask.open{display:flex}
+  .ver-modal{background:#fff;border-radius:6px;box-shadow:0 18px 48px rgba(15,23,42,.18);width:760px;max-width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+  .ver-modal-wide{width:1100px}
+  .ver-modal-head{padding:12px 16px;border-bottom:1px solid #e5e6eb;display:flex;align-items:center;justify-content:space-between}
+  .ver-modal-head h3{margin:0;font-size:14px;color:#1d2129}
+  .ver-modal-head button{background:none;border:none;font-size:16px;color:#8a94a6;cursor:pointer;line-height:1}
+  .ver-json{margin:0;padding:14px 16px;overflow:auto;font:12px/1.7 Consolas,Menlo,monospace;background:#fbfcfe;max-height:62vh;white-space:pre}
+  .jk{color:#7a4bd0}.js2{color:#16a34a}.jb{color:#d97706}.jn{color:#1664ff}
+  .ver-cmp-bar{padding:12px 16px;display:flex;gap:18px;border-bottom:1px solid #eef1f5}
+  .ver-cmp-bar label{font-size:12.5px;color:#4e5969;display:flex;align-items:center;gap:8px}
+  .ver-cmp-panels{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .ver-panel{overflow:auto;max-height:54vh;border-right:1px solid #eef1f5}
+  .ver-panel:last-child{border-right:0}
+  .ver-panel h4{margin:0;padding:9px 14px;font-size:12.5px;color:#1d2129;background:#f7f9fc;border-bottom:1px solid #eef1f5;position:sticky;top:0;z-index:1}
+  .vrow{display:flex;font:12px/1.75 Consolas,Menlo,monospace}
+  .vrow .vno{flex:none;width:40px;text-align:right;padding-right:10px;color:#a4adbb;user-select:none}
+  .vrow .vtx{flex:1;white-space:pre;padding-right:14px}
+  .vrow.d{background:#fff5f4}
+  .vrow.d .vtx{color:#d54941}
+  /* 回滚确认框 */
+  .ver-cfm-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:110;padding:26px}
+  .ver-cfm-mask.open{display:flex}
+  .ver-cfm{background:#fff;border-radius:10px;box-shadow:0 18px 48px rgba(15,23,42,.18);width:400px;max-width:100%;padding:22px 24px}
+  .ver-cfm-head{display:flex;align-items:center;gap:10px}
+  .ver-cfm-icon{width:30px;height:30px;border-radius:50%;background:#ffb400;display:inline-grid;place-items:center;flex:none}
+  .ver-cfm-icon svg{width:17px;height:17px}
+  .ver-cfm-head h3{margin:0;font-size:15px;color:#1d2129;font-weight:650}
+  .ver-cfm-text{margin:12px 0 22px;padding-left:40px;color:#5b6b80;font-size:13px;line-height:1.7}
+  .ver-cfm-ops{display:flex;justify-content:flex-end;gap:12px}
+  .ver-cfm-ok{height:34px;padding:0 26px;border:0;border-radius:17px;background:#1664ff;color:#fff;font-size:13px;cursor:pointer;box-shadow:0 4px 10px rgba(22,100,255,.22)}
+  .ver-cfm-ok:hover{background:#0952d6}
+  .ver-cfm-cancel{height:34px;padding:0 24px;border:1px solid #d4dce7;border-radius:17px;background:#fff;color:#1d2129;font-size:13px;cursor:pointer}
+  .ver-cfm-cancel:hover{border-color:#b8c4d6;background:#f7f9fc}
+  @media(max-width:640px){.invoke-drawer{width:100%;min-width:0}.invoke-drawer-header,.invoke-drawer-body{padding-left:20px;padding-right:20px}}
+  @media print{.invoke-mask,.invoke-drawer{display:none!important}}
+  /* 服务状态枚举与服务类型列 */
+  .table{min-width:1660px}
+  .table .type-col{width:116px}
+  .status-preparing,.status-waiting,.status-paused{color:#d97706}
+  .status-failed{color:var(--danger)}
+  .status-completed{color:#0f9f8f}
+  .status-deleting,.status-stopping{color:#d97706}
+  .status-creating,.status-upgrading,.status-starting{color:var(--primary)}
+</style>
+</head>
+<body class="mode-auto" data-palette="ink-blue">
+<header class="topbar">
+  <a class="brand" href="模型服务列表.html" aria-label="星辰MaaS平台首页">
+    <span class="brand-company"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="maasBrandGradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#2f7cff"/><stop offset="1" stop-color="#7047d7"/></linearGradient></defs><path fill="url(#maasBrandGradient)" d="m16 2.8 4 9.2 9.2 4-9.2 4-4 9.2-4-9.2-9.2-4 9.2-4 4-9.2Z"/><path fill="#fff" fill-opacity=".86" d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2L16 9Z"/></svg></span><span class="brand-company-name">天翼AI</span></span>
+    <span class="brand-title">星辰MaaS平台</span>
+  </a>
+  <nav class="topnav" aria-label="主导航"><a href="#" data-demo="工作台为原型占位入口">工作台</a><a class="active" href="模型服务列表.html">模型服务</a><a href="#" data-demo="资源管理为原型占位入口">资源管理</a></nav>
+  <label class="global-search"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input aria-label="全局搜索" placeholder="搜索服务、资源或文档"></label>
+  <div class="top-actions"><a href="#" data-demo="帮助文档为原型占位入口">文档</a><a href="#" data-demo="工单支持为原型占位入口">工单</a><a href="#" data-demo="通知中心为原型占位入口" aria-label="通知"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><div class="user"><span class="avatar">原</span><div class="user-text">原型用户<small>演示账号</small></div><span class="user-more" aria-hidden="true">⋮</span></div></div>
+</header>
+<main class="page">
+  <div class="breadcrumb"><a href="#" data-demo="返回平台工作台">平台工作台</a><span class="sep">/</span><span>模型在线服务</span></div>
+  <section class="card list-card" aria-label="模型服务列表">
+    <div class="toolbar">
+      <a class="btn btn-primary" href="模型服务部署.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>部署服务</a>
+      <select class="select" id="searchType" aria-label="搜索字段"><option value="name">名称</option><option value="id">服务 ID</option><option value="owner">用户名称</option></select>
+      <label class="search-wrap"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="search-input table-search-input" id="searchInput" placeholder="按名称模糊搜索" aria-label="搜索服务"></label>
+      <span class="demo-note">演示数据</span><span class="toolbar-spacer"></span>
+      <div class="tool-group">
+        <button class="icon-btn" id="exportBtn" title="导出当前列表" aria-label="导出当前列表"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v5h14v-5"/></svg></button>
+        <button class="icon-btn" id="columnBtn" title="列设置" aria-label="列设置"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="8" cy="18" r="2" fill="#fff"/></svg></button>
+        <div class="popover" id="columnPanel"><div class="popover-title">显示列</div><div id="columnOptions"></div></div>
+        <button class="icon-btn" id="refreshBtn" title="刷新列表" aria-label="刷新列表"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.8-2L20 11M4 13l2.1 4a7 7 0 0 0 11.8-2"/></svg></button><select class="refresh-label" id="refreshRate" aria-label="自动刷新频率" style="border:0;background:transparent"><option value="3">3s</option><option value="10">10s</option><option value="30">30s</option><option value="0">关闭</option></select>
+      </div>
+    </div>
+    <div class="table-region">
+      <table class="table" id="serviceTable" data-caption="模型服务列表">
+        <thead><tr>
+          <th class="check-col"><input type="checkbox" id="checkAll" aria-label="全选当前页"></th>
+          <th class="name-col"><div class="th-content">名称 / ID<button class="sort-button" data-sort="name" title="按名称排序"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M16 15l-4 4-4-4"/></svg></button></div></th>
+          <th class="status-col" data-col="status"><div class="th-content">服务状态<label class="filter-label" title="筛选服务状态"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></svg><select id="statusFilter" aria-label="筛选服务状态"><option value="all">全部状态</option><option value="preparing">准备中</option><option value="deploying">部署中</option><option value="failed">已失败</option><option value="running">运行中</option><option value="completed">已完成</option><option value="waiting">等待中</option><option value="deleting">删除中</option><option value="creating">创建中</option><option value="upgrading">升级中</option><option value="stopping">停止中</option><option value="stopped">已停止</option><option value="paused">已暂停</option><option value="starting">启动中</option></select></label></div></th><th class="type-col" data-col="type"><div class="th-content">服务类型<label class="filter-label" title="筛选服务类型"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></svg><select id="typeFilter" aria-label="筛选服务类型"><option value="all">全部类型</option><option value="LLM">LLM</option><option value="KVCache缓存">KVCache缓存</option><option value="Gateway">Gateway</option></select></label></div></th>
+          <th class="version-col" data-col="version">版本</th><th class="quick-col" data-col="quick">调用 / 日志 / 监控</th><th class="running-col" data-col="running">运行 / 总量</th><th class="node-col" data-col="node">部署节点</th><th class="owner-col" data-col="owner">用户名称 / ID</th>
+          <th class="time-col" data-col="created"><div class="th-content">创建时间<button class="sort-button" data-sort="created" title="按创建时间排序"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M16 15l-4 4-4-4"/></svg></button></div></th>
+          <th class="time-col" data-col="updated"><div class="th-content">更新时间<button class="sort-button" data-sort="updated" title="按更新时间排序"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M16 15l-4 4-4-4"/></svg></button></div></th>
+          <th class="tags-col" data-col="tags">标签</th><th class="action-col">操作</th>
+        </tr></thead><tbody id="serviceRows"></tbody>
+      </table><div class="empty" id="emptyState" hidden>没有符合条件的服务，请调整搜索或筛选条件。</div>
+    </div>
+    <div class="table-footer"><input type="checkbox" id="checkAllBottom" aria-label="全选当前页"><button class="btn" id="batchDelete" disabled>批量删除</button><button class="btn" id="batchStop" disabled>批量停止</button><span id="selectedInfo" class="demo-note"></span><div class="pagination"><span id="totalCount">共 0 条</span><button class="page-btn" id="prevPage" disabled aria-label="上一页">‹</button><button class="page-btn current">1</button><button class="page-btn" id="nextPage" disabled aria-label="下一页">›</button><span>每页显示</span><select class="select" id="pageSize"><option>10</option><option>20</option><option>50</option></select></div></div>
+  </section>
+</main>
+<div class="toast callout" id="toast" role="status"></div>
+<div class="invoke-mask" id="invokeMask" aria-hidden="true" hidden></div>
+<aside class="invoke-drawer" id="invokeDrawer" role="dialog" aria-modal="true" aria-labelledby="invokeTitle" hidden>
+  <div class="invoke-drawer-header">
+    <h2 id="invokeTitle">调用信息</h2>
+    <button type="button" class="invoke-close" id="invokeClose" aria-label="关闭调用信息" title="关闭"><svg class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="invoke-drawer-body">
+    <div class="invoke-field">
+      <label for="publicEndpoint">外网调用地址</label>
+      <div class="invoke-control"><input id="publicEndpoint" readonly><button type="button" class="invoke-copy" data-copy-target="publicEndpoint" aria-label="复制外网调用地址" title="复制"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <div class="invoke-field">
+      <label for="intranetEndpoint">内网调用地址</label>
+      <div class="invoke-control"><input id="intranetEndpoint" readonly><button type="button" class="invoke-copy" data-copy-target="intranetEndpoint" aria-label="复制内网调用地址" title="复制"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <div class="invoke-field">
+      <label for="serviceEndpoint">服务调用地址</label>
+      <div class="invoke-control"><input id="serviceEndpoint" readonly><button type="button" class="invoke-copy" data-copy-target="serviceEndpoint" aria-label="复制服务调用地址" title="复制"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+  </div>
+</aside>
+<aside class="invoke-drawer" id="versionDrawer" role="dialog" aria-modal="true" aria-labelledby="versionTitle" hidden>
+  <div class="invoke-drawer-header">
+    <h2 id="versionTitle">版本信息</h2>
+    <button type="button" class="invoke-close" id="versionClose" aria-label="关闭版本信息" title="关闭"><svg class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="invoke-drawer-body">
+    <table class="ver-table">
+      <thead><tr><th>版本</th><th>构建时间</th><th>用户名称 / ID</th><th>备注</th><th>操作</th></tr></thead>
+      <tbody id="versionRows"></tbody>
+    </table>
+  </div>
+</aside>
+<div class="invoke-mask" id="versionMask" aria-hidden="true" hidden></div>
+<div class="ver-modal-mask" id="verConfigModal">
+  <div class="ver-modal">
+    <div class="ver-modal-head"><h3 id="verConfigTitle">部署配置</h3><button type="button" id="verConfigClose" aria-label="关闭">×</button></div>
+    <pre class="ver-json" id="verConfigJson"></pre>
+  </div>
+</div>
+<div class="ver-modal-mask" id="verCompareModal">
+  <div class="ver-modal ver-modal-wide">
+    <div class="ver-modal-head"><h3>版本对比</h3><button type="button" id="verCompareClose" aria-label="关闭">×</button></div>
+    <div class="ver-cmp-bar">
+      <label>基础版本<select class="select" id="cmpBase"></select></label>
+      <label>对比版本<select class="select" id="cmpTarget"></select></label>
+    </div>
+      <div class="ver-cmp-panels">
+        <div class="ver-panel"><h4 id="cmpBaseTitle"></h4><div id="cmpBaseJson"></div></div>
+        <div class="ver-panel"><h4 id="cmpTargetTitle"></h4><div id="cmpTargetJson"></div></div>
+      </div>
+    </div>
+</div>
+<div class="ver-cfm-mask" id="verConfirmModal" role="alertdialog" aria-modal="true" aria-labelledby="verConfirmTitle">
+  <div class="ver-cfm">
+    <div class="ver-cfm-head"><span class="ver-cfm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7.5v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="12" cy="19" r="1.6" fill="#fff"/></svg></span><h3 id="verConfirmTitle">版本回滚</h3></div>
+    <p class="ver-cfm-text" id="verConfirmText">确定回滚到 V2 版本吗？</p>
+    <div class="ver-cfm-ops"><button type="button" class="ver-cfm-ok" id="verConfirmOk">确定</button><button type="button" class="ver-cfm-cancel" id="verConfirmCancel">取消</button></div>
+  </div>
+</div>
+<script>
+const services=[
+ {id:'eas-m-demo7f2a91c',name:'qwen25-72b-instruct',status:'running',version:'V3',running:16,total:16,owner:'原型账号 / 当前用户',ownerId:'u-demo-current',center:'南宁推理中心',cluster:'nn-atlas-cluster-02',created:'2026-11-20 09:05:47',updated:'2026-11-24 18:34:44',mine:true,warn:true,tags:['生产','LLM']},
+ {id:'eas-m-demo28b6c4e',name:'deepseek-v3-chat',status:'running',version:'V2',running:32,total:32,owner:'智能应用 / 林然',ownerId:'u-demo-002',center:'南宁推理中心',cluster:'nn-atlas-cluster-03',created:'2026-11-18 10:46:15',updated:'2026-11-24 17:34:21',mine:false,warn:true,tags:['生产']},
+ {id:'eas-m-demo93a17bd',name:'qwen25-32b-instruct',status:'running',version:'V1',running:8,total:8,owner:'模型平台 / 陈晨',ownerId:'u-demo-003',center:'上海推理中心',cluster:'sh-cluster-01',created:'2026-11-20 11:08:18',updated:'2026-11-24 16:11:07',mine:false,warn:false,tags:['测试']},
+ {id:'eas-m-demo51c8f2a',name:'glm-45-air',status:'running',version:'V4',running:12,total:12,owner:'数据智能 / 周宁',ownerId:'u-demo-004',center:'上海推理中心',cluster:'sh-cluster-02',created:'2026-11-03 13:00:50',updated:'2026-11-23 22:37:18',mine:false,warn:true,tags:['灰度']},
+ {id:'eas-m-demo83d52f7',name:'llama31-70b-instruct',status:'stopped',version:'V5',running:0,total:0,owner:'模型平台 / 陈晨',ownerId:'u-demo-003',center:'南宁推理中心',cluster:'nn-atlas-cluster-01',created:'2026-09-30 12:33:29',updated:'2026-11-04 11:32:04',mine:false,warn:false,tags:['归档']},
+ {id:'eas-m-demo42b77e1',name:'qwen25-7b-instruct',status:'stopped',version:'V2',running:0,total:1,owner:'智能应用 / 林然',ownerId:'u-demo-002',center:'北京推理中心',cluster:'bj-cluster-01',created:'2026-10-08 18:45:13',updated:'2026-10-13 20:08:29',mine:false,warn:false,tags:['开发']},
+ {id:'eas-m-demo17c90b4',name:'inference-router',status:'deploying',version:'V6',running:3,total:4,owner:'平台工程 / 赵川',ownerId:'u-demo-005',center:'上海推理中心',cluster:'sh-cluster-02',created:'2026-11-24 09:32:34',updated:'2026-11-24 19:15:05',mine:false,warn:false,tags:['网关'],roles:['Gateway ×3','Scheduler ×1']},
+ {id:'eas-m-demopd03a1c2',name:'qwen25-72b-pd',status:'running',version:'V1',running:4,total:4,owner:'模型平台 / 陈晨',ownerId:'u-demo-003',center:'南宁推理中心',cluster:'nn-atlas-cluster-02',created:'2026-11-25 09:18:36',updated:'2026-11-25 10:20:16',mine:false,warn:false,tags:['PD分离'],roles:['Prefill ×3','Decode ×1']},
+ {id:'eas-m-demopd04b2d4',name:'deepseek-v3-pd',status:'running',version:'V2',running:6,total:6,owner:'智能应用 / 林然',ownerId:'u-demo-002',center:'南宁推理中心',cluster:'nn-atlas-cluster-03',created:'2026-11-25 09:26:18',updated:'2026-11-25 10:46:32',mine:false,warn:false,tags:['PD分离'],roles:['Prefill ×4','Decode ×2']},
+ {id:'eas-m-demopd02c1e3',name:'qwen25-32b-pd',status:'running',version:'V1',running:3,total:3,owner:'数据智能 / 周宁',ownerId:'u-demo-004',center:'北京推理中心',cluster:'bj-cluster-02',created:'2026-11-25 09:34:26',updated:'2026-11-25 10:52:40',mine:false,warn:false,tags:['PD分离'],roles:['Prefill ×2','Decode ×1']},
+ {id:'eas-m-demopd03d2f4',name:'llama31-70b-pd',status:'running',version:'V3',running:5,total:5,owner:'平台工程 / 赵川',ownerId:'u-demo-005',center:'上海推理中心',cluster:'sh-atlas-cluster-01',created:'2026-11-25 09:42:08',updated:'2026-11-25 10:58:19',mine:false,warn:false,tags:['PD分离'],roles:['Prefill ×3','Decode ×2']},
+ {id:'eas-m-demokvcache01',name:'shared-kvcache-service',status:'running',version:'V1',running:2,total:2,owner:'平台工程 / 赵川',ownerId:'u-demo-005',center:'上海推理中心',cluster:'sh-cluster-01',created:'2026-11-25 10:02:26',updated:'2026-11-25 11:02:08',mine:false,warn:false,tags:['缓存']}
+];
+const serviceTypes={'eas-m-demo17c90b4':'Gateway','eas-m-demokvcache01':'KVCache缓存'};
+services.forEach(s=>{s.type=serviceTypes[s.id]||'LLM'});
+const selected=new Set(),hiddenCols=new Set();let sortKey='',sortAsc=true,page=1;
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function icon(name){const paths={call:'<path d="M5 4h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C9 20 4 15 3 6c0-1 1-2 2-2Z"/>',log:'<path d="M6 3h9l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tag:'<path d="M20 13 13 20 4 11V4h7l9 9Z"/><circle cx="8.5" cy="8.5" r="1"/>',warn:'<path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 18h.01"/>',more:'<circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/>'};return '<svg class="icon icon-sm" viewBox="0 0 24 24">'+(paths[name]||'')+'</svg>'}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400)}
+function detailUrl(s,tab){return '模型服务详情.html?name='+encodeURIComponent(s.name)+'&id='+encodeURIComponent(s.id)+'#'+tab}
+function filtered(){const kw=$('searchInput').value.trim().toLowerCase(),type=$('searchType').value,status=$('statusFilter').value,serviceType=$('typeFilter').value;let rows=services.filter(s=>(!kw||String(s[type]).toLowerCase().includes(kw))&&(status==='all'||s.status===status)&&(serviceType==='all'||s.type===serviceType));if(sortKey)rows.sort((a,b)=>String(a[sortKey]).localeCompare(String(b[sortKey]))*(sortAsc?1:-1));return rows}
+const statusMeta={preparing:['准备中','status-preparing'],deploying:['部署中','status-deploying'],failed:['已失败','status-failed'],running:['运行中','status-running'],completed:['已完成','status-completed'],waiting:['等待中','status-waiting'],deleting:['删除中','status-deleting'],creating:['创建中','status-creating'],upgrading:['升级中','status-upgrading'],stopping:['停止中','status-stopping'],stopped:['已停止','status-stopped'],paused:['已暂停','status-paused'],starting:['启动中','status-starting']};
+function statusHtml(s){const m=statusMeta[s.status]||[s.status,'status-stopped'];return '<span class="status '+m[1]+'"><i class="status-dot"></i>'+m[0]+'</span>'}
+function render(){const rows=filtered(),size=+$('pageSize').value,pages=Math.max(1,Math.ceil(rows.length/size));if(page>pages)page=pages;const list=rows.slice((page-1)*size,page*size);$('serviceRows').innerHTML=list.map(s=>{const pct=s.total?Math.round(s.running/s.total*100):0,runClass=s.status==='stopped'?'off':(s.running===s.total?'good':'warn');return '<tr>'+
+ '<td class="check-col"><input type="checkbox" class="row-check" data-id="'+s.id+'" '+(selected.has(s.id)?'checked':'')+' aria-label="选择 '+esc(s.name)+'"></td>'+
+ '<td><div class="service-name">'+(s.warn?'<span class="warning-mark" title="存在需要关注的实例事件">'+icon('warn')+'</span>':'')+'<a href="'+detailUrl(s,'overview')+'" title="'+esc(s.name)+'">'+esc(s.name)+'</a></div><div class="sub-text" title="'+s.id+'">'+s.id+'</div></td>'+
+ '<td data-col="status">'+statusHtml(s)+'</td><td data-col="type">'+esc(s.type)+'</td><td data-col="version"><a class="version ver-link" title="查看版本信息" onclick="openVersionDrawer(\''+s.id+'\')">'+s.version+'</a></td>'+
+ '<td data-col="quick"><div class="quick-actions"><button type="button" data-action="invoke" data-id="'+s.id+'" title="调用信息" aria-label="查看 '+esc(s.name)+' 调用信息">'+icon('call')+'</button><a href="'+detailUrl(s,'logs')+'" title="日志">'+icon('log')+'</a><a href="'+detailUrl(s,'monitor')+'" title="监控">'+icon('chart')+'</a></div></td>'+
+ '<td data-col="running"><div class="run-count '+runClass+'">'+s.running+'/'+s.total+'</div><div class="run-track '+runClass+'"><i style="width:'+pct+'%"></i></div>'+(s.roles?'<div class="role-note">'+s.roles.join('<br>')+'</div>':'')+'</td>'+
+  '<td data-col="node"><div class="node-name" title="'+esc(s.center)+' / '+esc(s.cluster)+'">'+esc(s.center)+'</div><div class="sub-text">'+esc(s.cluster)+'</div></td><td data-col="owner"><div>'+esc(s.owner)+'</div><div class="sub-text">'+s.ownerId+'</div></td>'+
+ '<td data-col="created" class="time-value">'+s.created.replace(' ','<span>')+'</span></td><td data-col="updated" class="time-value">'+s.updated.replace(' ','<span>')+'</span></td>'+
+ '<td data-col="tags"><span class="tag-icon" title="'+s.tags.join(' / ')+'">'+icon('tag')+'</span><div><span class="tag-pill">'+s.tags[0]+'</span></div></td>'+
+ '<td><div class="row-actions"><a class="danger" data-action="delete" data-id="'+s.id+'">删除</a><span class="op-disabled" title="存储模板功能二期开放">存储模板</span>'+(s.status==='stopped'?'<a data-action="start" data-id="'+s.id+'">启动</a>':'<a data-action="stop" data-id="'+s.id+'">停止</a>')+'<a href="'+detailUrl(s,'events')+'">事件</a><a data-action="more" data-id="'+s.id+'" title="更多">'+icon('more')+'</a></div></td></tr>'}).join('');
+ $('emptyState').hidden=rows.length!==0;$('serviceTable').hidden=rows.length===0;$('totalCount').textContent='共 '+rows.length+' 条';document.querySelector('.page-btn.current').textContent=page;$('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages;bindRows();applyColumns();updateSelection()}
+function bindRows(){document.querySelectorAll('.row-check').forEach(c=>c.addEventListener('change',()=>{c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id);updateSelection()}));document.querySelectorAll('[data-action]').forEach(a=>a.addEventListener('click',()=>rowAction(a.dataset.action,a.dataset.id)))}
+function rowAction(action,id){const s=services.find(x=>x.id===id);if(action==='invoke'){openInvokeDrawer(id);return}if(action==='start'){s.status='running';s.total=Math.max(1,s.total);s.running=s.total;toast('已模拟启动服务：'+s.name);render()}else if(action==='stop'){s.status='stopped';s.running=0;toast('已模拟停止服务：'+s.name);render()}else if(action==='delete'){toast('原型演示：不会真实删除服务「'+s.name+'」')}else toast('更多操作：查看事件、复制服务 ID（原型演示）')}
+function updateSelection(){const checks=[...document.querySelectorAll('.row-check')],count=selected.size;$('batchDelete').disabled=!count;$('batchStop').disabled=!count;$('selectedInfo').textContent=count?'已选 '+count+' 项':'';const all=checks.length&&checks.every(c=>c.checked);$('checkAll').checked=all;$('checkAllBottom').checked=all}
+function applyColumns(){document.querySelectorAll('[data-col]').forEach(el=>el.hidden=hiddenCols.has(el.dataset.col))}
+function toggleAll(e){document.querySelectorAll('.row-check').forEach(c=>{c.checked=e.target.checked;c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id)});$('checkAll').checked=e.target.checked;$('checkAllBottom').checked=e.target.checked;updateSelection()}
+$('checkAll').addEventListener('change',toggleAll);$('checkAllBottom').addEventListener('change',toggleAll);
+['searchInput','searchType','statusFilter','typeFilter'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',()=>{page=1;render()}));$('pageSize').addEventListener('change',()=>{page=1;render()});
+$('prevPage').addEventListener('click',()=>{if(page>1){page--;render()}});$('nextPage').addEventListener('click',()=>{page++;render()});
+document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{if(sortKey===b.dataset.sort)sortAsc=!sortAsc;else{sortKey=b.dataset.sort;sortAsc=true}document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('columnBtn').addEventListener('click',e=>{e.stopPropagation();$('columnPanel').classList.toggle('open')});$('columnPanel').addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',()=>$('columnPanel').classList.remove('open'));
+const labels={status:'服务状态',type:'服务类型',version:'版本',quick:'快捷入口',running:'运行 / 总量',node:'部署节点',owner:'用户名称 / ID',created:'创建时间',updated:'更新时间',tags:'标签'};$('columnOptions').innerHTML=Object.entries(labels).map(([k,v])=>'<label class="column-option"><input type="checkbox" data-column="'+k+'" checked>'+v+'</label>').join('');document.querySelectorAll('[data-column]').forEach(c=>c.addEventListener('change',()=>{c.checked?hiddenCols.delete(c.dataset.column):hiddenCols.add(c.dataset.column);applyColumns()}));
+$('refreshBtn').addEventListener('click',()=>{render();toast('列表已刷新（演示数据）')});$('refreshRate').addEventListener('change',e=>toast(e.target.value==='0'?'已关闭自动刷新':'自动刷新间隔已设为 '+e.target.value+' 秒'));
+$('batchDelete').addEventListener('click',()=>toast('原型演示：不会对已选 '+selected.size+' 个服务执行真实删除'));$('batchStop').addEventListener('click',()=>{services.filter(s=>selected.has(s.id)).forEach(s=>{s.status='stopped';s.running=0});render();toast('已模拟停止选中的服务')});
+$('exportBtn').addEventListener('click',()=>{const rows=filtered(),csv='名称,ID,状态,服务类型,版本,运行/总量,部署节点,用户\n'+rows.map(s=>[s.name,s.id,s.status,s.type,s.version,s.running+'/'+s.total,s.center+' / '+s.cluster,s.owner].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='模型服务列表-演示数据.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已导出当前筛选结果')});
+let invokeTrigger=null,invokeCloseTimer=null;
+function openInvokeDrawer(id){const s=services.find(x=>x.id===id);if(!s)return;const path='/api/predict/'+encodeURIComponent(s.name);invokeTrigger=document.activeElement;$('intranetEndpoint').value='http://'+s.id+'-vpc.maas.example'+path;$('serviceEndpoint').value='http://'+s.id+'.maas.example'+path;$('publicEndpoint').value='https://'+s.id+'-public.maas.example'+path;$('invokeDrawer').dataset.serviceId=id;clearTimeout(invokeCloseTimer);$('invokeMask').hidden=false;$('invokeDrawer').hidden=false;document.body.classList.add('drawer-open');requestAnimationFrame(()=>{$('invokeMask').classList.add('open');$('invokeDrawer').classList.add('open');$('invokeClose').focus()})}
+function closeInvokeDrawer(){const drawer=$('invokeDrawer'),mask=$('invokeMask');if(drawer.hidden)return;clearTimeout(invokeCloseTimer);drawer.classList.remove('open');mask.classList.remove('open');document.body.classList.remove('drawer-open');const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:220;invokeCloseTimer=setTimeout(()=>{if(!drawer.classList.contains('open')){drawer.hidden=true;mask.hidden=true;if(invokeTrigger&&document.contains(invokeTrigger))invokeTrigger.focus()}},delay)}
+async function copyInvokeValue(targetId,button){const input=$(targetId),label=button.getAttribute('aria-label').replace(/^复制/,'');let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(input.value);copied=true}}catch(e){}if(!copied){try{input.focus();input.select();copied=document.execCommand('copy')}catch(e){}}button.focus();toast(copied?label+'已复制':'复制失败，请手动复制')}
+$('invokeClose').addEventListener('click',closeInvokeDrawer);$('invokeMask').addEventListener('click',closeInvokeDrawer);document.querySelectorAll('[data-copy-target]').forEach(b=>b.addEventListener('click',()=>copyInvokeValue(b.dataset.copyTarget,b)));
+document.addEventListener('keydown',e=>{const drawer=$('invokeDrawer');if(drawer.hidden)return;if(e.key==='Escape'){e.preventDefault();closeInvokeDrawer();return}if(e.key==='Tab'){const items=[...drawer.querySelectorAll('button,input')].filter(el=>!el.disabled),first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.querySelectorAll('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.demo)}));
+/* ============ 版本信息抽屉：版本记录 / 查看部署配置 / 版本对比 ============ */
+let VER_SVC=null,verTrigger=null,VER_ROLLBACK_V=null;
+function verRecords(s){
+  const cur=parseInt(String(s.version).replace(/\D/g,''),10)||1,recs=[];
+  for(let i=cur;i>=1&&i>cur-3;i--){
+    const d=new Date(s.updated.replace(' ','T'));
+    if(i<cur)d.setDate(d.getDate()-(cur-i)*2);
+    const p=n=>String(n).padStart(2,'0');
+    recs.push({v:'V'+i,time:d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()),dept:'实验室工程效能研发中心',user:(s.owner.split(' / ')[1])||'当前用户',current:i===cur});
+  }
+  return recs;
+}
+/* 各版本部署配置（JSON）：env 命名空间与镜像版本随版本号变化，保证比对有差异 */
+function verConfig(s,v){
+  const i=parseInt(String(v).replace(/\D/g,''),10)||1;
+  return {
+    cloud:{networking:{security_group_id:'sg-demo42a18c',vpc_id:'vpc-demo21c8a07f',vswitch_id:'vsw-demo01a,vsw-demo02b,vsw-demo03c'}},
+    features:{eas:{aliyun:{'com/enable-properties':'true'}}},
+    labels:{InferXServiceType:s.type==='LLM'?'inference':s.type,InferXWorkstation:'group_test_common_router'},
+    members:[{containers:[{env:[{name:'FLASHKV_FORCE_REINSTALL_WHL',value:'1'},{name:'FLASHKV_KEY_NAMESPACE',value:'dsv41_1017_coding_120'+i}],image:'registry.demo.internal/pai/vllm:0.8.'+(i%2?'1':'2')+'-b300-cu130',ports:[{container_port:8000}],resources:{cpu:100,gpu:4,memory:'1000Gi'},script:'vllm serve /models/'+s.name+' --tensor-parallel-size 4 --port 8000'}],replicas:s.total,generation:i}]
+  };
+}
+function openVersionDrawer(id){
+  VER_SVC=services.find(x=>x.id===id);if(!VER_SVC)return;
+  verTrigger=document.activeElement;
+  $('versionTitle').textContent='版本信息 · '+VER_SVC.name;
+  renderVersionRows();
+  $('versionMask').hidden=false;$('versionDrawer').hidden=false;document.body.classList.add('drawer-open');
+  requestAnimationFrame(()=>{$('versionMask').classList.add('open');$('versionDrawer').classList.add('open');$('versionClose').focus()});
+}
+function closeVersionDrawer(){
+  const drawer=$('versionDrawer'),mask=$('versionMask');
+  if(drawer.hidden)return;
+  drawer.classList.remove('open');mask.classList.remove('open');document.body.classList.remove('drawer-open');
+  setTimeout(()=>{drawer.hidden=true;mask.hidden=true;if(verTrigger&&document.contains(verTrigger))verTrigger.focus()},220);
+}
+/* 回滚执行：确认框「确定」后调用 */
+function doRollback(v){
+  VER_SVC.version=v;VER_SVC.updated=(function(){const d=new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())})();
+  render();renderVersionRows();
+  toast('已模拟回滚到 '+v+'（演示数据）');
+}
+function renderVersionRows(){
+  if(!VER_SVC)return;
+  const recs=verRecords(VER_SVC);
+  $('versionRows').innerHTML=recs.map(r=>
+    '<tr>'+
+    '<td class="ver-v">'+r.v+'</td>'+
+    '<td class="ver-time">'+r.time+'</td>'+
+    '<td><div class="ver-dept">'+r.dept+'</div><div class="sub-text">'+r.user+'</div></td>'+
+    '<td><button type="button" class="ver-pencil" onclick="toast(\'版本备注编辑为原型占位操作\')" title="编辑备注"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></td>'+
+    '<td class="ver-ops">'+(r.current?'<span class="ver-cur">当前版本已部署</span>':'<a class="rollback-link">回滚到此版本</a>')+'<a onclick="viewVerConfig(\''+r.v+'\')">查看部署配置</a><a onclick="openVerCompare(\''+r.v+'\')">版本对比</a></td>'+
+    '</tr>').join('');
+  $('versionRows').querySelectorAll('.rollback-link').forEach(a=>a.addEventListener('click',()=>{
+    const v=a.closest('tr').querySelector('.ver-v').textContent;
+    VER_ROLLBACK_V=v;
+    $('verConfirmText').textContent='确定回滚到 '+v+' 版本吗？';
+    $('verConfirmModal').classList.add('open');
+    $('verConfirmOk').focus();
+  }));
+}
+/* JSON 行级语法着色（esc 后处理，引号为 &quot;） */
+function jsonLine(t){
+  t=esc(t);
+  return t.replace(/(&quot;(?:\\.|[^&])*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g,(m,str,colon,bool,num)=>{
+    if(str)return '<span class="'+(colon?'jk':'js2')+'">'+str+'</span>'+(colon||'');
+    if(bool)return '<span class="jb">'+bool+'</span>';
+    if(num)return '<span class="jn">'+num+'</span>';
+    return m;
+  });
+}
+function viewVerConfig(v){
+  $('verConfigTitle').textContent='部署配置 · '+v+'（'+(VER_SVC?VER_SVC.name:'')+'）';
+  $('verConfigJson').innerHTML=JSON.stringify(verConfig(VER_SVC,v),null,2).split('\n').map(jsonLine).join('\n');
+  $('verConfigModal').classList.add('open');
+}
+function openVerCompare(v){
+  const vs=verRecords(VER_SVC).map(r=>r.v);
+  const idx=vs.indexOf(v);
+  const target=vs[idx+1]||(vs.filter(x=>x!==v)[0]||vs[0]);
+  $('cmpBase').innerHTML=vs.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('');
+  $('cmpTarget').innerHTML=vs.map(x=>'<option'+(x===target?' selected':'')+'>'+x+'</option>').join('');
+  renderCompare();
+  $('verCompareModal').classList.add('open');
+}
+/* 双栏逐行对齐，差异行红色高亮 */
+function renderCompare(){
+  const a=$('cmpBase').value,b=$('cmpTarget').value;
+  const la=JSON.stringify(verConfig(VER_SVC,a),null,2).split('\n').map(jsonLine);
+  const lb=JSON.stringify(verConfig(VER_SVC,b),null,2).split('\n').map(jsonLine);
+  const n=Math.max(la.length,lb.length),rowsA=[],rowsB=[];
+  for(let i=0;i<n;i++){
+    const x=la[i]||'',y=lb[i]||'',d=x!==y;
+    rowsA.push('<div class="vrow'+(d?' d':'')+'"><span class="vno">'+(i+1)+'</span><span class="vtx">'+x+'</span></div>');
+    rowsB.push('<div class="vrow'+(d?' d':'')+'"><span class="vno">'+(i+1)+'</span><span class="vtx">'+y+'</span></div>');
+  }
+  $('cmpBaseTitle').textContent=a;$('cmpTargetTitle').textContent=b;
+  $('cmpBaseJson').innerHTML=rowsA.join('');$('cmpTargetJson').innerHTML=rowsB.join('');
+}
+$('versionClose').addEventListener('click',closeVersionDrawer);
+$('versionMask').addEventListener('click',closeVersionDrawer);
+$('verConfigClose').addEventListener('click',()=>$('verConfigModal').classList.remove('open'));
+$('verConfigModal').addEventListener('click',e=>{if(e.target===$('verConfigModal'))$('verConfigModal').classList.remove('open')});
+$('verCompareClose').addEventListener('click',()=>$('verCompareModal').classList.remove('open'));
+$('verCompareModal').addEventListener('click',e=>{if(e.target===$('verCompareModal'))$('verCompareModal').classList.remove('open')});
+['cmpBase','cmpTarget'].forEach(id=>$(id).addEventListener('change',renderCompare));
+$('verConfirmOk').addEventListener('click',()=>{$('verConfirmModal').classList.remove('open');if(VER_ROLLBACK_V){const v=VER_ROLLBACK_V;VER_ROLLBACK_V=null;doRollback(v)}});
+$('verConfirmCancel').addEventListener('click',()=>$('verConfirmModal').classList.remove('open'));
+$('verConfirmModal').addEventListener('click',e=>{if(e.target===$('verConfirmModal'))$('verConfirmModal').classList.remove('open')});
+document.addEventListener('keydown',e=>{const d=$('versionDrawer');if(d.hidden)return;if(e.key==='Escape'){e.preventDefault();const cfm=$('verConfirmModal');if(cfm.classList.contains('open')){cfm.classList.remove('open');return}closeVersionDrawer()}});
+render();
+</script>
+</body>
+</html>
