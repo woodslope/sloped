@@ -7,7 +7,7 @@
 <title>模型服务详情 · 星辰MaaS平台</title>
 <style>
 :root{--primary:#1664ff;--primary-hover:#0952d6;--ink:#0f1e33;--text:#1f2d3d;--secondary:#5b6b80;--muted:#8a94a6;--bg:#f4f7fb;--card:#fff;--border:#dbe4ef;--line:#e8edf3;--success:#16a34a;--warning:#d97706;--danger:#d54941;--accent-light:#e8f0fe;--code:#171b24}
-*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--bg);font:12px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a,select,input{outline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid rgba(22,100,255,.35)}a{color:var(--primary);text-decoration:none;cursor:pointer}a:hover{color:var(--primary-hover)}button{cursor:pointer}[hidden]{display:none!important}.icon{width:16px;height:16px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.icon-sm{width:14px;height:14px}.topbar{height:52px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:24px;position:relative;z-index:20}.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:650;color:var(--ink);white-space:nowrap}.brand-mark{width:27px;height:27px;border-radius:6px;background:linear-gradient(145deg,#0f1e33,#1664ff);display:grid;place-items:center;color:#fff}.brand-mark svg{width:18px;height:18px}.brand-edition{font-size:10px;font-weight:500;color:var(--secondary);border-left:1px solid var(--border);padding-left:9px}.prototype{font-size:10px;line-height:18px;padding:0 6px;color:var(--primary);background:var(--accent-light);border:1px solid #c9d6f3;border-radius:3px}.topnav{display:flex;align-self:stretch;gap:24px}.topnav a{display:flex;align-items:center;color:var(--secondary);font-size:13px;position:relative}.topnav a.active{color:var(--primary);font-weight:600}.topnav a.active:after{content:"";height:2px;background:var(--primary);position:absolute;left:0;right:0;bottom:0}.global-search{height:30px;max-width:360px;flex:1;margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 10px;background:#f5f7fa;border:1px solid #edf0f4;border-radius:4px;color:var(--muted)}.global-search input{width:100%;border:0;background:transparent;color:var(--text);outline:0}.top-actions{display:flex;align-items:center;gap:16px;color:var(--secondary);white-space:nowrap}.top-actions>a{color:var(--secondary)}.user{display:flex;align-items:center;gap:8px;border-left:1px solid var(--border);padding-left:16px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:var(--primary);font-weight:650}.user-text{line-height:1.25;color:var(--text)}.user-text small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.page{padding:0 20px 30px}.breadcrumb{height:42px;display:flex;align-items:center;color:var(--muted);gap:8px;min-width:0}.breadcrumb a{color:var(--secondary)}.breadcrumb .sep{color:#b2bac6}.breadcrumb .current{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-header{background:#fff;border:1px solid var(--border);border-bottom:0;border-radius:4px 4px 0 0;padding:16px 18px 0}.service-main{display:flex;align-items:flex-start;gap:16px;padding-bottom:15px}.service-identity{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}.back-btn{width:28px;height:28px;display:grid;place-items:center;border:1px solid #d8e0ea;border-radius:3px;color:#546176;flex:none}.service-title-row{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}.service-title{font-size:18px;line-height:1.4;color:var(--ink);font-weight:650;word-break:break-all}.lock-icon{color:#c58b23}.status{display:inline-flex;align-items:center;gap:5px;color:var(--success);white-space:nowrap}.status.stopped{color:#8b95a3}.status-dot{width:7px;height:7px;border-radius:50%;background:currentColor}.feature-tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.feature-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;background:#f3f6fa;color:#5c6879;border:1px solid #e4eaf1;border-radius:3px;font-size:11px}.service-actions{display:flex;align-items:center;gap:8px;flex:none}.btn{height:30px;padding:0 13px;border:1px solid #cfd8e5;background:#fff;color:#354156;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.btn:hover{color:var(--primary);border-color:var(--primary)}.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-hover);color:#fff}.btn:disabled{background:#f4f6f8;color:#abb3bf;border-color:#e2e7ed;cursor:not-allowed}.select,.text-input{height:30px;border:1px solid #cfd8e5;background:#fff;border-radius:3px;color:#3c4657;padding:0 9px}.select:focus,.text-input:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(22,100,255,.08);outline:0}.refresh-select{width:58px;padding:0 4px;color:var(--secondary)}.action-wrap{position:relative}.popover{display:none;position:absolute;right:0;top:36px;width:158px;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 6px 24px rgba(15,30,51,.12);padding:5px;z-index:30}.popover.open{display:block}.popover a,.popover button{display:flex;width:100%;padding:8px 10px;border:0;background:#fff;color:var(--text);text-align:left;border-radius:3px}.popover a:hover,.popover button:hover{background:#f0f5ff;color:var(--primary)}.detail-tabs{display:flex;align-items:center;gap:26px;border-top:1px solid var(--line);padding:0 18px;height:45px;overflow:auto;white-space:nowrap}.detail-tab{height:45px;border:0;background:transparent;padding:0 1px;color:#4e5a6b;position:relative;flex:none}.detail-tab:hover{color:var(--primary)}.detail-tab.active{color:var(--primary);font-weight:600}.detail-tab.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--primary)}.tab-panel{display:none;padding-top:14px}.tab-panel.active{display:block}.overview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:14px;align-items:start}.column-stack{display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:4px}.card-head{height:43px;padding:0 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.card-title{font-size:13px;color:var(--ink);font-weight:650;margin:0}.card-link{border:0;background:transparent;color:var(--primary);padding:4px;display:inline-flex;align-items:center;gap:4px}.card-body{padding:14px 16px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 32px}.info-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;min-width:0}.info-label{color:var(--secondary)}.info-value{color:#273447;min-width:0;word-break:break-all}.extra-fields{display:none}.card.expanded .extra-fields{display:grid}.resource-main{display:flex;align-items:center;gap:14px}.replica-number{font-size:28px;font-weight:650;color:var(--ink);line-height:1}.replica-unit{font-size:12px;color:var(--secondary);margin-left:5px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--bg);font:12px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a,select,input{outline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid rgba(22,100,255,.35)}a{color:var(--primary);text-decoration:none;cursor:pointer}a:hover{color:var(--primary-hover)}button{cursor:pointer}[hidden]{display:none!important}.icon{width:16px;height:16px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.icon-sm{width:14px;height:14px}.topbar{height:52px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:24px;position:relative;z-index:20}.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:650;color:var(--ink);white-space:nowrap}.brand-mark{width:27px;height:27px;border-radius:6px;background:linear-gradient(145deg,#0f1e33,#1664ff);display:grid;place-items:center;color:#fff}.brand-mark svg{width:18px;height:18px}.brand-edition{font-size:10px;font-weight:500;color:var(--secondary);border-left:1px solid var(--border);padding-left:9px}.prototype{font-size:10px;line-height:18px;padding:0 6px;color:var(--primary);background:var(--accent-light);border:1px solid #c9d6f3;border-radius:3px}.topnav{display:flex;align-self:stretch;gap:24px}.topnav a{display:flex;align-items:center;color:var(--secondary);font-size:13px;position:relative}.topnav a.active{color:var(--primary);font-weight:600}.topnav a.active:after{content:"";height:2px;background:var(--primary);position:absolute;left:0;right:0;bottom:0}.global-search{height:30px;max-width:360px;flex:1;margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 10px;background:#f5f7fa;border:1px solid #edf0f4;border-radius:4px;color:var(--muted)}.global-search input{width:100%;border:0;background:transparent;color:var(--text);outline:0}.top-actions{display:flex;align-items:center;gap:16px;color:var(--secondary);white-space:nowrap}.top-actions>a{color:var(--secondary)}.user{display:flex;align-items:center;gap:8px;border-left:1px solid var(--border);padding-left:16px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:var(--primary);font-weight:650}.user-text{line-height:1.25;color:var(--text)}.user-text small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.page{padding:0 20px 30px}.breadcrumb{height:42px;display:flex;align-items:center;color:var(--muted);gap:8px;min-width:0}.breadcrumb a{color:var(--secondary)}.breadcrumb .sep{color:#b2bac6}.breadcrumb .current{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-header{background:#fff;border:1px solid var(--border);border-bottom:0;border-radius:4px 4px 0 0;padding:16px 18px 0}.service-main{display:flex;align-items:flex-start;gap:16px;padding-bottom:15px}.service-identity{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}.back-btn{width:28px;height:28px;display:grid;place-items:center;border:1px solid #d8e0ea;border-radius:3px;color:#546176;flex:none}.service-title-row{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}.service-title{font-size:18px;line-height:1.4;color:var(--ink);font-weight:650;word-break:break-all}.lock-icon{color:#c58b23}.status{display:inline-flex;align-items:center;gap:5px;color:var(--success);white-space:nowrap}.status.deploying{color:#975a0c}.status.deploying .status-dot{background:currentColor}.status.stopped{color:#8b95a3}.status-dot{width:7px;height:7px;border-radius:50%;background:currentColor}.feature-tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.feature-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;background:#f3f6fa;color:#5c6879;border:1px solid #e4eaf1;border-radius:3px;font-size:11px}.service-actions{display:flex;align-items:center;gap:8px;flex:none}.btn{height:30px;padding:0 13px;border:1px solid #cfd8e5;background:#fff;color:#354156;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.btn:hover{color:var(--primary);border-color:var(--primary)}.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-hover);color:#fff}.btn:disabled{background:#f4f6f8;color:#abb3bf;border-color:#e2e7ed;cursor:not-allowed}.select,.text-input{height:30px;border:1px solid #cfd8e5;background:#fff;border-radius:3px;color:#3c4657;padding:0 9px}.select:focus,.text-input:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(22,100,255,.08);outline:0}.refresh-select{width:58px;padding:0 4px;color:var(--secondary)}.action-wrap{position:relative}.popover{display:none;position:absolute;right:0;top:36px;width:158px;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 6px 24px rgba(15,30,51,.12);padding:5px;z-index:30}.popover.open{display:block}.popover a,.popover button{display:flex;width:100%;padding:8px 10px;border:0;background:#fff;color:var(--text);text-align:left;border-radius:3px}.popover a:hover,.popover button:hover{background:#f0f5ff;color:var(--primary)}.detail-tabs{display:flex;align-items:center;gap:26px;border-top:1px solid var(--line);padding:0 18px;height:45px;overflow:auto;white-space:nowrap}.detail-tab{height:45px;border:0;background:transparent;padding:0 1px;color:#4e5a6b;position:relative;flex:none}.detail-tab:hover{color:var(--primary)}.detail-tab.active{color:var(--primary);font-weight:600}.detail-tab.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--primary)}.tab-panel{display:none;padding-top:14px}.tab-panel.active{display:block}.overview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:14px;align-items:start}.column-stack{display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:4px}.card-head{height:43px;padding:0 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.card-title{font-size:13px;color:var(--ink);font-weight:650;margin:0}.card-link{border:0;background:transparent;color:var(--primary);padding:4px;display:inline-flex;align-items:center;gap:4px}.card-body{padding:14px 16px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 32px}.info-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;min-width:0}.info-label{color:var(--secondary)}.info-value{color:#273447;min-width:0;word-break:break-all}.extra-fields{display:none}.card.expanded .extra-fields{display:grid}.resource-main{display:flex;align-items:center;gap:14px}.replica-number{font-size:28px;font-weight:650;color:var(--ink);line-height:1}.replica-unit{font-size:12px;color:var(--secondary);margin-left:5px}
   .resource-times{font-size:22px;font-weight:600;color:#c3cad6;line-height:1;flex:none}
   .scale-pd-fields{display:flex;flex-direction:column;gap:16px}.resource-spec{background:#f6f8fb;border:1px solid #e8edf3;padding:9px 12px;border-radius:3px;flex:1}.resource-spec b{display:block;font-weight:500;color:#344054;margin-bottom:3px}.resource-spec span{color:var(--secondary)}.network-alert{background:#fff2f0;border:1px solid #ffccc7;color:#a43b35;padding:10px 12px;border-radius:3px;margin-bottom:13px}.network-alert strong{display:block;font-weight:550;margin-bottom:2px}.alert-actions{display:flex;gap:12px;margin-top:5px}.alert-actions a{color:#a43b35;text-decoration:underline}.instance-card{margin-top:14px}.instance-tools{display:flex;align-items:center;gap:8px}.instance-tools .text-input{width:190px}.icon-btn{width:30px;height:30px;border:0;background:transparent;color:#657086;display:inline-grid;place-items:center;border-radius:3px;padding:0}.icon-btn:hover{background:#eef4ff;color:var(--primary)}.table-region{overflow:auto;width:100%}.table{border-collapse:collapse;width:100%;min-width:1120px;font-size:11px}.table th{height:39px;background:#f7f9fc;color:#4b5565;font-weight:500;text-align:left;padding:0 10px;border-bottom:1px solid var(--border);white-space:nowrap}.table td{min-height:54px;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;color:#3d4756}.table tbody tr:hover{background:#f7faff}.sub-text{font-size:10px;color:var(--muted);margin-top:4px}.container-ok{color:var(--success)}.instance-actions{display:flex;gap:8px;white-space:nowrap}.instance-actions a{font-size:11px}.code-panel{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden}.code-toolbar{height:45px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--line)}.code-toolbar .spacer{flex:1}.code-wrap{position:relative}.code{margin:0;padding:16px 18px 22px;background:var(--code);color:#d7dce6;min-height:570px;max-height:72vh;overflow:auto;font:12px/1.65 "Cascadia Code",Consolas,monospace;white-space:pre;tab-size:2}.code.wrap{white-space:pre-wrap;word-break:break-all}.code-line{display:block;min-height:19px}.line-no{display:inline-block;width:38px;color:#596273;user-select:none;text-align:right;margin-right:16px}.json-key{color:#7dd3fc}.json-string{color:#eab308}.json-number{color:#f0abfc}.json-boolean{color:#86efac}.monitor-filters,.log-filters{background:#fff;border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;gap:9px;border-radius:4px;margin-bottom:12px;flex-wrap:wrap}.segmented{display:flex;border:1px solid #d8e0ea;border-radius:3px;overflow:hidden}.segmented button{height:28px;padding:0 12px;border:0;border-right:1px solid #e3e8ef;background:#fff;color:var(--secondary)}.segmented button:last-child{border-right:0}.segmented button.active{background:#edf4ff;color:var(--primary);font-weight:550}.filter-spacer{flex:1}.monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.monitor-section{margin-bottom:12px}.section-collapse{width:100%;height:38px;border:1px solid var(--border);background:#fff;display:flex;align-items:center;gap:7px;padding:0 12px;color:var(--ink);font-weight:600;border-radius:4px 4px 0 0}.section-collapse .arrow{transition:transform .15s}.section-collapse.closed .arrow{transform:rotate(-90deg)}.section-collapse.closed{border-radius:4px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px}.chart-grid.three{grid-template-columns:repeat(3,1fr)}.chart-card{background:#fff;border:1px solid var(--border);border-radius:4px;min-width:0}.chart-head{height:40px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #f0f2f5;padding:0 12px}.chart-title{font-weight:550;color:#303b4b}.chart-head .select{position:absolute;right:10px;height:25px;font-size:10px}.chart-canvas{display:block;width:100%;height:210px}.chart-legend{min-height:34px;padding:6px 12px 9px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--secondary);font-size:10px}.legend-item{display:inline-flex;align-items:center;gap:4px}.legend-swatch{width:12px;height:3px;border-radius:2px}.collapsed-content{display:none}.log-filters .select{min-width:150px}.log-search{display:flex;width:280px}.log-search .text-input{border-radius:3px 0 0 3px;flex:1;min-width:0}.log-search .btn{border-radius:0 3px 3px 0;margin-left:-1px}.date-input{width:176px}.table-search-input{min-width:0}.terminal{background:#11151c;border:1px solid #272d38;border-radius:4px;overflow:auto;max-height:680px;padding:8px 0;color:#c8d0dc;font:11px/1.65 "Cascadia Code",Consolas,monospace}.log-line{display:grid;grid-template-columns:52px minmax(max-content,1fr);min-height:19px;padding-right:18px}.log-line:hover{background:#1a2230}.log-no{text-align:right;padding-right:12px;color:#4f5c6e;user-select:none}.log-time{color:#8b98aa}.log-info{color:#6fd08c}.log-message{color:#d5dce6}.log-empty{padding:50px;text-align:center;color:#8b98aa}.callout{padding:10px 13px;background:#edf5ff;border:1px solid #d6e6fb;border-left:3px solid var(--primary);border-radius:3px;color:#40536b;display:flex;align-items:center;gap:8px}.event-card{background:#fff;border:1px solid var(--border);border-radius:4px}.event-toolbar{padding:10px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.event-toolbar .callout{flex:1}.event-table{min-width:900px}.numeric{text-align:right!important}.normal-label{color:var(--primary)}.placeholder{min-height:420px;display:grid;place-items:center;background:#fff;border:1px solid var(--border);border-radius:4px;text-align:center;padding:30px}.placeholder-graphic{width:64px;height:64px;border:1px solid #cfdef3;background:#f1f6ff;border-radius:12px;display:grid;place-items:center;color:var(--primary);margin:0 auto 16px}.placeholder h2{font-size:17px;margin:0 0 8px;color:var(--ink)}.placeholder p{margin:0 0 18px;color:var(--secondary)}.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:60}.modal-mask.open{display:flex}.modal{background:#fff;width:680px;max-width:100%;max-height:90vh;border-radius:6px;box-shadow:0 16px 48px rgba(15,23,42,.22);display:flex;flex-direction:column}.modal-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modal-head h2{margin:0;font-size:15px;color:var(--ink)}.modal-body{padding:16px 18px;overflow:auto}.modal-foot{padding:11px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.endpoint{padding:10px 12px;background:#f6f8fb;border:1px solid var(--line);font-family:Consolas,monospace;word-break:break-all;margin:6px 0 14px}.mini-code{padding:12px;background:#171b24;color:#d6deea;border-radius:3px;white-space:pre-wrap;word-break:break-all;font:11px/1.7 Consolas,monospace}.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-8px);padding:10px 16px;background:#fff;border:1px solid var(--border);border-left:3px solid var(--primary);box-shadow:0 6px 24px rgba(15,30,51,.14);border-radius:4px;color:var(--text);opacity:0;visibility:hidden;transition:.18s;z-index:100;max-width:80vw}.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.back-to-top{position:fixed;right:24px;bottom:24px;width:36px;height:36px;border:1px solid #c9d6f3;background:#fff;color:var(--primary);border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 16px rgba(15,30,51,.12);opacity:0;visibility:hidden;transition:.15s}.back-to-top.visible{opacity:1;visibility:visible}.paragraph{color:var(--secondary)}.list{padding-left:18px}.stat{font-variant-numeric:tabular-nums}
 @media(max-width:1100px){.topnav,.global-search{display:none}.top-actions{margin-left:auto}.overview-grid{grid-template-columns:1fr}.chart-grid.three{grid-template-columns:1fr 1fr}.service-main{flex-wrap:wrap}.service-actions{margin-left:auto}}
@@ -82,7 +82,7 @@
   .invoke-copy:hover{color:var(--primary);background:#f2f7ff}
   body.drawer-open{overflow:hidden}
   /* 版本信息抽屉与部署配置/版本对比/回滚确认弹窗（与列表页口径一致） */
-  .ver-link{cursor:pointer}
+  :where(.ver-link,#basicVersionLink,.ver-ops button,.row-actions button){border:0;background:transparent;padding:0;font:inherit;color:#1664ff;cursor:pointer}
   .ver-table{width:100%;border-collapse:collapse;font-size:12.5px}
   .ver-table th{background:#f5f7fa;color:#4e5969;font-weight:500;text-align:left;padding:9px 10px;border-bottom:1px solid #e5e6eb;white-space:nowrap}
   .ver-table td{padding:12px 10px;border-bottom:1px solid #f0f2f5;vertical-align:top}
@@ -92,8 +92,8 @@
   .ver-table .sub-text{margin-top:2px}
   .ver-pencil{background:none;border:none;color:#8a94a6;cursor:pointer;padding:2px}
   .ver-pencil:hover{color:#1664ff}
-  .ver-ops a{color:#1664ff;cursor:pointer;margin-right:10px;white-space:nowrap}
-  .ver-ops a:hover{text-decoration:underline}
+  .ver-ops button{color:#1664ff;cursor:pointer;margin-right:10px;white-space:nowrap}
+  .ver-ops button:hover{text-decoration:underline}
   .ver-cur{color:#a4adbb;font-size:12px;margin-right:10px}
   .ver-modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:26px}
   .ver-modal-mask.open{display:flex}
@@ -277,17 +277,17 @@
 </head>
 <body class="mode-auto" data-palette="ink-blue">
 <header class="topbar">
-  <a class="brand" href="模型服务列表.html" aria-label="星辰MaaS平台首页"><span class="brand-company"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="maasBrandGradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#2f7cff"/><stop offset="1" stop-color="#7047d7"/></linearGradient></defs><path fill="url(#maasBrandGradient)" d="m16 2.8 4 9.2 9.2 4-9.2 4-4 9.2-4-9.2-9.2-4 9.2-4 4-9.2Z"/><path fill="#fff" fill-opacity=".86" d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2L16 9Z"/></svg></span><span class="brand-company-name">天翼AI</span></span><span class="brand-title">星辰MaaS平台</span></a>
-  <nav class="topnav"><a href="#" data-demo="工作台为原型占位入口">工作台</a><a class="active" href="模型服务列表.html">模型服务</a><a href="#" data-demo="资源管理为原型占位入口">资源管理</a></nav>
+  <a class="brand" href="1.html" aria-label="星辰MaaS平台首页"><span class="brand-company"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="maasBrandGradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#2f7cff"/><stop offset="1" stop-color="#7047d7"/></linearGradient></defs><path fill="url(#maasBrandGradient)" d="m16 2.8 4 9.2 9.2 4-9.2 4-4 9.2-4-9.2-9.2-4 9.2-4 4-9.2Z"/><path fill="#fff" fill-opacity=".86" d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2L16 9Z"/></svg></span><span class="brand-company-name">天翼AI</span></span><span class="brand-title">星辰MaaS平台</span></a>
+  <nav class="topnav"><a href="#" data-demo="工作台为原型占位入口">工作台</a><a class="active" href="1.html">模型服务</a><a href="#" data-demo="资源管理为原型占位入口">资源管理</a></nav>
   <label class="global-search"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input aria-label="全局搜索" placeholder="搜索服务、资源或文档"></label>
   <div class="top-actions"><a href="#" data-demo="帮助文档为原型占位入口">文档</a><a href="#" data-demo="工单支持为原型占位入口">工单</a><a href="#" data-demo="通知中心为原型占位入口"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><div class="user"><span class="avatar">原</span><div class="user-text">原型用户<small>演示账号</small></div><span class="user-more" aria-hidden="true">⋮</span></div></div>
 </header>
 <main class="page">
-  <div class="breadcrumb"><a href="模型服务列表.html">模型服务</a><span class="sep">/</span><a href="模型服务列表.html">推理服务</a><span class="sep">/</span><span class="current" data-service-name>qwen25-72b-instruct</span></div>
+  <div class="breadcrumb"><a href="1.html">模型服务</a><span class="sep">/</span><a href="1.html">推理服务</a><span class="sep">/</span><span class="current" data-service-name>qwen25-72b-instruct</span></div>
   <section class="service-header">
     <div class="service-main">
-      <div class="service-identity"><a class="back-btn" href="模型服务列表.html" aria-label="返回列表"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><div><div class="service-title-row"><h1 class="service-title" data-service-name>qwen25-72b-instruct</h1><span class="status" id="serviceStatus"><i class="status-dot"></i><span>运行中</span></span><div class="pd-role-switcher" id="pdRoleSwitcher" role="group" aria-label="PD 服务角色视图" hidden><button type="button" class="active" data-pd-role="main" aria-pressed="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 4v2"/></svg>主服务</button><button type="button" data-pd-role="prefill" aria-pressed="false"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Prefill</button><button type="button" data-pd-role="decode" aria-pressed="false"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Decode</button></div></div></div></div>
-      <div class="service-actions"><span class="pd-action-scope" id="pdActionScope" hidden><span>操作对象</span><i></i><strong id="pdActionScopeName">主服务</strong></span><svg class="icon icon-sm pd-refresh-clock" id="pdRefreshClock" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><select class="select refresh-select" id="detailRefresh" aria-label="自动刷新频率"><option>3s</option><option>10s</option><option>30s</option><option>关闭</option></select><button class="btn" id="stopService">停止</button><a class="btn" id="updateService" href="模型服务部署.html">更新</a><div class="action-wrap"><button class="btn" id="moreBtn">更多<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="popover" id="moreMenu"><a href="模型服务部署.html">克隆服务</a><button data-tab-jump="events">查看部署事件</button><button id="copyServiceId">复制服务 ID</button><button data-demo="删除服务仅作原型展示，不会执行真实操作">删除服务</button></div></div></div>
+      <div class="service-identity"><a class="back-btn" href="1.html" aria-label="返回列表"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><div><div class="service-title-row"><h1 class="service-title" data-service-name>qwen25-72b-instruct</h1><span class="status" id="serviceStatus"><i class="status-dot"></i><span>运行中</span></span><div class="pd-role-switcher" id="pdRoleSwitcher" role="group" aria-label="PD 服务角色视图" hidden><button type="button" class="active" data-pd-role="main" aria-pressed="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 4v2"/></svg>主服务</button><button type="button" data-pd-role="prefill" aria-pressed="false"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Prefill</button><button type="button" data-pd-role="decode" aria-pressed="false"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Decode</button></div></div></div></div>
+      <div class="service-actions"><span class="pd-action-scope" id="pdActionScope" hidden><span>操作对象</span><i></i><strong id="pdActionScopeName">主服务</strong></span><svg class="icon icon-sm pd-refresh-clock" id="pdRefreshClock" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><select class="select refresh-select" id="detailRefresh" aria-label="自动刷新频率"><option>3s</option><option>10s</option><option>30s</option><option>关闭</option></select><button class="btn" id="stopService">停止</button><a class="btn" id="updateService" href="0.html">更新</a><div class="action-wrap"><button class="btn" id="moreBtn">更多<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="popover" id="moreMenu"><a id="cloneService" href="0.html">克隆服务</a><button data-tab-jump="events">查看部署事件</button><button id="copyServiceId">复制服务 ID</button><button data-demo="删除服务仅作原型展示，不会执行真实操作">删除服务</button></div></div></div>
     </div>
     <nav class="detail-tabs" role="tablist" aria-label="服务详情标签">
       <button class="detail-tab active" data-tab="overview" role="tab">概览</button><button class="detail-tab" data-tab="logs" role="tab">日志</button><button class="detail-tab" data-tab="monitor" role="tab">监控</button><button class="detail-tab" data-tab="config" role="tab">服务配置</button><button class="detail-tab" data-tab="events" role="tab">事件</button>
@@ -305,18 +305,18 @@
                 <div class="info-grid">
                   <div class="info-item"><span class="info-label">所属项目</span><span class="info-value">demo-project / 模型研发项目</span></div>
                   <div class="info-item"><span class="info-label">模型名称</span><span class="info-value" id="basicModelName">Qwen2.5-72B-Instruct</span></div>
-                  <div class="info-item"><span class="info-label">服务类型</span><span class="info-value">LLM</span></div>
+                  <div class="info-item"><span class="info-label">服务类型</span><span class="info-value" id="basicType">LLM</span></div>
                   <div class="info-item"><span class="info-label">推理引擎</span><span class="info-value">vLLM 0.8.2</span></div>
                   <div class="info-item"><span class="info-label">服务 ID</span><span class="info-value" data-service-id>eas-m-demo7f2a91c</span></div>
                   <div class="info-item"><span class="info-label">模型类型</span><span class="info-value">预置模型</span></div>
                   <div class="info-item"><span class="info-label">部署节点</span><span class="info-value" id="deploymentNodes">南宁推理中心 / nn-atlas-cluster-02</span></div>
                   <div class="info-item"><span class="info-label">调用信息</span><button type="button" class="card-link" id="callInfoBtn">查看调用信息</button></div>
-                  <div class="info-item"><span class="info-label">版本</span><a class="info-value" id="basicVersionLink" title="查看版本信息" style="cursor:pointer">V3</a></div>
+                  <div class="info-item"><span class="info-label">版本</span><button type="button" class="info-value" id="basicVersionLink" title="查看版本信息">V3</button></div>
                   <div class="info-item"><span class="info-label">运行副本 / 总副本</span><span class="info-value" id="basicReplicas">16/16</span></div>
                 </div>
                 <div class="info-grid extra-fields" id="basicExtraFields">
-                  <div class="info-item"><span class="info-label">用户名称 / ID</span><span class="info-value">原型账号 / 当前用户<br><span class="sub-text">u-demo-current</span></span></div>
-                  <div class="info-item"><span class="info-label">创建时间</span><span class="info-value">2026-11-20 09:05:47</span></div>
+                  <div class="info-item"><span class="info-label">用户名称 / ID</span><span class="info-value"><span id="basicOwner">原型账号 / 当前用户</span><br><span class="sub-text" id="basicOwnerId">u-demo-current</span></span></div>
+                  <div class="info-item"><span class="info-label">创建时间</span><span class="info-value" id="basicCreated">2026-11-20 09:05:47</span></div>
                   <div class="info-item"><span class="info-label">更新时间</span><span class="info-value" id="basicUpdatedTime">2026-11-24 18:34:44</span></div>
                 </div>
               </div>
@@ -411,13 +411,13 @@
   </div>
 </aside>
 <div class="invoke-mask" id="versionMask" aria-hidden="true" hidden></div>
-<div class="ver-modal-mask" id="verConfigModal">
+<div class="ver-modal-mask" id="verConfigModal" role="dialog" aria-modal="true" aria-labelledby="verConfigTitle">
   <div class="ver-modal">
     <div class="ver-modal-head"><h3 id="verConfigTitle">部署配置</h3><button type="button" id="verConfigClose" aria-label="关闭">×</button></div>
     <pre class="ver-json" id="verConfigJson"></pre>
   </div>
 </div>
-<div class="ver-modal-mask" id="verCompareModal">
+<div class="ver-modal-mask" id="verCompareModal" role="dialog" aria-modal="true" aria-label="版本对比">
   <div class="ver-modal ver-modal-wide">
     <div class="ver-modal-head"><h3>版本对比</h3><button type="button" id="verCompareClose" aria-label="关闭">×</button></div>
     <div class="ver-cmp-bar">
@@ -489,38 +489,49 @@
     <div class="scale-foot"><button type="button" class="btn btn-primary" id="scaleConfirm">确定</button><button type="button" class="btn" id="scaleCancel">取消</button></div>
   </div>
 </div>
-<div class="modal-mask" id="infoModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">调用信息</h2><button class="icon-btn" id="closeModal" aria-label="关闭">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="btn" id="copyModal">复制内容</button><button class="btn btn-primary" id="confirmModal">关闭</button></div></div></div>
+<div class="modal-mask" id="infoModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">调用信息</h2><button class="icon-btn" id="closeModal" aria-label="关闭">×</button></div><div class="modal-body"><div class="mini-code" id="modalBody"></div></div><div class="modal-foot"><button class="btn" id="copyModal">复制内容</button><button class="btn btn-primary" id="confirmModal">关闭</button></div></div></div>
 <div class="toast" id="toast" role="status"></div><button class="back-to-top" id="backToTop" aria-label="返回顶部"><svg class="icon" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
 <script>
-const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);let serviceName=params.get('name')||'qwen25-72b-instruct',serviceId=params.get('id')||'eas-m-demo7f2a91c',running=true;
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+const demoServices={
+  'eas-m-demo7f2a91c':{name:'qwen25-72b-instruct',status:'running',ready:16,total:16,type:'LLM',center:'南宁推理中心',cluster:'nn-atlas-cluster-02',owner:'原型账号 / 当前用户',ownerId:'u-demo-current',created:'2026-11-20 09:05:47',updated:'2026-11-24 18:34:44',version:'V3'},
+  'eas-m-demo28b6c4e':{name:'deepseek-v3-chat',status:'running',ready:32,total:32,type:'LLM',center:'南宁推理中心',cluster:'nn-atlas-cluster-03',owner:'智能应用 / 林然',ownerId:'u-demo-002',created:'2026-11-18 10:46:15',updated:'2026-11-24 17:34:21',version:'V2'},
+  'eas-m-demo93a17bd':{name:'qwen25-32b-instruct',status:'running',ready:8,total:8,type:'LLM',center:'上海推理中心',cluster:'sh-cluster-01',owner:'模型平台 / 陈晨',ownerId:'u-demo-003',created:'2026-11-20 11:08:18',updated:'2026-11-24 16:11:07',version:'V1'},
+  'eas-m-demo51c8f2a':{name:'glm-45-air',status:'running',ready:12,total:12,type:'LLM',center:'上海推理中心',cluster:'sh-cluster-02',owner:'数据智能 / 周宁',ownerId:'u-demo-004',created:'2026-11-03 13:00:50',updated:'2026-11-23 22:37:18',version:'V4'},
+  'eas-m-demo83d52f7':{name:'llama31-70b-instruct',status:'stopped',ready:0,total:0,type:'LLM',center:'南宁推理中心',cluster:'nn-atlas-cluster-01',owner:'模型平台 / 陈晨',ownerId:'u-demo-003',created:'2026-09-30 12:33:29',updated:'2026-11-04 11:32:04',version:'V5'},
+  'eas-m-demo42b77e1':{name:'qwen25-7b-instruct',status:'stopped',ready:0,total:1,type:'LLM',center:'北京推理中心',cluster:'bj-cluster-01',owner:'智能应用 / 林然',ownerId:'u-demo-002',created:'2026-10-08 18:45:13',updated:'2026-10-13 20:08:29',version:'V2'},
+  'eas-m-demo17c90b4':{name:'inference-router',status:'deploying',ready:3,total:4,type:'Gateway',center:'上海推理中心',cluster:'sh-cluster-02',owner:'平台工程 / 赵川',ownerId:'u-demo-005',created:'2026-11-24 09:32:34',updated:'2026-11-24 19:15:05',version:'V6'},
+  'eas-m-demopd03a1c2':{name:'qwen25-72b-pd',status:'running',ready:4,total:4,type:'LLM',center:'南宁推理中心',cluster:'nn-atlas-cluster-02',owner:'模型平台 / 陈晨',ownerId:'u-demo-003',created:'2026-11-25 09:18:36',updated:'2026-11-25 10:20:16',version:'V1'},
+  'eas-m-demopd04b2d4':{name:'deepseek-v3-pd',status:'running',ready:6,total:6,type:'LLM',center:'南宁推理中心',cluster:'nn-atlas-cluster-03',owner:'智能应用 / 林然',ownerId:'u-demo-002',created:'2026-11-25 09:26:18',updated:'2026-11-25 10:46:32',version:'V2'},
+  'eas-m-demopd02c1e3':{name:'qwen25-32b-pd',status:'running',ready:3,total:3,type:'LLM',center:'北京推理中心',cluster:'bj-cluster-02',owner:'数据智能 / 周宁',ownerId:'u-demo-004',created:'2026-11-25 09:34:26',updated:'2026-11-25 10:52:40',version:'V1'},
+  'eas-m-demopd03d2f4':{name:'llama31-70b-pd',status:'running',ready:5,total:5,type:'LLM',center:'上海推理中心',cluster:'sh-atlas-cluster-01',owner:'平台工程 / 赵川',ownerId:'u-demo-005',created:'2026-11-25 09:42:08',updated:'2026-11-25 10:58:19',version:'V3'},
+  'eas-m-demokvcache01':{name:'shared-kvcache-service',status:'running',ready:2,total:2,type:'KVCache缓存',center:'上海推理中心',cluster:'sh-cluster-01',owner:'平台工程 / 赵川',ownerId:'u-demo-005',created:'2026-11-25 10:02:26',updated:'2026-11-25 11:02:08',version:'V1'}
+};
+const requestedId=params.get('id')??Object.keys(demoServices).find(id=>demoServices[id].name===params.get('name'));
+const validId=Object.hasOwn(demoServices,requestedId);
+const serviceId=validId?requestedId:'eas-m-demo7f2a91c',seed=demoServices[serviceId],serviceName=seed.name;
+// 新列表链接携带本次模拟操作结果；独立打开或旧链接从同一条演示记录初始化。
+const fromList=key=>validId?params.get(key):null;
+let serviceState=['running','stopped','deploying'].includes(fromList('status'))?fromList('status'):seed.status;
 const pdServiceConfigs={
   'eas-m-demopd03a1c2':{prefill:3,decode:1,subnet:8,nodeStart:11,description:'72B 通用对话模型 PD 分离推理服务'},
   'eas-m-demopd04b2d4':{prefill:4,decode:2,subnet:9,nodeStart:21,description:'DeepSeek V3 大模型 PD 分离推理服务'},
   'eas-m-demopd02c1e3':{prefill:2,decode:1,subnet:10,nodeStart:31,description:'32B 通用对话模型 PD 分离推理服务'},
   'eas-m-demopd03d2f4':{prefill:3,decode:2,subnet:11,nodeStart:41,description:'70B 多语言对话模型 PD 分离推理服务'}
 };
-const pdConfig=pdServiceConfigs[serviceId],isPdService=!!pdConfig;let pdRole='main',pdGroups=1,normalReplicas=16,serviceTotal=isPdService?pdConfig.prefill+pdConfig.decode:normalReplicas;
-/* 部署节点展示部署时选择的「推理中心 / 集群」，与列表页保持一致 */
-const serviceCenterCluster={
-  'eas-m-demo7f2a91c':['南宁推理中心','nn-atlas-cluster-02'],
-  'eas-m-demo28b6c4e':['南宁推理中心','nn-atlas-cluster-03'],
-  'eas-m-demo93a17bd':['上海推理中心','sh-cluster-01'],
-  'eas-m-demo51c8f2a':['上海推理中心','sh-cluster-02'],
-  'eas-m-demo83d52f7':['南宁推理中心','nn-atlas-cluster-01'],
-  'eas-m-demo42b77e1':['北京推理中心','bj-cluster-01'],
-  'eas-m-demo17c90b4':['上海推理中心','sh-cluster-02'],
-  'eas-m-demopd03a1c2':['南宁推理中心','nn-atlas-cluster-02'],
-  'eas-m-demopd04b2d4':['南宁推理中心','nn-atlas-cluster-03'],
-  'eas-m-demopd02c1e3':['北京推理中心','bj-cluster-02'],
-  'eas-m-demopd03d2f4':['上海推理中心','sh-atlas-cluster-01'],
-  'eas-m-demokvcache01':['上海推理中心','sh-cluster-01']
-};
-const centerCluster=serviceCenterCluster[serviceId]||['上海推理中心','sh-cluster-01'];
+const pdConfig=pdServiceConfigs[serviceId],isPdService=!!pdConfig;let pdRole='main',pdGroups=1,normalReplicas=/^\d{1,3}$|^1000$/.test(fromList('total'))?Number(fromList('total')):seed.total;
+let serviceTotal=isPdService?pdConfig.prefill+pdConfig.decode:normalReplicas;
+const centerCluster=[seed.center,seed.cluster];
 const modelNamePrefixes=[['deepseek-v3','DeepSeek-V3'],['qwen25-72b','Qwen2.5-72B-Instruct'],['qwen25-32b','Qwen2.5-32B-Instruct'],['qwen25-7b','Qwen2.5-7B-Instruct'],['llama31-70b','Llama-3.1-70B-Instruct'],['glm-45-air','GLM-4.5-Air']];
 const matchedModel=modelNamePrefixes.find(x=>serviceName.startsWith(x[0]));
 $('basicModelName').textContent=matchedModel?matchedModel[1]:serviceName;
-document.querySelectorAll('[data-service-name]').forEach(el=>el.textContent=serviceName);document.querySelectorAll('[data-service-id]').forEach(el=>el.textContent=serviceId);$('updateService').href='模型服务部署.html?update='+encodeURIComponent(serviceName);document.title=serviceName+' · 模型服务详情';
-$('basicReplicas').textContent=serviceTotal+'/'+serviceTotal;$('resourceReplicas').textContent=serviceTotal;
+document.querySelectorAll('[data-service-name]').forEach(el=>el.textContent=serviceName);document.querySelectorAll('[data-service-id]').forEach(el=>el.textContent=serviceId);document.title=serviceName+' · 模型服务详情';
+for(const mode of ['update','clone']){
+  const query=new URLSearchParams({[mode]:serviceName,center:seed.center,cluster:seed.cluster});
+  $(mode+'Service').href='0.html?'+query;
+}
+$('basicType').textContent=seed.type;$('basicOwner').textContent=seed.owner;$('basicOwnerId').textContent=seed.ownerId;$('basicCreated').textContent=seed.created;
+if(!validId&&(params.has('id')||params.has('name')))toast('未找到指定的演示服务，已显示默认示例');
 if(isPdService){document.body.classList.add('pd-service');$('pdRoleSwitcher').hidden=false;$('pdActionScope').hidden=false;$('pdRefreshClock').hidden=false;$('detailRefresh').add(new Option('8s','8s'),0);$('detailRefresh').value='8s'}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
 function activateTab(name,updateHash=true){if(!$('panel-'+name))name='overview';document.querySelectorAll('.detail-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));if(updateHash)history.replaceState(null,'','#'+name);if(name==='monitor')requestAnimationFrame(drawMonitor);window.scrollTo({top:0,behavior:'auto'})}
@@ -528,11 +539,22 @@ document.querySelectorAll('.detail-tab').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href');if(h.length>1&&$('panel-'+h.slice(1)))a.addEventListener('click',e=>{e.preventDefault();activateTab(h.slice(1))})});
 document.querySelectorAll('[data-demo]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();toast(el.dataset.demo)}));
 $('moreBtn').addEventListener('click',e=>{e.stopPropagation();$('moreMenu').classList.toggle('open')});$('moreMenu').addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',()=>$('moreMenu').classList.remove('open'));
-$('stopService').addEventListener('click',()=>{running=!running;$('stopService').textContent=running?'停止':'启动';$('serviceStatus').classList.toggle('stopped',!running);$('serviceStatus').querySelector('span').textContent=running?'运行中':'已停止';refreshReplicaSummary();toast(running?'已模拟启动服务':'已模拟停止服务')});
+$('stopService').addEventListener('click',()=>{
+  serviceState=serviceState==='stopped'?'running':'stopped';
+  if(serviceState==='running'&&!isPdService)normalReplicas=Math.max(1,normalReplicas);
+  refreshReplicaSummary();refreshScaledInstances();toast(serviceState==='running'?'已模拟启动服务':'已模拟停止服务');
+});
 $('detailRefresh').addEventListener('change',e=>toast(e.target.value==='关闭'?'已关闭自动刷新':'自动刷新间隔已设为 '+e.target.value));$('copyServiceId').addEventListener('click',()=>copyText(serviceId,'服务 ID 已复制'));
 document.querySelectorAll('[data-expand]').forEach(b=>{b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const card=b.closest('[data-expand-card]'),open=card.classList.toggle('expanded');b.childNodes[0].nodeValue=open?'收起':'展开';b.setAttribute('aria-expanded',String(open))})});
-function copyText(text,msg){const done=()=>toast(msg||'已复制');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,done);else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
-let modalCopy='';function openModal(title,html,copy){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;modalCopy=copy;$('infoModal').classList.add('open')}function closeModal(){$('infoModal').classList.remove('open')}$('closeModal').addEventListener('click',closeModal);$('confirmModal').addEventListener('click',closeModal);$('infoModal').addEventListener('click',e=>{if(e.target===$('infoModal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});$('copyModal').addEventListener('click',()=>copyText(modalCopy,'内容已复制'));
+async function copyText(text,msg){
+  let copied=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);copied=true}}catch{}
+  if(!copied){const ta=document.createElement('textarea'),focus=document.activeElement;ta.value=text;document.body.appendChild(ta);ta.select();
+    try{copied=document.execCommand('copy')}catch{}finally{ta.remove();focus?.focus({preventScroll:true})}}
+  toast(copied?msg:'复制失败，请手动复制');
+}
+let modalCopy='';function openModal(title,text){$('modalTitle').textContent=title;$('modalBody').textContent=text;modalCopy=text;$('infoModal').classList.add('open')}
+function closeModal(){$('infoModal').classList.remove('open')}$('closeModal').addEventListener('click',closeModal);$('confirmModal').addEventListener('click',closeModal);$('infoModal').addEventListener('click',e=>{if(e.target===$('infoModal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});$('copyModal').addEventListener('click',()=>copyText(modalCopy,'内容已复制'));
 let invokeTrigger=null,invokeCloseTimer=null;
 function openInvokeDrawer(){const path='/api/predict/'+encodeURIComponent(serviceName);invokeTrigger=document.activeElement;$('intranetEndpoint').value='http://'+serviceId+'-vpc.maas.example'+path;$('serviceEndpoint').value='http://'+serviceId+'.maas.example'+path;$('publicEndpoint').value='https://'+serviceId+'-public.maas.example'+path;$('invokeDrawer').dataset.serviceId=serviceId;clearTimeout(invokeCloseTimer);$('invokeMask').hidden=false;$('invokeDrawer').hidden=false;document.body.classList.add('drawer-open');requestAnimationFrame(()=>{$('invokeMask').classList.add('open');$('invokeDrawer').classList.add('open');$('invokeClose').focus()})}
 function closeInvokeDrawer(){const drawer=$('invokeDrawer'),mask=$('invokeMask');if(drawer.hidden)return;clearTimeout(invokeCloseTimer);drawer.classList.remove('open');mask.classList.remove('open');document.body.classList.remove('drawer-open');const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:220;invokeCloseTimer=setTimeout(()=>{if(!drawer.classList.contains('open')){drawer.hidden=true;mask.hidden=true;if(invokeTrigger&&document.contains(invokeTrigger))invokeTrigger.focus()}},delay)}
@@ -540,7 +562,7 @@ async function copyInvokeValue(targetId,button){const input=$(targetId),label=bu
 $('callInfoBtn').addEventListener('click',openInvokeDrawer);
 $('invokeClose').addEventListener('click',closeInvokeDrawer);$('invokeMask').addEventListener('click',closeInvokeDrawer);document.querySelectorAll('[data-copy-target]').forEach(b=>b.addEventListener('click',()=>copyInvokeValue(b.dataset.copyTarget,b)));
 document.addEventListener('keydown',e=>{const drawer=$('invokeDrawer');if(drawer.hidden)return;if(e.key==='Escape'){e.preventDefault();closeInvokeDrawer();return}if(e.key==='Tab'){const items=[...drawer.querySelectorAll('button,input')].filter(el=>!el.disabled),first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-const commandText='vllm serve /models/Qwen2.5-72B-Instruct \\\n  --served-model-name '+serviceName+' \\\n  --tensor-parallel-size 4 \\\n  --port 8000 \\\n  --max-model-len 32768 \\\n  --dtype bf16 \\\n  --gpu-memory-utilization 0.90 \\\n  --enable-prefix-caching';$('commandBtn').addEventListener('click',()=>openModal('启动命令','<div class="mini-code">'+commandText+'</div>',commandText));
+const commandText='vllm serve /models/'+(matchedModel?matchedModel[1]:serviceName)+' \\\n  --served-model-name '+serviceName+' \\\n  --tensor-parallel-size 4 \\\n  --port 8000 \\\n  --max-model-len 32768 \\\n  --dtype bf16 \\\n  --gpu-memory-utilization 0.90 \\\n  --enable-prefix-caching';$('commandBtn').addEventListener('click',()=>openModal('启动命令',commandText));
 const defaultInstances=[['qwen25-72b-6f8c7d9b4-a1','10.20.4.16','2026-11-24 16:01:42','node-gpu-demo-01',1],['qwen25-72b-6f8c7d9b4-b2','10.20.4.18','2026-11-24 09:40:29','node-gpu-demo-02',0],['qwen25-72b-6f8c7d9b4-c3','10.20.6.12','2026-11-23 17:20:13','node-gpu-demo-03',2],['qwen25-72b-6f8c7d9b4-d4','10.20.6.15','2026-11-23 12:08:52','node-gpu-demo-04',0],['qwen25-72b-6f8c7d9b4-e5','10.20.4.20','2026-11-22 18:32:16','node-gpu-demo-05',0],['qwen25-72b-6f8c7d9b4-f6','10.20.4.22','2026-11-22 10:16:08','node-gpu-demo-06',1],['qwen25-72b-6f8c7d9b4-g7','10.20.6.18','2026-11-21 15:44:37','node-gpu-demo-07',0],['qwen25-72b-6f8c7d9b4-h8','10.20.6.20','2026-11-21 09:28:54','node-gpu-demo-08',0]];
 function makePdInstances(){
   if(!isPdService)return [];
@@ -555,14 +577,16 @@ function makePdInstances(){
   addRole('prefill',pdConfig.prefill,0,'LLMPrefill');addRole('decode',pdConfig.decode,pdConfig.prefill*pdGroups,'LLMDecode');return rows;
 }
 function makeNormalInstances(count){
-  const rows=defaultInstances.slice(0,count).map(x=>x.slice());
+  const rows=defaultInstances.slice(0,count).map(([name,...rest])=>[name.replace('qwen25-72b',serviceName),...rest]);
   for(let i=rows.length;i<count;i++){
     const n=i+1,stamp=new Date(Date.UTC(2026,10,21,9,28,n*17)).toISOString().replace('T',' ').slice(0,19);
     rows.push([serviceName+'-scale-'+String(n).padStart(2,'0'),'10.20.'+(n%2?4:6)+'.'+(20+n%200),stamp,'node-gpu-demo-'+String((n-1)%96+1).padStart(2,'0'),n%3===0?1:0]);
   }
   return rows;
 }
-let instances=isPdService?makePdInstances():defaultInstances.map(x=>x.slice());
+function readyReplicas(){return serviceState==='stopped'?0:serviceState==='deploying'?Math.min(seed.ready,serviceTotal):serviceTotal}
+function serviceInstances(){return serviceState==='stopped'?[]:isPdService?makePdInstances():makeNormalInstances(serviceTotal)}
+let instances=serviceInstances();
 const instanceSpec='100C 1000G 4GPU 30GB Disk · NVIDIA B300';
 function filteredInstances(){
   const keyword=$('instanceSearch').value.trim().toLowerCase(),type=$('instanceSearchType').value;
@@ -605,7 +629,7 @@ function renderInstances(){
   const rows=filteredInstances(),size=+$('instancePageSize').value,pages=Math.max(1,Math.ceil(rows.length/size));
   if(instancePage>pages)instancePage=pages;
   const start=(instancePage-1)*size,visible=rows.slice(start,start+size);
-  $('instanceRows').innerHTML=visible.map(x=>'<tr><td class="instance-check-col"><input type="checkbox" class="instance-check" data-instance="'+x[0]+'" aria-label="选择实例 '+x[0]+'"'+(selectedInstances.has(x[0])?' checked':'')+'></td><td><a href="#logs">'+x[0]+'</a><div class="sub-text">'+centerCluster[1]+' · '+x[1]+'</div></td><td><span class="status"><i class="status-dot"></i>运行中</span></td><td class="container-ok">3/3</td><td><a href="#logs">日志</a> · <a href="#events">事件</a></td><td>'+x[4]+'</td><td>'+x[2]+'</td><td>'+(x[5]||'推理服务')+'</td><td>灵骏智算资源</td><td>'+x[3]+'</td><td><div class="instance-actions"><a href="#" data-containers="'+x[0]+'">容器列表</a><a href="#logs">实时日志</a></div></td></tr>').join('')||'<tr><td colspan="11" style="text-align:center;padding:30px">无匹配实例</td></tr>';
+  $('instanceRows').innerHTML=visible.map(x=>'<tr><td class="instance-check-col"><input type="checkbox" class="instance-check" data-instance="'+x[0]+'" aria-label="选择实例 '+x[0]+'"'+(selectedInstances.has(x[0])?' checked':'')+'></td><td><a href="#logs">'+x[0]+'</a><div class="sub-text">'+centerCluster[1]+' · '+x[1]+'</div></td><td><span class="status"><i class="status-dot"></i>'+((instances.indexOf(x)<readyReplicas())?'运行中</span></td><td class="container-ok">3/3':'部署中</span></td><td>0/3')+'</td><td><a href="#logs">日志</a> · <a href="#events">事件</a></td><td>'+x[4]+'</td><td>'+x[2]+'</td><td>'+(x[5]||'推理服务')+'</td><td>灵骏智算资源</td><td>'+x[3]+'</td><td><div class="instance-actions"><a href="#" data-containers="'+x[0]+'">容器列表</a><a href="#logs">实时日志</a></div></td></tr>').join('')||'<tr><td colspan="11" style="text-align:center;padding:30px">无匹配实例</td></tr>';
   $('instanceTotal').textContent='共 '+rows.length+' 条';
   $('instancePrev').disabled=instancePage<=1;
   $('instanceNext').disabled=instancePage>=pages;
@@ -678,22 +702,28 @@ $('containerExport').addEventListener('click',()=>toast('容器列表已导出�
 function switchPdRole(role){if(!isPdService)return;pdRole=role;const label=role==='main'?'主服务':role==='prefill'?'Prefill':'Decode';document.querySelectorAll('[data-pd-role]').forEach(b=>{const active=b.dataset.pdRole===role;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});$('pdActionScopeName').textContent=label;instancePage=1;selectedInstances.clear();renderInstances();toast('已切换至 '+label+' 角色视图')}
 document.querySelectorAll('[data-pd-role]').forEach(b=>b.addEventListener('click',()=>switchPdRole(b.dataset.pdRole)));
 renderInstances();
-const configObj={cloud:{monitoring:{enable_tracing:true},networking:{security_group_id:'sg-demo42a18c',vpc_id:'vpc-demo21c8a07f',vswitch_id:'vsw-demo01a,vsw-demo02b,vsw-demo03c'}},containers:[{env:[{name:'HF_HUB_OFFLINE',value:'1'},{name:'VLLM_ATTENTION_BACKEND',value:'FLASHINFER'},{name:'KVS_SERVICE_NAME',value:'shared-kvcache-service'},{name:'SGLANG_TRACE_LEVEL',value:'2'}],image:'registry.demo.internal/pai/vllm:0.8.2-b300-cu130',port:8000,script:commandText}],kvstore:{dist_image:'registry.demo.internal/pai/flashkv-dist:1.0.0'},labels:{InferXServiceType:'inference',InferXWorkstation:'inference-router',system_eas_deployment_type:'llm'},metadata:{name:serviceName,cpu:100,memory:'1000Gi',disk:30,gpu:4,replicas:serviceTotal}};
+const configObj={cloud:{monitoring:{enable_tracing:true},networking:{security_group_id:'sg-demo42a18c',vpc_id:'vpc-demo21c8a07f',vswitch_id:'vsw-demo01a,vsw-demo02b,vsw-demo03c'}},containers:[{env:[{name:'HF_HUB_OFFLINE',value:'1'},{name:'VLLM_ATTENTION_BACKEND',value:'FLASHINFER'},{name:'KVS_SERVICE_NAME',value:'shared-kvcache-service'},{name:'SGLANG_TRACE_LEVEL',value:'2'}],image:'registry.demo.internal/pai/vllm:0.8.2-b300-cu130',port:8000,script:commandText}],kvstore:{dist_image:'registry.demo.internal/pai/flashkv-dist:1.0.0'},labels:{InferXServiceType:seed.type==='LLM'?'inference':seed.type,InferXWorkstation:'inference-router',system_eas_deployment_type:'llm'},metadata:{name:serviceName,cpu:100,memory:'1000Gi',disk:30,gpu:4,replicas:serviceTotal}};
 if(isPdService){configObj.metadata.pdGroups=pdGroups;configObj.metadata.roleReplicas={prefill:pdConfig.prefill,decode:pdConfig.decode}}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}function highlightJson(json){return esc(json).replace(/(&quot;(?:\\.|[^&])*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g,(m,str,colon,bool,num)=>{if(str)return '<span class="'+(colon?'json-key':'json-string')+'">'+str+'</span>'+(colon||'');if(bool)return '<span class="json-boolean">'+bool+'</span>';if(num)return '<span class="json-number">'+num+'</span>';return m})}function renderConfig(){const lines=highlightJson(JSON.stringify(configObj,null,2)).split('\n');$('configCode').innerHTML=lines.map((l,i)=>'<span class="code-line"><span class="line-no">'+(i+1)+'</span>'+l+'</span>').join('')}renderConfig();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+function highlightJson(json){
+  return json.replace(/"(?:\\.|[^"\\])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g,(token,colon,literal)=>
+    '<span class="json-'+(colon?'key':token.startsWith('"')?'string':literal?'boolean':'number')+'">'+esc(token)+'</span>');
+}
+function renderConfig(){const lines=highlightJson(JSON.stringify(configObj,null,2)).split('\n');$('configCode').innerHTML=lines.map((l,i)=>'<span class="code-line"><span class="line-no">'+(i+1)+'</span>'+l+'</span>').join('')}renderConfig();
 
 function refreshReplicaSummary(){
   serviceTotal=isPdService?pdGroups*(pdConfig.prefill+pdConfig.decode):normalReplicas;
-  $('basicReplicas').textContent=(running?serviceTotal:0)+'/'+serviceTotal;
-  $('resourceReplicas').textContent=running?serviceTotal:'0';
+  $('basicReplicas').textContent=readyReplicas()+'/'+serviceTotal;
+  $('resourceReplicas').textContent=serviceTotal;
+  $('stopService').textContent=serviceState==='stopped'?'启动':'停止';
+  $('serviceStatus').classList.toggle('stopped',serviceState==='stopped');
+  $('serviceStatus').classList.toggle('deploying',serviceState==='deploying');
+  $('serviceStatus').querySelector('span').textContent={running:'运行中',stopped:'已停止',deploying:'部署中'}[serviceState];
   configObj.metadata.replicas=serviceTotal;
   if(isPdService){configObj.metadata.pdGroups=pdGroups;configObj.metadata.roleReplicas={prefill:pdConfig.prefill,decode:pdConfig.decode}}
   renderConfig();
 }
-function refreshScaledInstances(){
-  instances=isPdService?makePdInstances():makeNormalInstances(serviceTotal);
-  instancePage=1;selectedInstances.clear();refreshDeploymentNodes();renderInstances();
-}
+refreshReplicaSummary();
 
 $('copyConfig').addEventListener('click',()=>copyText(JSON.stringify(configObj,null,2),'服务配置已复制'));$('wrapCode').addEventListener('click',()=>{$('configCode').classList.toggle('wrap');toast('已切换代码换行模式')});
 function series(n,base,amp,phase=0){return Array.from({length:n},(_,i)=>Math.max(0,base+Math.sin(i/5+phase)*amp+Math.sin(i*1.71+phase)*amp*.14))}function setupCanvas(id){const c=$(id),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));const ctx=c.getContext('2d');ctx.scale(d,d);return{ctx,w:r.width,h:r.height}}function drawLine(id,sets,opt={}){const{ctx,w,h}=setupCanvas(id),m={l:44,r:12,t:14,b:27},pw=w-m.l-m.r,ph=h-m.t-m.b,max=opt.max||Math.max(1,...sets.flatMap(s=>s.data))*1.15,n=sets[0].data.length;ctx.font='10px Segoe UI';ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);for(let i=0;i<=4;i++){const y=m.t+ph*i/4;ctx.strokeStyle='#edf0f4';ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(w-m.r,y);ctx.stroke();ctx.fillStyle='#8a94a6';ctx.textAlign='right';const val=max*(4-i)/4;ctx.fillText(opt.format?opt.format(val):val.toFixed(val<10?1:0),m.l-7,y+3)}const labels=opt.labels||['11/18','11/19','11/20','11/21','11/22','11/23','11/24'];ctx.textAlign='center';labels.forEach((lab,i)=>ctx.fillText(lab,m.l+pw*i/(labels.length-1),h-8));sets.forEach((s,si)=>{ctx.strokeStyle=s.color;ctx.lineWidth=si===0?1.7:1.2;ctx.beginPath();s.data.forEach((v,i)=>{const x=m.l+pw*i/(n-1),y=m.t+ph*(1-v/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();if(s.fill){ctx.lineTo(m.l+pw,m.t+ph);ctx.lineTo(m.l,m.t+ph);ctx.closePath();ctx.fillStyle=s.fill;ctx.fill()}})}
@@ -708,25 +738,10 @@ document.querySelectorAll('[data-placeholder]').forEach(el=>{const name=el.datas
 $('backToTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));window.addEventListener('scroll',()=>$('backToTop').classList.toggle('visible',scrollY>400));activateTab(location.hash.slice(1)||'overview',false);
 
 /* ============ 版本信息抽屉（与列表页口径一致）：版本记录 / 部署配置 / 版本对比 / 回滚确认 ============ */
-const VER_SEEDS={
-  'qwen25-72b-instruct':{version:'V3',updated:'2026-11-24 18:34:44',owner:'原型账号 / 当前用户',total:16,type:'LLM'},
-  'deepseek-v3-chat':{version:'V2',updated:'2026-11-24 17:34:21',owner:'智能应用 / 林然',total:32,type:'LLM'},
-  'qwen25-32b-instruct':{version:'V1',updated:'2026-11-24 16:11:07',owner:'模型平台 / 陈晨',total:8,type:'LLM'},
-  'glm-45-air':{version:'V4',updated:'2026-11-23 22:37:18',owner:'数据智能 / 周宁',total:12,type:'LLM'},
-  'llama31-70b-instruct':{version:'V5',updated:'2026-11-04 11:32:04',owner:'模型平台 / 陈晨',total:0,type:'LLM'},
-  'qwen25-7b-instruct':{version:'V2',updated:'2026-10-13 20:08:29',owner:'智能应用 / 林然',total:1,type:'LLM'},
-  'inference-router':{version:'V6',updated:'2026-11-24 19:15:05',owner:'平台工程 / 赵川',total:4,type:'Gateway'},
-  'qwen25-72b-pd':{version:'V1',updated:'2026-11-25 10:20:16',owner:'模型平台 / 陈晨',total:4,type:'LLM'},
-  'deepseek-v3-pd':{version:'V2',updated:'2026-11-25 10:46:32',owner:'智能应用 / 林然',total:6,type:'LLM'},
-  'qwen25-32b-pd':{version:'V1',updated:'2026-11-25 10:52:40',owner:'数据智能 / 周宁',total:3,type:'LLM'},
-  'llama31-70b-pd':{version:'V3',updated:'2026-11-25 10:58:19',owner:'平台工程 / 赵川',total:5,type:'LLM'},
-  'shared-kvcache-service':{version:'V1',updated:'2026-11-25 11:02:08',owner:'平台工程 / 赵川',total:2,type:'KVCache缓存'}
-};
-let VER_SVC=null,verTrigger=null,VER_ROLLBACK_V=null;
-function buildVerSvc(){
-  const s=VER_SEEDS[serviceName]||VER_SEEDS['qwen25-72b-instruct'];
-  return {name:serviceName,type:s.type,version:s.version,updated:s.updated,owner:s.owner,total:s.total};
-}
+const VER_SVC={name:serviceName,type:seed.type,owner:seed.owner,total:serviceTotal,
+  version:/^V[1-9]\d{0,2}$/.test(fromList('version'))?fromList('version'):seed.version,
+  updated:/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(fromList('updated'))&&Number.isFinite(Date.parse(fromList('updated').replace(' ','T')))?fromList('updated'):seed.updated};
+let verTrigger=null,VER_ROLLBACK_V=null;
 function verRecords(s){
   const cur=parseInt(String(s.version).replace(/\D/g,''),10)||1,recs=[];
   for(let i=cur;i>=1&&i>cur-3;i--){
@@ -747,18 +762,21 @@ function verConfig(s,v){
   };
 }
 function openVersionDrawer(){
-  VER_SVC=buildVerSvc();
+  VER_SVC.total=serviceTotal;
   verTrigger=document.activeElement;
   $('versionTitle').textContent='版本信息 · '+VER_SVC.name;
   renderVersionRows();
   $('versionMask').hidden=false;$('versionDrawer').hidden=false;document.body.classList.add('drawer-open');
   requestAnimationFrame(()=>{$('versionMask').classList.add('open');$('versionDrawer').classList.add('open');$('versionClose').focus()});
 }
+let versionLayerTrigger=null;
+function showVersionLayer(id,focus){versionLayerTrigger=document.activeElement;$(id).classList.add('open');$(focus).focus()}
+function hideVersionLayer(id){$(id).classList.remove('open');(versionLayerTrigger?.isConnected?versionLayerTrigger:$('versionClose')).focus()}
 function closeVersionDrawer(){
   const drawer=$('versionDrawer'),mask=$('versionMask');
   if(drawer.hidden)return;
   drawer.classList.remove('open');mask.classList.remove('open');document.body.classList.remove('drawer-open');
-  setTimeout(()=>{drawer.hidden=true;mask.hidden=true;if(verTrigger&&document.contains(verTrigger))verTrigger.focus()},220);
+  setTimeout(()=>{if(drawer.classList.contains('open'))return;drawer.hidden=true;mask.hidden=true;if(verTrigger&&document.contains(verTrigger))verTrigger.focus()},220);
 }
 /* 回滚执行：确认框「确定」后调用，同步基本信息版本与更新时间 */
 function doRollback(v){
@@ -777,14 +795,13 @@ function renderVersionRows(){
     '<td class="ver-time">'+r.time+'</td>'+
     '<td><div class="ver-dept">'+r.dept+'</div><div class="sub-text">'+r.user+'</div></td>'+
     '<td><button type="button" class="ver-pencil" onclick="toast(\'版本备注编辑为原型占位操作\')" title="编辑备注"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></td>'+
-    '<td class="ver-ops">'+(r.current?'<span class="ver-cur">当前版本已部署</span>':'<a class="rollback-link">回滚到此版本</a>')+'<a onclick="viewVerConfig(\''+r.v+'\')">查看部署配置</a><a onclick="openVerCompare(\''+r.v+'\')">版本对比</a></td>'+
+    '<td class="ver-ops">'+(r.current?'<span class="ver-cur">当前版本已部署</span>':'<button type="button" class="rollback-link">回滚到此版本</button>')+'<button type="button" onclick="viewVerConfig(\''+r.v+'\')">查看部署配置</button><button type="button" onclick="openVerCompare(\''+r.v+'\')">版本对比</button></td>'+
     '</tr>').join('');
   $('versionRows').querySelectorAll('.rollback-link').forEach(a=>a.addEventListener('click',()=>{
     const v=a.closest('tr').querySelector('.ver-v').textContent;
     VER_ROLLBACK_V=v;
     $('verConfirmText').textContent='确定回滚到 '+v+' 版本吗？';
-    $('verConfirmModal').classList.add('open');
-    $('verConfirmOk').focus();
+    showVersionLayer('verConfirmModal','verConfirmCancel');
   }));
 }
 /* JSON 行级语法着色：先完整转义（含引号），再基于 &quot; 着色 */
@@ -800,7 +817,7 @@ function jsonLine(t){
 function viewVerConfig(v){
   $('verConfigTitle').textContent='部署配置 · '+v+'（'+(VER_SVC?VER_SVC.name:'')+'）';
   $('verConfigJson').innerHTML=JSON.stringify(verConfig(VER_SVC,v),null,2).split('\n').map(jsonLine).join('\n');
-  $('verConfigModal').classList.add('open');
+  showVersionLayer('verConfigModal','verConfigClose');
 }
 function openVerCompare(v){
   const vs=verRecords(VER_SVC).map(r=>r.v);
@@ -809,7 +826,7 @@ function openVerCompare(v){
   $('cmpBase').innerHTML=vs.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('');
   $('cmpTarget').innerHTML=vs.map(x=>'<option'+(x===target?' selected':'')+'>'+x+'</option>').join('');
   renderCompare();
-  $('verCompareModal').classList.add('open');
+  showVersionLayer('verCompareModal','verCompareClose');
 }
 function renderCompare(){
   const a=$('cmpBase').value,b=$('cmpTarget').value;
@@ -825,23 +842,32 @@ function renderCompare(){
   $('cmpBaseJson').innerHTML=rowsA.join('');$('cmpTargetJson').innerHTML=rowsB.join('');
 }
 $('basicVersionLink').addEventListener('click',openVersionDrawer);
-(function(){const s=VER_SEEDS[serviceName]||VER_SEEDS['qwen25-72b-instruct'];$('basicVersionLink').textContent=s.version;$('basicUpdatedTime').textContent=s.updated})();
+$('basicVersionLink').textContent=VER_SVC.version;$('basicUpdatedTime').textContent=VER_SVC.updated;
 $('versionClose').addEventListener('click',closeVersionDrawer);
 $('versionMask').addEventListener('click',closeVersionDrawer);
-$('verConfigClose').addEventListener('click',()=>$('verConfigModal').classList.remove('open'));
-$('verConfigModal').addEventListener('click',e=>{if(e.target===$('verConfigModal'))$('verConfigModal').classList.remove('open')});
-$('verCompareClose').addEventListener('click',()=>$('verCompareModal').classList.remove('open'));
-$('verCompareModal').addEventListener('click',e=>{if(e.target===$('verCompareModal'))$('verCompareModal').classList.remove('open')});
+$('verConfigClose').addEventListener('click',()=>hideVersionLayer('verConfigModal'));
+$('verConfigModal').addEventListener('click',e=>{if(e.target===$('verConfigModal'))hideVersionLayer('verConfigModal')});
+$('verCompareClose').addEventListener('click',()=>hideVersionLayer('verCompareModal'));
+$('verCompareModal').addEventListener('click',e=>{if(e.target===$('verCompareModal'))hideVersionLayer('verCompareModal')});
 ['cmpBase','cmpTarget'].forEach(id=>$(id).addEventListener('change',renderCompare));
-$('verConfirmOk').addEventListener('click',()=>{$('verConfirmModal').classList.remove('open');if(VER_ROLLBACK_V){const v=VER_ROLLBACK_V;VER_ROLLBACK_V=null;doRollback(v)}});
-$('verConfirmCancel').addEventListener('click',()=>$('verConfirmModal').classList.remove('open'));
-$('verConfirmModal').addEventListener('click',e=>{if(e.target===$('verConfirmModal'))$('verConfirmModal').classList.remove('open')});
-document.addEventListener('keydown',e=>{const d=$('versionDrawer');if(d.hidden)return;if(e.key==='Escape'){e.preventDefault();const cfm=$('verConfirmModal');if(cfm.classList.contains('open')){cfm.classList.remove('open');return}closeVersionDrawer()}});
+$('verConfirmOk').addEventListener('click',()=>{hideVersionLayer('verConfirmModal');if(VER_ROLLBACK_V){const v=VER_ROLLBACK_V;VER_ROLLBACK_V=null;doRollback(v)}});
+$('verConfirmCancel').addEventListener('click',()=>hideVersionLayer('verConfirmModal'));
+$('verConfirmModal').addEventListener('click',e=>{if(e.target===$('verConfirmModal'))hideVersionLayer('verConfirmModal')});
+document.addEventListener('keydown',e=>{
+  const drawer=$('versionDrawer');if(drawer.hidden)return;
+  const layer=['verConfirmModal','verCompareModal','verConfigModal'].map($).find(el=>el.classList.contains('open'));
+  if(e.key==='Escape'){e.preventDefault();if(layer)hideVersionLayer(layer.id);else closeVersionDrawer()}
+  if(e.key==='Tab'){
+    const scope=layer||drawer,items=Array.from(scope.querySelectorAll('button:not(:disabled),select')).filter(el=>el.getClientRects().length);
+    const first=items[0],last=items[items.length-1];
+    if(first&&(!scope.contains(document.activeElement)||document.activeElement===(e.shiftKey?first:last))){e.preventDefault();(e.shiftKey?last:first).focus()}
+  }
+});
 
 /* ============ 扩缩容（恢复）：资源信息卡片入口 + 弹窗，支持普通服务单输入框 / PD 主服务双输入框 ============ */
 function refreshScaledInstances(){
-  instances=isPdService?makePdInstances():makeNormalInstances(serviceTotal);
-  instancePage=1;selectedInstances.clear();refreshDeploymentNodes();renderInstances();
+  instances=serviceInstances();
+  instancePage=1;selectedInstances.clear();closeContainerPanel();refreshDeploymentNodes();renderInstances();
 }
 let scaleTrigger=null,scaleRole='main';
 function scaleValue(role){return !isPdService?normalReplicas:(role==='main'?pdGroups:pdConfig[role])}

@@ -8,6 +8,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { gallery, renderExample } from './export-example.mjs';
 import { checkCopyQuality } from './copy-quality.mjs';
+import { checkPrototypes } from './prototype-test.mjs';
 
 const chromeBin = process.env.CHROME_BIN || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -149,6 +150,7 @@ try {
   const read = (selector, property) => evaluate(`document.querySelector(${JSON.stringify(selector)})[${JSON.stringify(property)}]`);
 
   await send('Runtime.enable');
+  await checkPrototypes({ visit, evaluate, read, assign, viewport, waitFor, key, checkFocus, matchesFocus });
   await checkCopyQuality({ temp, example, snippets, visit, viewport, evaluate, send, key, checkFocus, matchesFocus, assign, read, waitFor });
   await viewport(1440, 900);
   const style = (selector, property) => evaluate(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).getPropertyValue(${JSON.stringify(property)})`);
@@ -171,7 +173,30 @@ try {
     })()`);
     assert.ok(ratio >= 4.5, `${selector} 文字对比度 ${ratio.toFixed(2)}，须达到 4.5:1`);
   }
+  await visit(`${gallery.href}#panel-overview`, '#panel-overview.active');
+  const swatch = '#panel-overview .swatch';
+  const swatchValue = await read(swatch + ' .v', 'textContent');
+  await evaluate(`window.writes=[]; Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>writes.push(text)}})`);
+  await checkFocus(swatch);
+  await key('Enter'); await key(' ');
+  assert.deepEqual(await evaluate('writes'), [swatchValue, swatchValue]);
+  await evaluate(`navigator.clipboard.writeText=async()=>{throw Error('剪贴板不可用')};document.execCommand=()=>false`);
+  await key('Enter');
+  await waitFor(async () => await read(swatch + ' .v', 'textContent') === '复制失败', '色板不应报告复制成功');
+  assert.ok(await matchesFocus(swatch));
+  await waitFor(async () => await read(swatch + ' .v', 'textContent') === swatchValue, '色值未恢复');
+
   await visit(`${gallery.href}#panel-btn`, '#panel-btn.active');
+  const copyButton = '#panel-btn .code-copy-btn';
+  await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('权限已关闭')}}});
+    document.execCommand=command=>{window.fallbackText=document.activeElement.value;return command==='copy'};
+    document.querySelector('${copyButton}').click()`);
+  await waitFor(async () => await read(copyButton, 'textContent') === '已复制', '代码复制应尝试兼容方式');
+  assert.equal(await evaluate('fallbackText'), await read('#panel-btn .code-wrap code', 'textContent'));
+  await evaluate(`document.execCommand=()=>false;document.querySelector('${copyButton}').click()`);
+  await waitFor(async () => (await read(copyButton, 'textContent')).includes('复制失败'), '代码复制应报告失败');
+  await evaluate('delete navigator.clipboard; delete document.execCommand');
+  console.log('通过：色板键盘连按、复制拒绝和原值恢复，代码复制兼容路径及失败提示');
   assert.equal(await style('#panel-btn .btn.md.primary', 'background-color'), 'rgb(22, 93, 255)');
   assert.equal(await style('#panel-btn .btn.lg.primary', 'height'), '36px');
   assert.equal(await style('#panel-btn .btn.md.default', 'background-color'), 'rgb(242, 243, 245)');
@@ -729,7 +754,11 @@ try {
   await waitFor(() => listState('ready'), '桌面直接成功场景未显示项目');
   assert.equal(await read('#projects-rows .tag[data-status="active"]', 'className'), 'tag blue');
   await click('#edit-south');
-  await assign('#project-name', '南桥预览站');
+  await assign('#project-name', '　  ');
+  await click('#save-project');
+  assert.equal(await evaluate("document.querySelector('#project-name').validity.patternMismatch"), true);
+  assert.ok(await editorOpen() && await matchesFocus('#project-name'));
+  await assign('#project-name', '  南桥预览站  ');
   await assign('#project-status', 'active');
   await checkFocus('#project-name');
   await key('Enter');

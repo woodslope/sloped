@@ -39,6 +39,7 @@
   .locktip{font-size:11.5px;color:#8a90a2;background:#f4f6fb;border:1px solid #e3e7f0;padding:1px 6px;border-radius:3px}
   .subbox{grid-column:2}
   code{font:11.5px Consolas,Menlo,monospace;background:#f1f3f9;padding:0 3px}
+  #deployError{color:#a82b28;max-width:65%;overflow-wrap:anywhere}
   .errbar{background:#fff2f2;border:1px solid #f6cccc;color:#b03232;padding:7px 10px;font-size:12px;margin-bottom:12px}
   .okbar{background:#f2f8ff;border:1px solid #d9e6ff;color:#2a4f8f;padding:7px 10px;font-size:12px;margin-bottom:12px}
   .warnline{background:#fff8e8;border:1px solid #f0dcb4;color:#8a6410;padding:7px 10px;font-size:12px}
@@ -426,11 +427,11 @@
 </head>
 <body class="mode-auto" data-palette="ink-blue">
 <header class="topbar">
-  <a class="brand" href="模型服务列表.html" aria-label="星辰MaaS平台首页"><span class="brand-company"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="maasBrandGradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#2f7cff"/><stop offset="1" stop-color="#7047d7"/></linearGradient></defs><path fill="url(#maasBrandGradient)" d="m16 2.8 4 9.2 9.2 4-9.2 4-4 9.2-4-9.2-9.2-4 9.2-4 4-9.2Z"/><path fill="#fff" fill-opacity=".86" d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2L16 9Z"/></svg></span><span class="brand-company-name">天翼AI</span></span><span class="brand-title">星辰MaaS平台</span></a>
-  <nav class="topnav"><a href="#">工作台</a><a class="active" href="模型服务列表.html">模型服务</a><a href="#">资源管理</a></nav><span class="top-spacer"></span>
+  <a class="brand" href="1.html" aria-label="星辰MaaS平台首页"><span class="brand-company"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="maasBrandGradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#2f7cff"/><stop offset="1" stop-color="#7047d7"/></linearGradient></defs><path fill="url(#maasBrandGradient)" d="m16 2.8 4 9.2 9.2 4-9.2 4-4 9.2-4-9.2-9.2-4 9.2-4 4-9.2Z"/><path fill="#fff" fill-opacity=".86" d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2L16 9Z"/></svg></span><span class="brand-company-name">天翼AI</span></span><span class="brand-title">星辰MaaS平台</span></a>
+  <nav class="topnav"><a href="#">工作台</a><a class="active" href="1.html">模型服务</a><a href="#">资源管理</a></nav><span class="top-spacer"></span>
   <div class="top-actions"><a href="#">文档</a><a href="#">工单</a><div class="user"><span class="avatar">原</span><div class="user-text">原型用户<small>演示账号</small></div><span class="user-more" aria-hidden="true">⋮</span></div></div>
 </header>
-<div class="crumb"><a href="模型服务列表.html">模型服务</a><span>/</span><b id="crumbAction">部署服务</b><span class="crumb-right">原型演示 · 不会真实创建或修改云端资源</span></div>
+<div class="crumb"><a href="1.html">模型服务</a><span>/</span><b id="crumbAction">部署服务</b><span class="crumb-right">原型演示 · 不会真实创建或修改云端资源</span></div>
 <div class="deploy-context"><div><h1 class="heading" id="pageTitle">部署模型在线服务</h1></div></div>
 <div class="page">
 
@@ -448,7 +449,7 @@
         <section class="panel card" id="p-base">
           <h3 onclick="togglePanel('p-base')">▾ 基础信息</h3>
           <div class="body">
-            <div class="f"><label><span class="req">*</span>服务名称</label><input type="text" id="name" placeholder="服务名称支持大小写字母，数字，下划线，必须以小写字母开头"></div>
+            <div class="f"><label><span class="req">*</span>服务名称</label><input type="text" id="name" required maxlength="63" aria-label="服务名称" placeholder="1–63 位小写字母、数字或连字符，首尾不能是连字符"></div>
             <div class="f"><label>服务简介</label><input type="text" id="svcDesc" placeholder="一句话说明服务用途" maxlength="120"></div>
             <div class="f"><label>服务标签</label>
               <div class="tag-show" id="tagShow" onclick="openTagEditor()"></div></div>
@@ -739,7 +740,8 @@
 </div>
 
 <div class="footer">
-  <button onclick="cancelDeploy()">取消</button>
+  <span id="deployError" role="alert"></span>
+  <button type="button" onclick="cancelDeploy()">取消</button>
   <button class="hide" id="btnPrev" onclick="gotoStep(1)">上一步</button>
   <button class="primary" id="btnNext" onclick="nextStep()">下一步</button>
   <button class="primary hide" id="btnDeploy" onclick="doDeploy()">确定部署</button>
@@ -1808,9 +1810,19 @@ function gotoStep(n){
   render();
 }
 function nextStep(){gotoStep(2)}
-function cancelDeploy(){if(confirm('放弃本次部署并返回模型服务列表？'))location.href='模型服务列表.html'}
+function cancelDeploy(){if(confirm('放弃本次部署并返回模型服务列表？'))location.href='1.html'}
 function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
-function doDeploy(){toast(DEPLOY_MODE==='update'?'原型演示：已提交服务更新，不执行真实操作':'原型演示：已提交部署请求，不执行真实操作')}
+let sourceConfigError='';
+function doDeploy(){
+  const errors=allErrors(),feedback=document.getElementById('deployError');
+  feedback.textContent=errors[0]||'';
+  if(errors.length){
+    const notice=document.getElementById('toast');notice.classList.remove('show');notice.textContent='';
+    if(!validServiceName(v('name')))document.getElementById('name').focus();
+    return;
+  }
+  toast(DEPLOY_MODE==='update'?'原型演示：已提交服务更新，不执行真实操作':'原型演示：已提交部署请求，不执行真实操作');
+}
 function togglePanel(id){
   const h=document.querySelector('#'+id+' h3'),b=document.querySelector('#'+id+' .body');
   const open=!b.classList.contains('hide');
@@ -2322,10 +2334,12 @@ function buildCR(){
 }
 
 /* ============ 校验 ============ */
+function validServiceName(name){return name.length<=63&&/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/.test(name)}
 function allErrors(){
   const e=[],m=modelOf(),raw=rc('inference','cmd');
+  if(sourceConfigError)e.push(sourceConfigError);
   if(useTpl&&!v('tpl'))e.push('平台 '+plat().label+' 下没有可用部署模版，请改用自定义部署');
-  if(!/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/.test(v('name')))e.push('服务名称不符合 DNS-1123');
+  if(!validServiceName(v('name')))e.push('请填写有效的服务名称：1–63 位小写字母、数字或连字符，首尾不能是连字符');
   activeRoles().forEach(role=>{
     const cmd=renderCommand(role),tp=parseInt(rc(role,'tp'),10)||1,modelPath=modelArg(role),mount=rc(role,'mount').trim();
     const praw=parseInt(rc(role,'port'),10);
@@ -2831,15 +2845,15 @@ function resetTd(){
   TD.gpuNote=gp.note;
   fillTd();
 }
-function copyTd(){
+async function copyTd(){
   const txt=document.getElementById('tplCmd').textContent;
-  const done=()=>{document.getElementById('tplHint').textContent='命令已复制'};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
-  else{
-    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy')}catch(err){}
-    ta.remove();done();
+  let copied=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(txt);copied=true}}catch{}
+  if(!copied){
+    const ta=document.createElement('textarea'),focused=document.activeElement;ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{copied=document.execCommand('copy')}catch{}finally{ta.remove();focused?.focus({preventScroll:true})}
   }
+  document.getElementById('tplHint').textContent=copied?'命令已复制':'复制失败，请手动复制';
 }
 
 /* ============ 渲染 ============ */
@@ -2883,7 +2897,8 @@ function render(){
   renderHcRows();
   renderPool();
 
-  const errs=allErrors();
+  const feedback=document.getElementById('deployError');
+  if(feedback.textContent)feedback.textContent=allErrors()[0]||'';
   const total=activeRoles().reduce((a,r)=>a+roleCards(r),0);
   const summary='适配平台 '+P.label+'（'+accelSpecOf()+'）  |  节点 '+v('center')+' / '+v('node')+'  |  模型 '+modelArg(activeRoles()[0])+
   '  |  加速器合计 '+total+' 卡  |  '+({off:'PD 不开启',static:'静态 PD'})[shape()]+
@@ -2949,6 +2964,28 @@ function freezeField(id){
   const row=el.closest('.f');if(row)row.classList.add('frozen');
 }
 function applyDeployMode(){
+  if(DEPLOY_MODE!=='create'){
+    const center=deployQuery.get('center'),cluster=deployQuery.get('cluster');
+    const platform=Object.keys(PLATFORMS).find(key=>PLATFORMS[key].centers.some(c=>c.name===center&&c.clusters.includes(cluster)));
+    if(platform){
+      document.getElementById('platform').value=platform;syncOptions();
+      document.getElementById('center').value=center;syncClusters();document.getElementById('node').value=cluster;
+    }
+    const models=[['qwen25-72b','qwen72'],['qwen25-32b','qwen32'],['qwen25-7b','qwen7'],['llama31-70b','llama70']];
+    const key=models.find(([prefix])=>INTENT_NAME.startsWith(prefix))?.[1];
+    if(key){
+      document.getElementById('algName').value=key;
+      const versions=modelVersOf(key);MODEL_VER[key]=(versions.find(v=>v.arch===plat().acc)||versions[0]).ver;
+      syncModelPickUI();PD_ON=INTENT_NAME.endsWith('-pd');
+    }else{
+      // 没有源模型的配置不能用默认 Qwen 模型冒充更新或克隆。
+      document.getElementById('modelLabel').textContent='当前原型未收录此服务的模型配置';
+      sourceConfigError='缺少源模型配置，请返回列表或新建部署';
+      document.getElementById('deployError').textContent=sourceConfigError;
+      document.getElementById(DEPLOY_MODE==='update'?'btnUpdate':'btnDeploy').disabled=true;
+    }
+    document.querySelectorAll('input[name="msrc"]').forEach(input=>input.disabled=true);
+  }
   if(DEPLOY_MODE==='clone'){
     /* 克隆：继承原服务配置，但服务名称必须换新，默认加 clone 后缀 */
     document.title='克隆服务 · 星辰MaaS平台';
@@ -2973,7 +3010,7 @@ function applyDeployMode(){
     document.getElementById('name').value=INTENT_NAME;
   }
   /* 克隆 / 更新：回显源服务已有标签（值留空，可继续编辑） */
-  if(INTENT_NAME&&CLONE_TAGS[INTENT_NAME])SVC_TAGS=CLONE_TAGS[INTENT_NAME].map(t=>({k:t,v:''}));
+  if(Object.hasOwn(CLONE_TAGS,INTENT_NAME))SVC_TAGS=CLONE_TAGS[INTENT_NAME].map(t=>({k:t,v:''}));
   render();
 }
 applyDeployMode();

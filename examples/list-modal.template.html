@@ -84,7 +84,7 @@
         <form class="modal-body" id="project-form">
           <div class="form-item">
             <label class="form-label required" for="project-name">项目名称</label>
-            <input class="input" id="project-name" name="name" maxlength="40" required>
+            <input class="input" id="project-name" name="name" maxlength="40" required pattern=".*\S.*" title="项目名称不能全为空白">
           </div>
           <div class="form-item">
             <label class="form-label" for="project-status">状态</label>
@@ -285,7 +285,7 @@
 
     function readDraft() {
       const members = memberOptions.filter(({ input }) => input.checked).map(({ input }) => input.value).join(' ');
-      return { name: nameInput.value, status: statusInput.value, members };
+      return { name: nameInput.value.trim(), status: statusInput.value, members };
     }
 
     function showDiscardConfirmation(show) {
