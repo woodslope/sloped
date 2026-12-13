@@ -767,7 +767,14 @@ function openVersionDrawer(){
   $('versionTitle').textContent='版本信息 · '+VER_SVC.name;
   renderVersionRows();
   $('versionMask').hidden=false;$('versionDrawer').hidden=false;document.body.classList.add('drawer-open');
-  requestAnimationFrame(()=>{$('versionMask').classList.add('open');$('versionDrawer').classList.add('open');$('versionClose').focus()});
+  // 焦点立即进入抽屉，不等动画帧：晚了会给用户（和自动化）留出"抽屉已可见但键盘还在页面上"的空窗。
+  $('versionClose').focus();
+  requestAnimationFrame(()=>{
+    $('versionMask').classList.add('open');$('versionDrawer').classList.add('open');
+    // 兜底：若同步聚焦时抽屉仍在视口外而失败，这里补一次；已聚焦则不动，
+    // 否则动画帧晚于后续操作时会把焦点从上层弹层抢回抽屉。
+    if(!$('versionDrawer').contains(document.activeElement))$('versionClose').focus();
+  });
 }
 let versionLayerTrigger=null;
 function showVersionLayer(id,focus){versionLayerTrigger=document.activeElement;$(id).classList.add('open');$(focus).focus()}
