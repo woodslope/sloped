@@ -1,6 +1,6 @@
 # design.md — 组件库设计规范（AI 生成页面的权威源）
 
-> 版本 v1.7.14（2026-12-13）｜ 配套实现：《组件库设计规范.html》（同目录）｜ 复用模式：**快照模式**
+> 版本 v1.7.15（2026-12-13）｜ 配套实现：《组件库设计规范.html》（同目录）｜ 复用模式：**快照模式**
 
 本文件与《组件库设计规范.html》是同一份规范的两个视图：本文件供 AI 阅读与检索，组件库 HTML 是视觉实现与人工验收场。**两者冲突时以组件库 HTML 的 `[DESIGN-TOKENS]` / `[COMPONENTS-CSS]` 标记区实现为准，并把差异视为需要修复同步的 BUG。**
 
@@ -463,7 +463,7 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 | 警告提示 Alert | `.alert` + 变体 `.success/.warning/.danger` + `.alert-icon/.alert-body/.alert-title/.alert-content` + `.alert-close` | #panel-alert | 仍影响操作的风险常驻，不放关闭按钮；可忽略的信息才提供有动作名称的关闭按钮。装饰图标对读屏隐藏，关闭交互内置。variants: tone ∈ {info(默认), success, warning, danger} × closable ∈ {static, closable}；a11y: 色彩即语义且必须配文字，关闭按钮带 aria-label，重要提示按需 role=alert/status |
 | 进度条 Progress | 线形 `.progress[data-percent]` + `.progress-track > .progress-inner` + `.progress-percent`；环形 `.progress-circle[data-percent]`（SVG 双 circle） | #panel-progress | 进度由 data-percent 驱动，JS 初始化，勿手写 width/dashoffset。成功、延迟、失败配可见文字，不只换颜色。variants: shape ∈ {line, circle} × tone ∈ {default, success, warning, danger} × value ∈ {0..100（data-percent）}；a11y: 进度值显示在 `.progress-percent`；`role="progressbar"` 关联状态文字，JS 同步 `aria-valuenow` |
 | 加载 Spin | `.spin`（尺寸 `.sm/.lg`）+ `.spin-wrap` | #panel-spin | 单独指示加载时由 `.spin-wrap[role=status]` 的可见文字表达状态；按钮已有文字时转圈只作装饰，不另加播报区。`.btn.loading` 自带转圈，不要叠加。variants: size ∈ {sm, md(默认 20px), lg} × mode ∈ {bare, with-text(.spin-wrap)}；a11y: 装饰性 aria-hidden，配「加载中」文字说明，prefers-reduced-motion 已内置降级 |
-| 骨架屏 Skeleton | `.skeleton-line`（宽度 `.w-sm/.w-md`）`.skeleton-avatar` `.skeleton-rect` `.skeleton-row` | #panel-skeleton | `aria-busy` 放在可命名的内容区，不放在装饰子树。成功、空态和失败都由调用页隐藏占位、显示实际反馈，最后解除忙碌；面板给出成功回调，不在公共 JS 中发请求。variants: shape ∈ {line, avatar, rect, row} × line-width ∈ {default, w-sm, w-md}；a11y: 容器 aria-busy=true、内部 aria-hidden，加载完成必须替换为真实内容 |
+| 骨架屏 Skeleton | `.skeleton`（纵向容器）`.skeleton-line`（宽度 `.w-sm/.w-md`）`.skeleton-avatar` `.skeleton-rect` `.skeleton-row` | #panel-skeleton | `aria-busy` 放在可命名的内容区，不放在装饰子树。成功、空态和失败都由调用页隐藏占位、显示实际反馈，最后解除忙碌；面板给出成功回调，不在公共 JS 中发请求。variants: shape ∈ {line, avatar, rect, row} × line-width ∈ {default, w-sm, w-md}；a11y: 容器 aria-busy=true、内部 aria-hidden，加载完成必须替换为真实内容 |
 | 结果页 Result | `.result`（`.success/.danger/.info/.warning`）+ `.result-icon/.result-title/.result-desc/.result-actions` | #panel-result | 信息态告知进度或下一步，警告态说明风险或限制，勿误用错误态；只有能导航、提交或展开明细的真实动作才放入 `.result-actions`，否则省略整个操作区。保留旧 `.result` 不加修饰类时的信息色。variants: tone ∈ {success,danger,info,warning} × actions ∈ {primary,primary+secondary,none}；a11y: 装饰图标隐藏，文字说清状态和下一步，操作键盘可达 |
 | 全局提示 Message | 触发 `[data-toast="类型::文案"]`；挂载 `.message-host > .message-item` | #panel-message | 深底白字，文案要短；2.5s 自动消失（JS 内置），禁止手动搭挂载点另写逻辑。variants: tone ∈ {success, info, warning, danger} × state ∈ {enter, visible, out(2.5s 自动)}；a11y: 深底白字文案要短，role=status，禁止手动搭挂载点另写逻辑 |
 | 通知 Notification | 触发 `[data-notice="类型::标题::内容"]`；`.notice-host > .notice-item > .notice-icon + .notice-body + .notice-close` | #panel-notification | 右上角常驻，重要信息才用。variants: tone ∈ {info(默认), success, warning, danger} × state ∈ {enter, visible, out}；a11y: 右上角常驻仅重要信息才用，关闭按钮带 aria-label，勿与 Message 叠加同屏 |
@@ -583,6 +583,7 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 | v1.7.12 | 2026-12-09 | **弹窗与抽屉可复制模板**：关闭图标改用已有的离线图标，补全真实标题、内容和非提交按钮。只读操作不产生保存结果；危险操作演示使用真正的本地草稿还原。 | 1440px / 390px 独立快照验证双入口、双向 Tab、Esc 及页脚关闭后的焦点归还。快照三区与公共 API 不变，存量页面不回写。 |
 | v1.7.13 | 2026-12-10 | **剪贴板与表单**：代码、SVG 和色值按实际写入结果反馈，拒绝时尝试兼容复制；重复操作不会复制提示文字。样例禁止用全空白作为项目名称。设计变量与公共样式不变。 |
 | v1.7.14 | 2026-12-13 | **ARIA 语义补齐**：Cascader / Transfer / Menu / Tabs / Pagination / Collapse / AutoComplete 按 §4 契约补静态语义（role、aria-controls、aria-expanded 初值）与运行时状态同步（aria-selected、aria-current、aria-activedescendant）；Tabs / Menu / Cascader 补方向键与 Esc。审计从 11/18 到 18/18。 | 类名、token 与公共样式不变；语义随新快照生效，存量页面不回写。 |
+| v1.7.15 | 2026-12-13 | **骨架屏补登容器类**：`.skeleton`（纵向 flex 容器）此前已实现但 §4 与面板类 API 均未登记，只有四个子类；生成页面对骨架屏只能自造容器。现补登记并重新生成契约（`skeleton.selector` 由 `.skeleton-line` 修正为 `.skeleton`）。 | 零新增类、零样式变更；§4 描述与面板表格增一行，`spec/a11y-contract.json` 的 sourceHash 与 skeleton selector 随之更新。 |
 
 > 维护提醒：改 token 值（var 引用不变）为安全变更，存量页面下次重新生成时自然更新；新增类为安全变更；**删除或改名组件类为破坏性变更**，必须在本表登记并标注影响，同时将原类标记 deprecated 至少一个版本期。
 
