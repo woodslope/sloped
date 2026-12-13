@@ -1,6 +1,6 @@
 {
   "$comment": "由 scripts/gen-a11y-contract.mjs 从 design.md §4 生成，请勿手改；需要补充请改 spec/a11y-overrides.json。",
-  "sourceHash": "24af070dfdb4",
+  "sourceHash": "746d802b7661",
   "componentCount": 69,
   "requiredCount": 18,
   "components": {

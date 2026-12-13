@@ -1,6 +1,6 @@
 {
   "name": "sloped",
-  "version": "1.7.13",
+  "version": "1.7.14",
   "private": true,
   "type": "module",
   "description": "面向 AI 生成页面的组件库工作区",
