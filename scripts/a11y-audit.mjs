@@ -19,7 +19,9 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const GALLERY = join(root, '组件库设计规范.html');
 const CONTRACT = join(root, 'spec', 'a11y-contract.json');
-const WINDOW_RADIUS = 20;
+// 单个组件的初始化函数常见 20~35 行；半径过小会把「函数头命中、属性在尾部」误判成缺失。
+// 防蒙混主要靠下面的 panelUntouched 门槛，而不是窗口大小。
+const WINDOW_RADIUS = 30;
 
 const contract = JSON.parse(readFileSync(CONTRACT, 'utf8'));
 const html = readFileSync(GALLERY, 'utf8');

@@ -2759,30 +2759,30 @@ body.nav-open { overflow: hidden; }
         <h2 class="block-title">形态 <span class="en">Interactive</span></h2>
         <div class="col u-gap-4">
           <div class="cascader">
-            <button type="button" class="cascader-trigger">
+            <button type="button" class="cascader-trigger" aria-haspopup="listbox" aria-expanded="false">
               <span class="cascader-value placeholder">请选择所在地区</span>
               <svg class="icon-svg cascader-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="cascader-panel">
-              <ul class="cascader-menu" data-level="1">
-                <li><button type="button" class="cascader-option has-child"><span class="cascader-label">广东省</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
-                <li><button type="button" class="cascader-option has-child"><span class="cascader-label">浙江省</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
-                <li><button type="button" class="cascader-option"><span class="cascader-label">北京市</span></button></li>
+              <ul class="cascader-menu" data-level="1" role="listbox" aria-label="第 1 级">
+                <li><button type="button" class="cascader-option has-child" role="option" aria-selected="false"><span class="cascader-label">广东省</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
+                <li><button type="button" class="cascader-option has-child" role="option" aria-selected="false"><span class="cascader-label">浙江省</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false"><span class="cascader-label">北京市</span></button></li>
               </ul>
-              <ul class="cascader-menu" data-level="2" hidden>
-                <li><button type="button" class="cascader-option has-child" data-parent="广东省"><span class="cascader-label">深圳市</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
-                <li><button type="button" class="cascader-option has-child" data-parent="广东省"><span class="cascader-label">广州市</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
-                <li><button type="button" class="cascader-option" data-parent="广东省"><span class="cascader-label">东莞市</span></button></li>
-                <li><button type="button" class="cascader-option has-child" data-parent="浙江省"><span class="cascader-label">杭州市</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
-                <li><button type="button" class="cascader-option" data-parent="浙江省"><span class="cascader-label">宁波市</span></button></li>
+              <ul class="cascader-menu" data-level="2" hidden role="listbox" aria-label="第 2 级">
+                <li><button type="button" class="cascader-option has-child" role="option" aria-selected="false" data-parent="广东省"><span class="cascader-label">深圳市</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
+                <li><button type="button" class="cascader-option has-child" role="option" aria-selected="false" data-parent="广东省"><span class="cascader-label">广州市</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="广东省"><span class="cascader-label">东莞市</span></button></li>
+                <li><button type="button" class="cascader-option has-child" role="option" aria-selected="false" data-parent="浙江省"><span class="cascader-label">杭州市</span><svg class="icon-svg sm cascader-child-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="浙江省"><span class="cascader-label">宁波市</span></button></li>
               </ul>
-              <ul class="cascader-menu" data-level="3" hidden>
-                <li><button type="button" class="cascader-option" data-parent="深圳市"><span class="cascader-label">南山区</span></button></li>
-                <li><button type="button" class="cascader-option" data-parent="深圳市"><span class="cascader-label">福田区</span></button></li>
-                <li><button type="button" class="cascader-option" data-parent="深圳市"><span class="cascader-label">宝安区</span></button></li>
-                <li><button type="button" class="cascader-option" data-parent="广州市"><span class="cascader-label">天河区</span></button></li>
-                <li><button type="button" class="cascader-option" data-parent="杭州市"><span class="cascader-label">西湖区</span></button></li>
-                <li><button type="button" class="cascader-option" data-parent="杭州市"><span class="cascader-label">滨江区</span></button></li>
+              <ul class="cascader-menu" data-level="3" hidden role="listbox" aria-label="第 3 级">
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="深圳市"><span class="cascader-label">南山区</span></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="深圳市"><span class="cascader-label">福田区</span></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="深圳市"><span class="cascader-label">宝安区</span></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="广州市"><span class="cascader-label">天河区</span></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="杭州市"><span class="cascader-label">西湖区</span></button></li>
+                <li><button type="button" class="cascader-option" role="option" aria-selected="false" data-parent="杭州市"><span class="cascader-label">滨江区</span></button></li>
               </ul>
             </div>
           </div>
@@ -2835,8 +2835,8 @@ body.nav-open { overflow: hidden; }
             </div>
           </div>
           <div class="transfer-actions">
-            <button type="button" class="transfer-btn" data-op="right" disabled><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <button type="button" class="transfer-btn" data-op="left" disabled><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="transfer-btn" data-op="right" disabled aria-label="移到目标列表" aria-disabled="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="transfer-btn" data-op="left" disabled aria-label="移回源列表" aria-disabled="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
           </div>
           <div class="transfer-panel">
             <div class="transfer-header"><span>目标列表</span><span class="transfer-count">0/0</span></div>
@@ -2939,13 +2939,13 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">形态 <span class="en">联想示例</span></h2>
         <div class="autocomplete">
-          <input class="autocomplete-input" placeholder="输入「模」试试" autocomplete="off">
-          <div class="autocomplete-list">
-            <div class="autocomplete-item" data-value="模型 A">模型 A</div>
-            <div class="autocomplete-item" data-value="模型 B">模型 B</div>
-            <div class="autocomplete-item" data-value="模型流量配置">模型流量配置</div>
-            <div class="autocomplete-item" data-value="模块网关">模块网关</div>
-            <div class="autocomplete-item" data-value="模版管理">模版管理</div>
+          <input class="autocomplete-input" placeholder="输入「模」试试" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list">
+          <div class="autocomplete-list" role="listbox" aria-label="建议列表">
+            <div class="autocomplete-item" role="option" aria-selected="false" data-value="模型 A">模型 A</div>
+            <div class="autocomplete-item" role="option" aria-selected="false" data-value="模型 B">模型 B</div>
+            <div class="autocomplete-item" role="option" aria-selected="false" data-value="模型流量配置">模型流量配置</div>
+            <div class="autocomplete-item" role="option" aria-selected="false" data-value="模块网关">模块网关</div>
+            <div class="autocomplete-item" role="option" aria-selected="false" data-value="模版管理">模版管理</div>
           </div>
         </div>
       </div>
@@ -3200,14 +3200,14 @@ body.nav-open { overflow: hidden; }
       <p class="page-desc">垂直菜单：选中浅主色底，支持分组标题与禁用态。</p>
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Grouped / Active / Disabled</span></h2>
-        <div class="menu u-maxw-220">
-          <div class="menu-group-title">内容管理</div>
-          <button type="button" class="menu-item"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文章列表</button>
-          <button type="button" class="menu-item active"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新建内容</button>
-          <button type="button" class="menu-item"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-4.35-4.35M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>搜索配置</button>
-          <div class="menu-group-title">系统</div>
-          <button type="button" class="menu-item"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>全局设置</button>
-          <button type="button" class="menu-item disabled"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>权限管理（未开通）</button>
+        <div class="menu u-maxw-220" role="menu">
+          <div class="menu-group-title" role="presentation">内容管理</div>
+          <button type="button" class="menu-item" role="menuitem"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文章列表</button>
+          <button type="button" class="menu-item active" role="menuitem" aria-current="page"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新建内容</button>
+          <button type="button" class="menu-item" role="menuitem"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-4.35-4.35M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>搜索配置</button>
+          <div class="menu-group-title" role="presentation">系统</div>
+          <button type="button" class="menu-item" role="menuitem"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>全局设置</button>
+          <button type="button" class="menu-item disabled" role="menuitem" aria-disabled="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>权限管理（未开通）</button>
         </div>
         <p class="hint u-mt-3">点击切换选中项（交互内置）；菜单高 40px、选中浅主色底</p>
       </div>
@@ -3267,14 +3267,14 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Interactive</span></h2>
         <div class="tabs">
-          <div class="tabs-nav">
-            <button type="button" class="tabs-tab active" data-tab="overview">概览</button>
-            <button type="button" class="tabs-tab" data-tab="config">配置</button>
-            <button type="button" class="tabs-tab" data-tab="logs">日志</button>
+          <div class="tabs-nav" role="tablist" aria-label="标签页">
+            <button type="button" class="tabs-tab active" role="tab" aria-selected="true" data-tab="overview">概览</button>
+            <button type="button" class="tabs-tab" role="tab" aria-selected="false" data-tab="config">配置</button>
+            <button type="button" class="tabs-tab" role="tab" aria-selected="false" data-tab="logs">日志</button>
           </div>
-          <div class="tabs-panel active" data-tab-panel="overview">项目的整体统计与近期活动展示在这里。切换标签查看不同内容（点击试试）。</div>
-          <div class="tabs-panel" data-tab-panel="config">基础配置、高级配置与部署参数在此维护。</div>
-          <div class="tabs-panel" data-tab-panel="logs">运行日志按时间倒序展示，可按级别筛选。</div>
+          <div class="tabs-panel active" role="tabpanel" data-tab-panel="overview">项目的整体统计与近期活动展示在这里。切换标签查看不同内容（点击试试）。</div>
+          <div class="tabs-panel" role="tabpanel" data-tab-panel="config">基础配置、高级配置与部署参数在此维护。</div>
+          <div class="tabs-panel" role="tabpanel" data-tab-panel="logs">运行日志按时间倒序展示，可按级别筛选。</div>
         </div>
       </div>
       <details class="block api-block">
@@ -3301,16 +3301,16 @@ body.nav-open { overflow: hidden; }
       <div class="block">
         <h2 class="block-title">形态 <span class="en">Interactive</span></h2>
         <div class="col u-gap-4">
-          <div class="pagination">
+          <div class="pagination" role="navigation" aria-label="分页">
             <span class="page-total">共 87 条</span>
-            <button type="button" class="page-btn" data-page="prev" disabled>‹</button>
-            <button type="button" class="page-btn active" data-page="1">1</button>
+            <button type="button" class="page-btn" data-page="prev" disabled aria-label="上一页" aria-disabled="true">‹</button>
+            <button type="button" class="page-btn active" data-page="1" aria-current="page" aria-label="第 1 页，当前页">1</button>
             <button type="button" class="page-btn" data-page="2">2</button>
             <button type="button" class="page-btn" data-page="3">3</button>
             <button type="button" class="page-btn" data-page="4">4</button>
-            <span class="page-ellipsis">…</span>
+            <span class="page-ellipsis" aria-hidden="true">…</span>
             <button type="button" class="page-btn" data-page="9">9</button>
-            <button type="button" class="page-btn" data-page="next">›</button>
+            <button type="button" class="page-btn" data-page="next" aria-label="下一页">›</button>
           </div>
           <span class="hint">点击页码或前后箭头翻页（active 随之移动，首末页自动禁用）</span>
         </div>
@@ -3860,16 +3860,16 @@ body.nav-open { overflow: hidden; }
         <h2 class="block-title">形态 <span class="en">Interactive</span></h2>
         <div class="collapse u-maxw-520">
           <div class="collapse-item open">
-            <button type="button" class="collapse-header">基础规范<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
-            <div class="collapse-body">颜色、字体排版、圆角、阴影、边框与分割线、间距六项基础规范，构成全部组件的视觉地基。</div>
+            <button type="button" class="collapse-header" aria-expanded="true" aria-controls="collapse-body-1">基础规范<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+            <div class="collapse-body" id="collapse-body-1">颜色、字体排版、圆角、阴影、边框与分割线、间距六项基础规范，构成全部组件的视觉地基。</div>
           </div>
           <div class="collapse-item">
-            <button type="button" class="collapse-header">通用组件<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
-            <div class="collapse-body">按钮、标签、徽标、开关、图标、排版文本、文本收起与链接八个通用组件。</div>
+            <button type="button" class="collapse-header" aria-expanded="false" aria-controls="collapse-body-2">通用组件<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+            <div class="collapse-body" id="collapse-body-2">按钮、标签、徽标、开关、图标、排版文本、文本收起与链接八个通用组件。</div>
           </div>
           <div class="collapse-item">
-            <button type="button" class="collapse-header">表单组件<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
-            <div class="collapse-body">输入框、选择器、表单等十二个录入类组件。</div>
+            <button type="button" class="collapse-header" aria-expanded="false" aria-controls="collapse-body-3">表单组件<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+            <div class="collapse-body" id="collapse-body-3">输入框、选择器、表单等十二个录入类组件。</div>
           </div>
         </div>
       </div>
@@ -4854,8 +4854,8 @@ body.nav-open { overflow: hidden; }
         </div>
         <div class="collapse u-mt-4 u-maxw-460">
           <div class="collapse-item">
-            <button type="button" class="collapse-header">高级设置（预算与通知）<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
-            <div class="collapse-body">
+            <button type="button" class="collapse-header" aria-expanded="false" aria-controls="collapse-body-4">高级设置（预算与通知）<span class="collapse-arrow"><svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+            <div class="collapse-body" id="collapse-body-4">
               <div class="form-item"><label class="form-label">预算上限（元）</label><input type="number" class="input" placeholder="100000"></div>
               <div class="form-item inline"><label class="form-label">逾期提醒</label><button type="button" class="switch"></button></div>
             </div>
@@ -4913,9 +4913,9 @@ body.nav-open { overflow: hidden; }
         </div>
         <div class="pagination u-mt-4">
           <span class="page-total">共 4 条</span>
-          <button type="button" class="page-btn" data-page="prev" disabled>‹</button>
-          <button type="button" class="page-btn active" data-page="1">1</button>
-          <button type="button" class="page-btn" data-page="next" disabled>›</button>
+          <button type="button" class="page-btn" data-page="prev" disabled aria-label="上一页" aria-disabled="true">‹</button>
+          <button type="button" class="page-btn active" data-page="1" aria-current="page" aria-label="第 1 页，当前页">1</button>
+          <button type="button" class="page-btn" data-page="next" aria-label="下一页" disabled>›</button>
         </div>
       </div>
       <details class="block api-block">
@@ -4970,17 +4970,17 @@ body.nav-open { overflow: hidden; }
           <div class="descriptions-item"><div class="descriptions-label">当前进度</div><div class="descriptions-value">76%</div></div>
         </div>
         <div class="tabs">
-          <div class="tabs-nav">
-            <button type="button" class="tabs-tab active" data-tab="dyn">动态</button>
-            <button type="button" class="tabs-tab" data-tab="cfg">配置</button>
+          <div class="tabs-nav" role="tablist" aria-label="标签页">
+            <button type="button" class="tabs-tab active" role="tab" aria-selected="true" data-tab="dyn">动态</button>
+            <button type="button" class="tabs-tab" role="tab" aria-selected="false" data-tab="cfg">配置</button>
           </div>
-          <div class="tabs-panel active" data-tab-panel="dyn">
+          <div class="tabs-panel active" role="tabpanel" data-tab-panel="dyn">
             <div class="timeline u-maxw-420">
               <div class="timeline-item success"><div class="timeline-node"><span class="timeline-dot"></span><span class="timeline-tail"></span></div><div class="timeline-content"><div class="timeline-time">11-19 14:36</div><div class="timeline-title">B6 数据展示组件入库</div><div class="timeline-desc">新增 9 个组件，零新增 token</div></div></div>
               <div class="timeline-item"><div class="timeline-node"><span class="timeline-dot"></span><span class="timeline-tail"></span></div><div class="timeline-content"><div class="timeline-time">11-18 10:24</div><div class="timeline-title">项目创建</div><div class="timeline-desc">初始版本 v0.1.0</div></div></div>
             </div>
           </div>
-          <div class="tabs-panel" data-tab-panel="cfg">
+          <div class="tabs-panel" role="tabpanel" data-tab-panel="cfg">
             <div class="descriptions u-maxw-560">
               <div class="descriptions-item"><div class="descriptions-label">代码分支</div><div class="descriptions-value">main</div></div>
               <div class="descriptions-item"><div class="descriptions-label">构建策略</div><div class="descriptions-value">快照模式</div></div>
@@ -5249,6 +5249,7 @@ const slopedWriteClipboard = async text => {
     var lb = tf.querySelector('.transfer-btn[data-op="left"]');
     if (rb) rb.disabled = panels[0].querySelectorAll('.transfer-item input:checked').length === 0;
     if (lb) lb.disabled = panels[1].querySelectorAll('.transfer-item input:checked').length === 0;
+    if (tf.syncA11y) tf.syncA11y();
   }
   /* ---- 分段控制器 Segmented ---- */
   function initSegmented(){
@@ -5270,6 +5271,173 @@ const slopedWriteClipboard = async text => {
       });
     });
   }
+  /* ---- 常驻组件的 ARIA 语义 ----
+     dropdown/popover/treeselect 的语义在 floatingFor 里就地设置；常驻组件没有那套流程，
+     这里用同一套语义补齐，避免两处实现不一致。状态类属性（展开/选中/当前页）随交互同步，
+     因此各组件挂 syncA11y，由全局点击委托在状态变更后调用。 */
+  var a11ySeq = 0;
+  function a11yId(el){
+    if (!el.id) {
+      do { a11ySeq += 1; } while (document.getElementById('sloped-a11y-' + a11ySeq));
+      el.id = 'sloped-a11y-' + a11ySeq;
+    }
+    return el.id;
+  }
+  function enhanceA11y(){
+    /* 分页：容器为 navigation，当前页 aria-current，省略号不朗读 */
+    document.querySelectorAll('.pagination').forEach(function(pg){
+      pg.setAttribute('role', 'navigation');
+      if (!pg.hasAttribute('aria-label')) pg.setAttribute('aria-label', '分页');
+      function sync(){
+        pg.querySelectorAll('.page-btn[data-page]').forEach(function(b){
+          var k = b.getAttribute('data-page');
+          if (k === 'prev') { b.setAttribute('aria-label', '上一页'); b.setAttribute('aria-disabled', b.disabled ? 'true' : 'false'); }
+          else if (k === 'next') { b.setAttribute('aria-label', '下一页'); b.setAttribute('aria-disabled', b.disabled ? 'true' : 'false'); }
+          else if (b.classList.contains('active')) { b.setAttribute('aria-current', 'page'); b.setAttribute('aria-label', '第 ' + k + ' 页，当前页'); }
+          else { b.removeAttribute('aria-current'); b.setAttribute('aria-label', '第 ' + k + ' 页'); }
+        });
+        pg.querySelectorAll('.page-ellipsis').forEach(function(x){ x.setAttribute('aria-hidden', 'true'); });
+      }
+      sync(); pg.syncA11y = sync;
+    });
+
+    /* 穿梭框：图标按钮补可理解名称，禁用态与 disabled 保持同步 */
+    document.querySelectorAll('.transfer').forEach(function(tf){
+      tf.querySelectorAll('.transfer-panel').forEach(function(p){
+        var title = p.querySelector('.transfer-header > span');
+        if (title) { p.setAttribute('role', 'group'); p.setAttribute('aria-labelledby', a11yId(title)); }
+      });
+      function sync(){
+        var r = tf.querySelector('.transfer-btn[data-op="right"]');
+        var l = tf.querySelector('.transfer-btn[data-op="left"]');
+        if (r) { r.setAttribute('aria-label', '移到目标列表'); r.setAttribute('aria-disabled', r.disabled ? 'true' : 'false'); }
+        if (l) { l.setAttribute('aria-label', '移回源列表'); l.setAttribute('aria-disabled', l.disabled ? 'true' : 'false'); }
+      }
+      sync(); tf.syncA11y = sync;
+    });
+
+    /* 折叠面板：头部 button 的 aria-expanded 反映开合 */
+    document.querySelectorAll('.collapse-item').forEach(function(item){
+      var head = item.querySelector('.collapse-header');
+      var body = item.querySelector('.collapse-body');
+      if (!head || !body) return;
+      head.setAttribute('aria-controls', a11yId(body));
+      function sync(){ head.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false'); }
+      sync(); item.syncA11y = sync;
+    });
+
+    /* 标签页：tablist/tab/tabpanel，选中态同步，roving tabindex */
+    document.querySelectorAll('.tabs').forEach(function(box){
+      var nav = box.querySelector('.tabs-nav');
+      if (nav) { nav.setAttribute('role', 'tablist'); if (!nav.hasAttribute('aria-label')) nav.setAttribute('aria-label', '标签页'); }
+      box.querySelectorAll('.tabs-tab').forEach(function(tab){
+        tab.setAttribute('role', 'tab');
+        var panel = box.querySelector('.tabs-panel[data-tab-panel="' + tab.getAttribute('data-tab') + '"]');
+        if (panel) {
+          tab.setAttribute('aria-controls', a11yId(panel));
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', a11yId(tab));
+        }
+      });
+      function sync(){
+        box.querySelectorAll('.tabs-tab').forEach(function(t){
+          var on = t.classList.contains('active');
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+      }
+      sync(); box.syncA11y = sync;
+      /* 方向键在标签间移动并即时切换，Home/End 直达首尾 */
+      box.addEventListener('keydown', function(e){
+        var tabs = Array.prototype.slice.call(box.querySelectorAll('.tabs-tab'));
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        var next = e.key === 'ArrowRight' ? (i + 1) % tabs.length
+          : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    });
+
+    /* 菜单：menu/menuitem，选中 aria-current，禁用 aria-disabled，方向键跳过禁用项 */
+    document.querySelectorAll('.menu').forEach(function(menu){
+      menu.setAttribute('role', 'menu');
+      menu.querySelectorAll('.menu-group-title').forEach(function(g){ g.setAttribute('role', 'presentation'); });
+      menu.querySelectorAll('.menu-item').forEach(function(it){
+        it.setAttribute('role', 'menuitem');
+        if (it.disabled || it.classList.contains('disabled')) it.setAttribute('aria-disabled', 'true');
+      });
+      function sync(){
+        menu.querySelectorAll('.menu-item').forEach(function(it){
+          if (it.classList.contains('active')) it.setAttribute('aria-current', 'page');
+          else it.removeAttribute('aria-current');
+        });
+      }
+      sync(); menu.syncA11y = sync;
+      menu.addEventListener('keydown', function(e){
+        var f = Array.prototype.filter.call(menu.querySelectorAll('.menu-item'), function(it){
+          return !(it.disabled || it.classList.contains('disabled'));
+        });
+        if (!f.length) return;
+        var i = f.indexOf(document.activeElement);
+        var next = e.key === 'ArrowDown' ? (i + 1) % f.length
+          : e.key === 'ArrowUp' ? (i - 1 + f.length) % f.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? f.length - 1 : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        f[next].focus();
+      });
+    });
+
+    /* 级联选择：触发器展开态，每级 listbox/option，↑↓/Home/End 遍历、Esc 收起 */
+    document.querySelectorAll('.cascader').forEach(function(co){
+      var trigger = co.querySelector('.cascader-trigger');
+      var panel = co.querySelector('.cascader-panel');
+      if (!trigger || !panel) return;
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-controls', a11yId(panel));
+      panel.querySelectorAll('.cascader-menu').forEach(function(m){
+        m.setAttribute('role', 'listbox');
+        if (!m.hasAttribute('aria-label')) m.setAttribute('aria-label', '第 ' + (m.getAttribute('data-level') || '1') + ' 级');
+        m.querySelectorAll('.cascader-option').forEach(function(o){ o.setAttribute('role', 'option'); });
+      });
+      function sync(){
+        trigger.setAttribute('aria-expanded', co.classList.contains('open') ? 'true' : 'false');
+        panel.querySelectorAll('.cascader-option').forEach(function(o){
+          o.setAttribute('aria-selected', o.classList.contains('active') ? 'true' : 'false');
+        });
+      }
+      sync(); co.syncA11y = sync;
+      function visibleOptions(){
+        return Array.prototype.filter.call(panel.querySelectorAll('.cascader-option'), function(o){
+          return o.getClientRects().length > 0;
+        });
+      }
+      co.addEventListener('keydown', function(e){
+        var open = co.classList.contains('open');
+        if (e.key === 'Escape' && open) { e.preventDefault(); co.classList.remove('open'); sync(); trigger.focus(); return; }
+        if (!open) {
+          if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault(); co.classList.add('open'); fitCascader(co); sync();
+            var first = visibleOptions()[0]; if (first) first.focus();
+          }
+          return;
+        }
+        var list = visibleOptions();
+        if (!list.length) return;
+        var i = list.indexOf(document.activeElement);
+        var next = e.key === 'ArrowDown' ? (i + 1) % list.length
+          : e.key === 'ArrowUp' ? (i - 1 + list.length) % list.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        list[next].focus();
+      });
+    });
+  }
   /* ---- 自动完成 AutoComplete ---- */
   function initAutocomplete(){
     document.querySelectorAll('.autocomplete').forEach(function(ac){
@@ -5278,10 +5446,24 @@ const slopedWriteClipboard = async text => {
       if (!input || !list) return;
       var items = list.querySelectorAll('.autocomplete-item');
       var activeIdx = -1;
+      input.setAttribute('role', 'combobox');
+      input.setAttribute('aria-autocomplete', 'list');
+      input.setAttribute('aria-expanded', 'false');
+      input.setAttribute('aria-controls', a11yId(list));
+      list.setAttribute('role', 'listbox');
+      if (!list.hasAttribute('aria-label')) list.setAttribute('aria-label', '建议列表');
+      items.forEach(function(it){ it.setAttribute('role', 'option'); a11yId(it); });
       function shownItems(){
         var arr = [];
         items.forEach(function(it){ if (it.style.display !== 'none') arr.push(it); });
         return arr;
+      }
+      function syncAria(open){
+        input.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var shown = shownItems();
+        if (open && activeIdx >= 0 && shown[activeIdx]) input.setAttribute('aria-activedescendant', a11yId(shown[activeIdx]));
+        else input.removeAttribute('aria-activedescendant');
+        items.forEach(function(it){ it.setAttribute('aria-selected', it.classList.contains('active') ? 'true' : 'false'); });
       }
       function filter(q){
         q = (q || '').trim().toLowerCase();
@@ -5293,6 +5475,7 @@ const slopedWriteClipboard = async text => {
         activeIdx = shown.length ? 0 : -1;
         items.forEach(function(it){ it.classList.remove('active'); });
         if (activeIdx >= 0) shown[activeIdx].classList.add('active');
+        syncAria(true);
       }
       input.addEventListener('focus', function(){ filter(input.value); ac.classList.add('open'); });
       input.addEventListener('input', function(){ filter(input.value); ac.classList.add('open'); });
@@ -5300,12 +5483,12 @@ const slopedWriteClipboard = async text => {
         var shown = shownItems();
         if (e.key === 'ArrowDown') { e.preventDefault(); if (shown.length){ activeIdx = (activeIdx + 1) % shown.length; items.forEach(function(it){ it.classList.remove('active'); }); shown[activeIdx].classList.add('active'); shown[activeIdx].scrollIntoView({block:'nearest'}); } }
         else if (e.key === 'ArrowUp') { e.preventDefault(); if (shown.length){ activeIdx = (activeIdx - 1 + shown.length) % shown.length; items.forEach(function(it){ it.classList.remove('active'); }); shown[activeIdx].classList.add('active'); shown[activeIdx].scrollIntoView({block:'nearest'}); } }
-        else if (e.key === 'Enter') { e.preventDefault(); if (activeIdx >= 0 && shown[activeIdx]) { input.value = shown[activeIdx].getAttribute('data-value') || shown[activeIdx].textContent; ac.classList.remove('open'); } }
-        else if (e.key === 'Escape') { ac.classList.remove('open'); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (activeIdx >= 0 && shown[activeIdx]) { input.value = shown[activeIdx].getAttribute('data-value') || shown[activeIdx].textContent; ac.classList.remove('open'); syncAria(false); } }
+        else if (e.key === 'Escape') { ac.classList.remove('open'); syncAria(false); }
       });
       list.addEventListener('click', function(e){
         var it = e.target.closest('.autocomplete-item');
-        if (it && it.style.display !== 'none') { input.value = it.getAttribute('data-value') || it.textContent; ac.classList.remove('open'); input.focus(); }
+        if (it && it.style.display !== 'none') { input.value = it.getAttribute('data-value') || it.textContent; ac.classList.remove('open'); syncAria(false); input.focus(); }
       });
     });
   }
@@ -5915,7 +6098,10 @@ const slopedWriteClipboard = async text => {
     var ct = e.target.closest('.cascader-trigger');
     if (ct) {
       var cascader = ct.closest('.cascader');
-      if (cascader && cascader.classList.toggle('open')) fitCascader(cascader);
+      if (cascader) {
+        if (cascader.classList.toggle('open')) fitCascader(cascader);
+        if (cascader.syncA11y) cascader.syncA11y();
+      }
     }
     /* 级联选择：选项点击 */
     var co = e.target.closest('.cascader-option');
@@ -5931,6 +6117,7 @@ const slopedWriteClipboard = async text => {
           m.querySelectorAll('.cascader-option').forEach(function(o){ o.classList.remove('active'); });
         }
       });
+      if (casc.syncA11y) casc.syncA11y();
       var coLabel = co.querySelector('.cascader-label');
       coLabel = coLabel ? coLabel.textContent : co.textContent;
       if (co.classList.contains('has-child')) {
@@ -5984,12 +6171,14 @@ const slopedWriteClipboard = async text => {
       var tv = tt.getAttribute('data-tab');
       tabsBox.querySelectorAll('.tabs-tab').forEach(function(t){ t.classList.toggle('active', t === tt); });
       tabsBox.querySelectorAll('.tabs-panel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-tab-panel') === tv); });
+      if (tabsBox.syncA11y) tabsBox.syncA11y();
     }
     /* 菜单：选中切换 */
     var mi = e.target.closest('.menu > .menu-item');
     if (mi && !mi.classList.contains('disabled')) {
       var menuBox = mi.closest('.menu');
       menuBox.querySelectorAll('.menu-item').forEach(function(m){ m.classList.toggle('active', m === mi); });
+      if (menuBox.syncA11y) menuBox.syncA11y();
     }
     /* 分页：翻页 */
     var pg = e.target.closest('.pagination .page-btn[data-page]');
@@ -6006,10 +6195,15 @@ const slopedWriteClipboard = async text => {
       var prevBtn = box.querySelector('[data-page="prev"]'), nextBtn = box.querySelector('[data-page="next"]');
       if (prevBtn) prevBtn.disabled = nextIdx === 0;
       if (nextBtn) nextBtn.disabled = nextIdx === pages.length - 1;
+      if (box.syncA11y) box.syncA11y();
     }
     /* 折叠面板：开合 */
     var ch = e.target.closest('.collapse-header');
-    if (ch) { ch.closest('.collapse-item').classList.toggle('open'); }
+    if (ch) {
+      var ci = ch.closest('.collapse-item');
+      ci.classList.toggle('open');
+      if (ci.syncA11y) ci.syncA11y();
+    }
     var tg = e.target.closest('.tree-toggle');
     var tl = e.target.closest('.tree-label');
     var treeEntry = activeFloating?.tree && activeFloating.panel.contains(tg || tl) ? activeFloating : null;
@@ -6195,7 +6389,7 @@ const slopedWriteClipboard = async text => {
     }
     /* 级联：点击组件外收起 */
     if (!e.target.closest('.cascader')) {
-      document.querySelectorAll('.cascader.open').forEach(function(c){ c.classList.remove('open'); });
+      document.querySelectorAll('.cascader.open').forEach(function(c){ c.classList.remove('open'); if (c.syncA11y) c.syncA11y(); });
     }
   });
   document.addEventListener('input', function(e){
@@ -6395,6 +6589,7 @@ const slopedWriteClipboard = async text => {
   var initNavActive = document.querySelector('.nav-item.active');
   if (initNavActive) initNavActive.setAttribute('aria-current', 'page');
   /* ---- v1.5.0 新增组件交互 ---- */
+  enhanceA11y();
   initSegmented();
   initAutocomplete();
   initTags();
