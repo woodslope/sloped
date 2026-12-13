@@ -1,6 +1,6 @@
 {
   "$comment": "由 scripts/gen-a11y-contract.mjs 从 design.md §4 生成，请勿手改；需要补充请改 spec/a11y-overrides.json。",
-  "sourceHash": "746d802b7661",
+  "sourceHash": "1f79f1b11d48",
   "componentCount": 69,
   "requiredCount": 18,
   "components": {
@@ -669,7 +669,7 @@
     },
     "skeleton": {
       "name": "骨架屏 Skeleton",
-      "selector": ".skeleton-line",
+      "selector": ".skeleton",
       "level": "advisory",
       "attrs": [],
       "roles": [],
