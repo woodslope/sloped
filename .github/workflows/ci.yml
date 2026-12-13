@@ -32,9 +32,7 @@ jobs:
   a11y:
     name: ARIA 兑现审计
     runs-on: ubuntu-latest
-    # M3 补完 Cascader / Transfer / Menu / Tabs / Pagination / Collapse / AutoComplete
-    # 之后，把下面这行删掉，让该 job 变为阻塞。
-    continue-on-error: true
+    # 18/18 required 已兑现，本 job 为阻塞项。新增组件若未补 ARIA，这里会红。
     steps:
       - uses: actions/checkout@v4
 
