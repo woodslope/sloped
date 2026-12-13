@@ -1,0 +1,20 @@
+{
+  "name": "sloped",
+  "version": "1.7.13",
+  "private": true,
+  "type": "module",
+  "description": "面向 AI 生成页面的组件库工作区",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "export": "node scripts/export-example.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "copy": "node scripts/copy-quality.mjs",
+    "prototype": "node scripts/prototype-test.mjs",
+    "contract": "node scripts/gen-a11y-contract.mjs",
+    "a11y": "node scripts/a11y-audit.mjs",
+    "verify": "node scripts/gen-a11y-contract.mjs --check && node scripts/export-example.mjs && node scripts/smoke-test.mjs",
+    "ci": "npm run verify && npm run a11y"
+  }
+}

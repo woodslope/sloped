@@ -1,0 +1,68 @@
+{
+  "$comment": [
+    "人工补充层：design.md §4 用自然语言描述、但没有写出具体属性名的契约，生成器无法自动提取。",
+    "收录范围刻意收窄——只放两类：① 审核报告确认「文档承诺但实现缺失」的 7 个组件；② 已正确实现、用作回归锚点的组件（mention / modal）。",
+    "新增条目要求：必须能指向 design.md 的具体句子，不要凭「最佳实践」加断言，否则审计会变成噪音源。"
+  ],
+  "components": {
+    "cascader": {
+      "level": "required",
+      "attrs": ["aria-expanded", "aria-controls"],
+      "roles": ["listbox", "option"],
+      "keys": ["ArrowDown", "ArrowUp", "Home", "End", "Escape"],
+      "reason": "§4.2 Cascader：触发器可展开子级、↑↓/Home/End 遍历、Esc 收起，隐含展开态与子级列表语义"
+    },
+    "transfer": {
+      "level": "required",
+      "attrs": ["aria-label", "aria-disabled"],
+      "keys": [],
+      "reason": "§4.2 Transfer：方向按钮带 aria-label，disabled 与勾选联动"
+    },
+    "menu": {
+      "level": "required",
+      "attrs": ["aria-current"],
+      "roles": ["menu", "menuitem"],
+      "keys": ["ArrowDown", "ArrowUp", "Home", "End", "Escape"],
+      "reason": "§4.2 Menu：选中项 aria-current，方向键跳过禁用项，一级平铺即 menu/menuitem 结构"
+    },
+    "tabs": {
+      "level": "required",
+      "attrs": ["aria-selected"],
+      "roles": ["tablist", "tab"],
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "reason": "§4.2 Tabs：建议 role=tablist/tab + aria-selected，方向键切换"
+    },
+    "pagination": {
+      "level": "required",
+      "attrs": ["aria-current"],
+      "keys": [],
+      "reason": "§4.2 Pagination：当前页 aria-current=page，省略号 aria-hidden"
+    },
+    "collapse": {
+      "level": "required",
+      "attrs": ["aria-expanded", "aria-controls"],
+      "keys": [],
+      "reason": "§4.2 Collapse：头部用原生 button，aria-expanded 反映开合"
+    },
+    "autocomplete": {
+      "level": "required",
+      "attrs": ["aria-activedescendant", "aria-controls", "aria-expanded"],
+      "roles": ["combobox", "listbox", "option"],
+      "keys": ["ArrowDown", "ArrowUp", "Enter", "Escape"],
+      "reason": "§4.2 AutoComplete：aria-activedescendant 由 active 类反映；Mention 已按此实现，可直接复用"
+    },
+    "mention": {
+      "level": "required",
+      "attrs": ["aria-activedescendant", "aria-controls", "aria-expanded"],
+      "roles": ["combobox", "listbox"],
+      "keys": [],
+      "reason": "回归锚点：§4.2 Mention 唯一候选 ID 与 aria-* 同步，实现已正确，用于验证审计脚本本身有效"
+    },
+    "modal": {
+      "level": "required",
+      "attrs": ["aria-modal", "aria-labelledby"],
+      "keys": [],
+      "reason": "回归锚点：§4.2 Modal 的 aria-modal + aria-labelledby，实现已正确"
+    }
+  }
+}

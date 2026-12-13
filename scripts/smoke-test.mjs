@@ -83,7 +83,10 @@ try {
     <button class="btn md primary" type="submit" aria-busy="false">保存设置</button>
   </form>`;
   writeFileSync(arcoSnapshot, html.replace('<main class="main biz-page">', '<main class="main biz-page">' + fixture));
+  // --no-sandbox / --disable-dev-shm-usage：root 容器与 CI（Docker、GitHub Actions）下必需，
+  // 否则 Chrome 直接以 "Running as root without --no-sandbox is not supported" 退出。
   chrome = spawn(chromeBin, ['--headless=new', '--disable-extensions', '--no-first-run',
+    '--no-sandbox', '--disable-dev-shm-usage',
     '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding',
     '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${temp}`, 'about:blank'], { stdio: 'ignore' });
   stopped = once(chrome, 'exit');
@@ -1352,5 +1355,11 @@ try {
     chrome.kill();
     await stopped?.catch(() => {});
   }
-  rmSync(temp, { recursive: true, force: true, maxRetries: 3 });
+  // Chrome 退出后仍可能异步写 user-data-dir，删除偶发 ENOTEMPTY。
+  // 清理是尽力而为：删不掉只留下临时目录，不应把已经通过的断言判成失败。
+  try {
+    rmSync(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  } catch {
+    /* 临时目录残留无害，交给系统回收。 */
+  }
 }
