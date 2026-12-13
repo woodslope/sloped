@@ -75,6 +75,9 @@ export async function checkPrototypes({ visit, evaluate, read, assign, viewport,
   await follow('.quick-actions a[title="日志"]', '2.html', '#panel-logs.active');
   await press('.detail-tab[data-tab="overview"]');
   await press('#basicVersionLink');
+  // 抽屉以 translateX(100%) 起步、靠 .open 过渡进视口；未进入视口前 focus() 会被浏览器忽略，
+  // 后续 Enter 就会落在抽屉关闭按钮上。等可观察状态，不要靠 sleep 猜时间。
+  await waitFor(() => evaluate("document.getElementById('versionDrawer').classList.contains('open')"), '版本抽屉应进入打开状态');
   const configButton = '#versionRows button[onclick^="viewVerConfig"]';
   await checkFocus(configButton); await key('Enter');
   assert.ok(await matchesFocus('#verConfigClose'));

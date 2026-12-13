@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  guard:
+    name: 快照与回归
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 定位 Chrome
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v google-chrome-stable >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome-stable)" >> "$GITHUB_ENV"
+          else
+            echo "CHROME_BIN=/opt/google/chrome/chrome" >> "$GITHUB_ENV"
+          fi
+
+      - name: 契约同步 + 快照导出 + 浏览器回归
+        run: npm run verify
+
+  a11y:
+    name: ARIA 兑现审计
+    runs-on: ubuntu-latest
+    # M3 补完 Cascader / Transfer / Menu / Tabs / Pagination / Collapse / AutoComplete
+    # 之后，把下面这行删掉，让该 job 变为阻塞。
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 审计
+        run: npm run a11y

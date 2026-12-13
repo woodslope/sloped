@@ -1,0 +1,739 @@
+{
+  "$comment": "由 scripts/gen-a11y-contract.mjs 从 design.md §4 生成，请勿手改；需要补充请改 spec/a11y-overrides.json。",
+  "sourceHash": "24af070dfdb4",
+  "componentCount": 69,
+  "requiredCount": 18,
+  "components": {
+    "btn": {
+      "name": "按钮 Button",
+      "selector": ".btn",
+      "level": "required",
+      "attrs": [
+        "aria-busy",
+        "aria-disabled"
+      ],
+      "roles": [],
+      "contract": "icon-only 须 aria-label，focus-visible 柔光环；加载时自动同步 `aria-busy` / `aria-disabled` |",
+      "source": "design.md"
+    },
+    "tag": {
+      "name": "标签 Tag",
+      "selector": ".tag",
+      "level": "required",
+      "attrs": [
+        "aria-disabled",
+        "aria-pressed"
+      ],
+      "roles": [],
+      "contract": "优先原生 `button type=\"button\"`，`.tag-close` 必须有动作名称，`.checkable` 同步 `aria-pressed`；使用 `disabled` 阻止激活，兼容已用 `aria-disabled` 的旧标记 |",
+      "source": "design.md"
+    },
+    "badge": {
+      "name": "徽标 Badge",
+      "selector": ".badge-wrap",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "用文字或可访问名称表达数量或状态，不仅靠颜色 |",
+      "source": "design.md"
+    },
+    "switch": {
+      "name": "开关 Switch",
+      "selector": ".switch",
+      "level": "required",
+      "attrs": [
+        "aria-checked",
+        "aria-label",
+        "aria-labelledby"
+      ],
+      "roles": [
+        "switch"
+      ],
+      "contract": "`role=\"switch\"`，用 `aria-label` / `aria-labelledby` 提供稳定名称，初始 `aria-checked` 与 `.on` 一致，交互时自动同步 |",
+      "source": "design.md"
+    },
+    "icon": {
+      "name": "图标 Icon",
+      "selector": ".icon-svg",
+      "level": "required",
+      "attrs": [
+        "aria-hidden"
+      ],
+      "roles": [],
+      "contract": "装饰图标加 `aria-hidden=\"true\"`，纯图标按钮必须有可访问名称 |",
+      "source": "design.md"
+    },
+    "text": {
+      "name": "排版文本 Typography",
+      "selector": ".text-display",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "纯样式无语义，链接须可键盘聚焦 |",
+      "source": "design.md"
+    },
+    "ellipsis": {
+      "name": "文本收起 EllipsisExpand",
+      "selector": ".ellipsis-expand",
+      "level": "required",
+      "attrs": [
+        "aria-expanded"
+      ],
+      "roles": [],
+      "contract": "使用原生按钮，`aria-expanded` 由 JS 同步 |",
+      "source": "design.md"
+    },
+    "link": {
+      "name": "链接 Link",
+      "selector": ".text-link",
+      "level": "required",
+      "attrs": [
+        "aria-disabled"
+      ],
+      "roles": [
+        "link"
+      ],
+      "contract": "禁用时不渲染 `href`，加 `role=\"link\"` 和 `aria-disabled=\"true\"`，不进入 Tab 顺序；必要时写明不可用原因 |",
+      "source": "design.md"
+    },
+    "input": {
+      "name": "输入框 Input",
+      "selector": ".input",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生 input 键盘可达，label 须 for/id 关联，invalid 必须同排配 .form-error 文案，focus-visible 柔光环 |",
+      "source": "design.md"
+    },
+    "select": {
+      "name": "选择器 Select",
+      "selector": ".select",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生 select 键盘可达，勿用自定义浮层替代轻量方案，label 须关联 |",
+      "source": "design.md"
+    },
+    "radio": {
+      "name": "单选复选 Radio",
+      "selector": ".radio",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "用 label 包裹原生 input 保证键盘可达，单选组 name 必须相同，成组字段用 fieldset/legend 语义 |",
+      "source": "design.md"
+    },
+    "form": {
+      "name": "表单 Form",
+      "selector": ".form-item",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "label 与控件 for/id 关联，错误文案须可读且与 .invalid 同时出现，提交校验由 [data-form-validate] 内置 |",
+      "source": "design.md"
+    },
+    "textarea": {
+      "name": "文本域 Textarea",
+      "selector": ".textarea",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生 textarea 键盘可达，label 须关联，勿用单行 input 撑多行高度 |",
+      "source": "design.md"
+    },
+    "number": {
+      "name": "数字输入 InputNumber",
+      "selector": ".number",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "步进按钮须 type=button 且带 aria-label，输入框原生键盘可达，边界禁用由 JS 联动 |",
+      "source": "design.md"
+    },
+    "date": {
+      "name": "日期选择 DatePicker",
+      "selector": ".date-input",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生 input[type=date] 键盘可达，范围模式两个控件各配 label |",
+      "source": "design.md"
+    },
+    "upload": {
+      "name": "上传 Upload",
+      "selector": ".upload",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "触发区须键盘可达（button 或 role=button），移除按钮带 aria-label；真实上传由业务 JS 接入，本组件仅展示态 |",
+      "source": "design.md"
+    },
+    "slider": {
+      "name": "滑动条 Slider",
+      "selector": ".slider",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生 range 支持 ←→/Home/End 键盘调节，focus-visible 柔光环，禁用用原生 disabled |",
+      "source": "design.md"
+    },
+    "cascader": {
+      "name": "级联选择 Cascader",
+      "selector": ".cascader",
+      "level": "required",
+      "attrs": [
+        "aria-expanded",
+        "aria-controls"
+      ],
+      "roles": [
+        "listbox",
+        "option"
+      ],
+      "contract": "触发器 button 键盘可达、focus-visible 柔光环，↑↓/Home/End 遍历与 Esc 收起按 §0.4，子级须 data-parent 关联 |",
+      "source": "override",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Escape"
+      ],
+      "reason": "§4.2 Cascader：触发器可展开子级、↑↓/Home/End 遍历、Esc 收起，隐含展开态与子级列表语义"
+    },
+    "transfer": {
+      "name": "穿梭框 Transfer",
+      "selector": ".transfer",
+      "level": "required",
+      "attrs": [
+        "aria-label",
+        "aria-disabled"
+      ],
+      "roles": [],
+      "contract": "条目用原生 checkbox 键盘可达，方向按钮带 aria-label 且 disabled 与勾选联动 |",
+      "source": "override",
+      "keys": [],
+      "reason": "§4.2 Transfer：方向按钮带 aria-label，disabled 与勾选联动"
+    },
+    "rate": {
+      "name": "评分 Rate",
+      "selector": ".rate",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "星按钮须 type=button + aria-label，disabled 时禁点选，focus-visible 柔光环，星色固定走 --rating |",
+      "source": "design.md"
+    },
+    "time": {
+      "name": "时间选择 TimePicker",
+      "selector": ".time-input",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生 input 键盘可达 |",
+      "source": "design.md"
+    },
+    "autocomplete": {
+      "name": "自动完成 AutoComplete",
+      "selector": ".autocomplete",
+      "level": "required",
+      "attrs": [
+        "aria-activedescendant",
+        "aria-controls",
+        "aria-expanded"
+      ],
+      "roles": [
+        "combobox",
+        "listbox",
+        "option"
+      ],
+      "contract": "↑↓/Enter/ESC 键盘遍历，aria-activedescendant 由 active 类反映 |",
+      "source": "override",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "reason": "§4.2 AutoComplete：aria-activedescendant 由 active 类反映；Mention 已按此实现，可直接复用"
+    },
+    "treeselect": {
+      "name": "树选择 TreeSelect",
+      "selector": ".treeselect",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "↑↓ 在可见项中移动，←→ 收展/进退层级，Home/End 到首尾，Enter/空格选择；Esc 不改值并归还焦点，Tab 离开；触发器与节点的展开/选中状态由 JS 同步 |",
+      "source": "design.md"
+    },
+    "colorpicker": {
+      "name": "颜色选择 ColorPicker",
+      "selector": "[data-color-picker",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "两个控件分别命名，非法值标 aria-invalid，禁用时一起禁用 |",
+      "source": "design.md"
+    },
+    "inputtag": {
+      "name": "标签输入 InputTag",
+      "selector": ".input-tag-items",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "Enter/逗号提交，空字段 Backspace 移除，× 有名称，移除后焦点回输入框 |",
+      "source": "design.md"
+    },
+    "mention": {
+      "name": "提及 Mention",
+      "selector": "[data-mention",
+      "level": "required",
+      "attrs": [
+        "aria-activedescendant",
+        "aria-controls",
+        "aria-expanded"
+      ],
+      "roles": [
+        "combobox",
+        "listbox"
+      ],
+      "contract": "唯一候选 ID，aria-controls/expanded/activedescendant 同步，方向键、Enter、Esc 可用 |",
+      "source": "override",
+      "keys": [],
+      "reason": "回归锚点：§4.2 Mention 唯一候选 ID 与 aria-* 同步，实现已正确，用于验证审计脚本本身有效"
+    },
+    "card": {
+      "name": "卡片 Card",
+      "selector": ".card",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "纯容器无语义，标题用 heading 元素，勿叠加 --shadow-3+ |",
+      "source": "design.md"
+    },
+    "table": {
+      "name": "表格 Table",
+      "selector": ".table-wrap",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "表头用 th 语义，排序列 aria-sort 由 JS 同步，状态列颜色须配文字 |",
+      "source": "design.md"
+    },
+    "empty": {
+      "name": "空状态 Empty",
+      "selector": ".empty-state",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "装饰图标 aria-hidden，引导按钮键盘可达，主文案一句说清后果 |",
+      "source": "design.md"
+    },
+    "descriptions": {
+      "name": "描述列表 Descriptions",
+      "selector": ".descriptions",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "label/value 成对，建议 dl/dt/dd 语义；.descriptions-item 须 min-width:0 防窄屏撑列 |",
+      "source": "design.md"
+    },
+    "timeline": {
+      "name": "时间线 Timeline",
+      "selector": ".timeline",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "建议 ol/li 语义，圆点语义色仅表状态、必须配文字说明 |",
+      "source": "design.md"
+    },
+    "avatar": {
+      "name": "头像 Avatar",
+      "selector": ".avatar",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "img 须 alt，文字头像带 aria-label，组内叠放为纯视觉 |",
+      "source": "design.md"
+    },
+    "statistic": {
+      "name": "统计数值 Statistic",
+      "selector": ".statistic",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "升绿降红不得反用，trend 必须带「较昨日/较上周/较上月」对比口径，纯展示无需焦点 |",
+      "source": "design.md"
+    },
+    "list": {
+      "name": "列表 List",
+      "selector": ".list",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "操作区用 .btn sm 保证键盘可达，装饰性头像 aria-hidden |",
+      "source": "design.md"
+    },
+    "collapse": {
+      "name": "折叠面板 Collapse",
+      "selector": ".collapse",
+      "level": "required",
+      "attrs": [
+        "aria-expanded",
+        "aria-controls"
+      ],
+      "roles": [],
+      "contract": "头部用原生 button 键盘可达，aria-expanded 反映开合（§4.0） |",
+      "source": "override",
+      "keys": [],
+      "reason": "§4.2 Collapse：头部用原生 button，aria-expanded 反映开合"
+    },
+    "tree": {
+      "name": "树 Tree",
+      "selector": ".tree",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "toggle 由 JS 补 role=button + tabindex=0 保证键盘可达，↑↓ 遍历按 §4.0，node 与 children 为兄弟结构 |",
+      "source": "design.md"
+    },
+    "tooltip": {
+      "name": "文字提示 Tooltip",
+      "selector": ".tooltip-bubble",
+      "level": "required",
+      "attrs": [
+        "aria-describedby"
+      ],
+      "roles": [
+        "tooltip"
+      ],
+      "contract": "用可聚焦触发器，静态说明入口可加 `tabindex=\"0\"`；与 `role=\"tooltip\"` 通过 `aria-describedby` 关联，Esc 关闭且不移走焦点 |",
+      "source": "design.md"
+    },
+    "popover": {
+      "name": "气泡卡片 Popover",
+      "selector": ".popover",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "打开后焦点进气泡，Tab 可离开；Esc 或明确关闭后返回触发按钮，点其他控件不会抢焦点 |",
+      "source": "design.md"
+    },
+    "segmented": {
+      "name": "分段控制器 Segmented",
+      "selector": ".segmented",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "button 键盘可达，aria-pressed 反映选中 |",
+      "source": "design.md"
+    },
+    "calendar": {
+      "name": "日历 Calendar",
+      "selector": "[data-calendar",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "周标题用 th，日期按钮有完整名称，方向键移动、Enter 选择 |",
+      "source": "design.md"
+    },
+    "carousel": {
+      "name": "轮播 Carousel",
+      "selector": "[data-carousel",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "区域与按钮命名，隐藏非当前内容，播报页码 |",
+      "source": "design.md"
+    },
+    "comment": {
+      "name": "评论 Comment",
+      "selector": ".comment",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "使用 article/time，按钮同步 aria-pressed |",
+      "source": "design.md"
+    },
+    "image": {
+      "name": "图片 Image",
+      "selector": ".image",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "图像 alt 与操作名称，关闭后焦点回到触发器 |",
+      "source": "design.md"
+    },
+    "steps": {
+      "name": "步骤条 Steps",
+      "selector": ".steps",
+      "level": "required",
+      "attrs": [
+        "aria-current"
+      ],
+      "roles": [],
+      "contract": "建议 ol/li 语义，仅当前步加 `aria-current=\"step\"`，结束后移除 |",
+      "source": "design.md"
+    },
+    "menu": {
+      "name": "菜单 Menu",
+      "selector": ".menu",
+      "level": "required",
+      "attrs": [
+        "aria-current"
+      ],
+      "roles": [
+        "menu",
+        "menuitem"
+      ],
+      "contract": "选中项 aria-current，disabled 项不可聚焦，一级平铺不做嵌套子菜单 |",
+      "source": "override",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Escape"
+      ],
+      "reason": "§4.2 Menu：选中项 aria-current，方向键跳过禁用项，一级平铺即 menu/menuitem 结构"
+    },
+    "breadcrumb": {
+      "name": "面包屑 Breadcrumb",
+      "selector": ".breadcrumb",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "用 nav + ol 语义，分隔符由 CSS 生成不读作内容，末项当前页不加链接 |",
+      "source": "design.md"
+    },
+    "tabs": {
+      "name": "标签页 Tabs",
+      "selector": ".tabs",
+      "level": "required",
+      "attrs": [
+        "aria-selected"
+      ],
+      "roles": [
+        "tablist",
+        "tab"
+      ],
+      "contract": "tab 用原生 button，建议 role=tablist/tab + aria-selected（§4.0），方向键切换，切换交互内置勿另写 |",
+      "source": "override",
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "reason": "§4.2 Tabs：建议 role=tablist/tab + aria-selected，方向键切换"
+    },
+    "pagination": {
+      "name": "分页 Pagination",
+      "selector": ".pagination",
+      "level": "required",
+      "attrs": [
+        "aria-current"
+      ],
+      "roles": [],
+      "contract": "页码 button 键盘可达，当前页 aria-current=page，省略号 aria-hidden |",
+      "source": "override",
+      "keys": [],
+      "reason": "§4.2 Pagination：当前页 aria-current=page，省略号 aria-hidden"
+    },
+    "dropdown": {
+      "name": "下拉菜单 Dropdown",
+      "selector": ".dropdown",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "Enter/Space 打开，↑↓ 开启或循环，Home/End 到首尾，跳过禁用项，Esc 关闭并返回触发器，Tab 退出 |",
+      "source": "design.md"
+    },
+    "pageheader": {
+      "name": "页头 PageHeader",
+      "selector": ".page-header",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "标题层级正确，返回链接有名称，操作按 DOM 顺序可达 |",
+      "source": "design.md"
+    },
+    "affix": {
+      "name": "固钉 Affix",
+      "selector": ".affix",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "父滚动区可用键盘进入，固钉不遮挡关键内容 |",
+      "source": "design.md"
+    },
+    "anchor": {
+      "name": "锚点 Anchor",
+      "selector": ".anchor",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "nav 命名，aria-current=location，目标 tabindex=-1 可接收焦点 |",
+      "source": "design.md"
+    },
+    "backtop": {
+      "name": "返回顶部 BackTop",
+      "selector": ".backtop",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "原生按钮命名，焦点可落到容器或指定标题，尊重减少动画设置 |",
+      "source": "design.md"
+    },
+    "divider": {
+      "name": "分割线 Divider",
+      "selector": ".divider",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "水平线用 hr 原生分隔语义，装饰性竖线/带文字分隔 aria-hidden，勿用 border 手搓 |",
+      "source": "design.md"
+    },
+    "grid": {
+      "name": "栅格 Grid",
+      "selector": ".grid",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "纯布局无语义 |",
+      "source": "design.md"
+    },
+    "flex": {
+      "name": "弹性布局 Flex",
+      "selector": ".flex",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "纯布局无语义 |",
+      "source": "design.md"
+    },
+    "space": {
+      "name": "间距 Space",
+      "selector": ".space",
+      "level": "none",
+      "attrs": [],
+      "roles": [],
+      "contract": "纯布局无语义 |",
+      "source": "design.md"
+    },
+    "layout": {
+      "name": "布局 Layout",
+      "selector": ".layout",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "页面维护唯一 main，导航区命名 |",
+      "source": "design.md"
+    },
+    "resizebox": {
+      "name": "伸缩框 ResizeBox",
+      "selector": ".resizebox-content",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "分隔把手命名，ARIA 值与方向同步，方向键和 Home/End 可调 |",
+      "source": "design.md"
+    },
+    "alert": {
+      "name": "警告提示 Alert",
+      "selector": ".alert",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "色彩即语义且必须配文字，关闭按钮带 aria-label，重要提示按需 role=alert/status |",
+      "source": "design.md"
+    },
+    "progress": {
+      "name": "进度条 Progress",
+      "selector": ".progress",
+      "level": "required",
+      "attrs": [
+        "aria-valuenow"
+      ],
+      "roles": [
+        "progressbar"
+      ],
+      "contract": "进度值显示在 `.progress-percent`；`role=\"progressbar\"` 关联状态文字，JS 同步 `aria-valuenow` |",
+      "source": "design.md"
+    },
+    "spin": {
+      "name": "加载 Spin",
+      "selector": ".spin",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "装饰性 aria-hidden，配「加载中」文字说明，prefers-reduced-motion 已内置降级 |",
+      "source": "design.md"
+    },
+    "skeleton": {
+      "name": "骨架屏 Skeleton",
+      "selector": ".skeleton-line",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "容器 aria-busy=true、内部 aria-hidden，加载完成必须替换为真实内容 |",
+      "source": "design.md"
+    },
+    "result": {
+      "name": "结果页 Result",
+      "selector": ".result",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "装饰图标隐藏，文字说清状态和下一步，操作键盘可达 |",
+      "source": "design.md"
+    },
+    "message": {
+      "name": "全局提示 Message",
+      "selector": ".message-host",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "深底白字文案要短，role=status，禁止手动搭挂载点另写逻辑 |",
+      "source": "design.md"
+    },
+    "notification": {
+      "name": "通知 Notification",
+      "selector": ".notice-host",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "右上角常驻仅重要信息才用，关闭按钮带 aria-label，勿与 Message 叠加同屏 |",
+      "source": "design.md"
+    },
+    "modal": {
+      "name": "对话框 Modal",
+      "selector": ".modal-mask",
+      "level": "required",
+      "attrs": [
+        "aria-modal",
+        "aria-labelledby"
+      ],
+      "roles": [],
+      "contract": "aria-modal + aria-labelledby，打开时焦点进入、Tab 循环，浮层与遮罩之外的背景 inert，关闭后焦点返回触发器 |",
+      "source": "override",
+      "keys": [],
+      "reason": "回归锚点：§4.2 Modal 的 aria-modal + aria-labelledby，实现已正确"
+    },
+    "drawer": {
+      "name": "抽屉 Drawer",
+      "selector": ".drawer-mask",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "与 Modal 同锁机制（背景 inert + 滚动锁），打开时焦点进入、Tab 循环，关闭后焦点返回实际触发器 |",
+      "source": "design.md"
+    },
+    "popconfirm": {
+      "name": "气泡确认 Popconfirm",
+      "selector": ".popconfirm",
+      "level": "advisory",
+      "attrs": [],
+      "roles": [],
+      "contract": "打开先聚焦取消；Esc、确认和取消关闭并返回触发器 |",
+      "source": "design.md"
+    }
+  }
+}
