@@ -291,18 +291,32 @@ design.md + 组件库HTML（源） ──生成──> 业务页面（产物，�
 <main class="main">
   <h1 class="page-title">项目管理</h1>
   <div class="block">
-    <div class="row" style="justify-content:space-between;margin-bottom:var(--sp-4)">
+    <div class="page-toolbar">
       <div class="input-wrap">
         <span class="prefix icon-svg arco-icon sm" data-arco-icon="search" aria-hidden="true"></span>
-        <input type="text" class="input" placeholder="搜索项目">
+        <input type="text" class="input" placeholder="搜索项目" data-table-search>
       </div>
+      <select class="select" data-table-filter>
+        <option value="all">全部状态</option>
+        <option value="进行中">进行中</option>
+        <option value="已完成">已完成</option>
+        <option value="已暂停">已暂停</option>
+      </select>
+      <span class="spacer"></span>
       <button class="btn md primary">新建项目</button>
     </div>
-    <!-- 有数据：<table class="table">（模板见组件库 #panel-table） -->
-    <!-- 无数据：<div class="empty-state">（模板见 #panel-empty） -->
+    <!-- 有数据：<table class="table">（模板见组件库 #panel-table）；状态列单元格带 data-filter-value -->
+    <!-- 无数据：保留以下空态占位，由内置过滤逻辑自动显隐 -->
+    <div class="empty-state" data-search-empty hidden>
+      <div class="empty-state-icon" aria-hidden="true"><span class="icon-svg arco-icon" data-arco-icon="search"></span></div>
+      <div class="u-fs-title" data-fg="text-2">没有匹配的项目</div>
+      <div>换个关键词或清除筛选条件试试</div>
+    </div>
   </div>
 </main>
 ```
+
+列表页必须保留 `[data-table-search]`、`[data-table-filter]`、`[data-search-empty]` 模板 hooks，状态列单元格用 `data-filter-value` 声明筛选值。可以用 `.biz-*` 调整业务布局，但不得用自写过滤逻辑替代内置联动。
 
 ### 3.4 页面级模板（v1.0.0 收录）
 
