@@ -92,11 +92,20 @@ try {
   stopped = once(chrome, 'exit');
   stopped.catch(() => {});
   const portFile = join(temp, 'DevToolsActivePort');
-  let port;
-  await waitFor(() => {
-    if (existsSync(portFile)) port = readFileSync(portFile, 'utf8').match(/^(\d+)\n/)?.[1];
-    return port;
-  }, 'Chrome 启动失败');
+  // Chrome 冷启动在 CI 上常超过 4 秒（首次加载字体缓存、磁盘慢），
+  // 固定短等待会偶发"启动失败"。这里放宽到 30 秒，且进程提前退出时立刻报真实退出码。
+  const port = await (async () => {
+    const deadline = Date.now() + 30000;
+    while (Date.now() < deadline) {
+      if (existsSync(portFile)) {
+        const m = readFileSync(portFile, 'utf8').match(/^(\d+)\n/);
+        if (m) return m[1];
+      }
+      if (chrome.exitCode !== null) throw new Error(`Chrome 启动失败（进程已退出，exit ${chrome.exitCode}）`);
+      await delay(100);
+    }
+    throw new Error('Chrome 启动失败（30 秒内未产出 DevToolsActivePort）');
+  })();
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(4000) })).json();
   const page = targets.find(target => target.type === 'page' && target.url === 'about:blank');
   assert.ok(page, '未找到浏览器测试页');
